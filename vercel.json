@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/fiyat-api/health",
+      "destination": "https://perkuno-backend.onrender.com/health"
+    },
+    {
+      "source": "/fiyat-api/:path*",
+      "destination": "https://perkuno-backend.onrender.com/api/:path*"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perkuno - Kullanıcı Profili</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body { background:#f8fafc; font-family:Segoe UI, sans-serif; color:#111827; }
+    .page-card,.profile-card{background:#fff;border:1px solid #e5e7eb;border-radius:22px;box-shadow:0 10px 24px rgba(17,24,39,.05);padding:22px}
+    .form-control,.form-select{border-radius:14px;border:1px solid #e5e7eb;padding:12px 14px;box-shadow:none}
+    .btn-primary{background:#2563eb;border-color:#2563eb;border-radius:12px;font-weight:600}
+    .avatar{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:1.5rem;font-weight:700;overflow:hidden;flex-shrink:0}
+  </style>
+  <link rel="stylesheet" href="../js/pulse-tasarim.css" />
+  <link rel="stylesheet" href="../js/profil-tasarimi.css" />
+</head>
+<body class="pulse-sayfa" data-pulse-rol="kullanici">
+  <main class="pulse-icerik container py-4 profil-sayfasi">
+    <header class="profil-baslik">
+      <div class="profil-kimlik-satiri"><span class="perkuno-sayfa-kimligi">PERKUNO / PROFİL</span><span>Tek 2BS hesabı</span></div>
+      <h1><span class="profil-masaustu-baslik">Tek hesap. Daha çok katılım yolu.</span><span class="profil-mobil-baslik">Perkuno'nuz.</span></h1>
+      <p>Kimliğinizi, panel erişiminizi ve hesap tercihlerinizi yönetin.</p>
+    </header>
+
+    <div class="profil-ust-izgara">
+      <section class="profil-kimlik-karti" aria-labelledby="profilAdBaslik">
+        <div class="profil-kimlik-ust"><div class="avatar" id="upAvatar">?</div><div><h2 id="profilAdBaslik">Profiliniz</h2><p id="upEmail">Hesap bilgileri yükleniyor...</p></div></div>
+        <p id="upCitySummary" class="profil-konum">Şehir bilgisi yükleniyor...</p>
+        <span class="profil-durum">Ortak 2BS hesabı</span>
+        <div id="upRolesMobile" class="profil-mobil-roller" aria-label="Etkin roller"></div>
+        <p class="profil-kimlik-notu">Profil fotoğrafınız Anket ve Perkuno panellerinde ortak kullanılır.</p>
+        <div class="profil-kimlik-eylem"><a href="#kisisel-bilgiler" class="btn btn-outline-primary">Kişisel bilgileri düzenle</a><a id="fotografGuncelleBaglantisi" class="btn btn-outline-primary" href="#">Fotoğrafı değiştir</a></div>
+      </section>
+      <section class="profil-rol-karti" aria-labelledby="profilRolBaslik">
+        <h2 id="profilRolBaslik">Tek hesap. Rolleriniz sizinle.</h2>
+        <p>Anket, fiyat katkısı ve mağaza erişimi aynı hesap üzerinden yönetilir.</p>
+        <div id="upRolesDesktop" class="profil-roller" aria-live="polite"><p>Roller yükleniyor...</p></div>
+        <a href="../panel-select.html" class="btn btn-outline-primary">Panelleri görüntüle</a>
+      </section>
+    </div>
+
+    <div class="profil-alt-izgara">
+      <section class="profil-tercihler" aria-labelledby="profilTercihlerBaslik">
+        <h2 id="profilTercihlerBaslik" class="visually-hidden">Hesap seçenekleri</h2>
+        <a class="profil-secenek" href="#kisisel-bilgiler"><strong>Kişisel bilgiler <span aria-hidden="true">→</span></strong><small>Ad, e-posta, şehir ve profil fotoğrafı</small></a>
+        <a class="profil-secenek" href="bildirimler.html"><strong>Bildirimler <span aria-hidden="true">→</span></strong><small>Fiyat katkısı ve ödül bildirimleri</small></a>
+        <a class="profil-secenek" href="../privacy.html"><strong>Gizlilik ve veriler <span aria-hidden="true">→</span></strong><small>Veri kullanımı ve gizlilik açıklaması</small></a>
+        <a class="profil-secenek" href="../forgot-password.html"><strong>Güvenlik <span aria-hidden="true">→</span></strong><small>Şifre yenileme ve hesap güvenliği</small></a>
+        <a class="profil-secenek" href="../help.html"><strong>Yardım <span aria-hidden="true">→</span></strong><small>Destek ve sık sorulan sorular</small></a>
+        <div class="profil-secenek profil-plan"><strong>Ödeme tercihleri <span>Planlanıyor</span></strong><small>Para çekme ve ödeme hesabı henüz kullanımda değil</small></div>
+      </section>
+      <section class="profile-card profil-form-karti" id="kisisel-bilgiler" aria-labelledby="profilFormBaslik">
+        <h2 id="profilFormBaslik">Kişisel bilgileriniz</h2>
+        <p>Buradaki değişiklikler ortak 2BS hesabınıza kaydedilir.</p>
+        <form id="profileForm">
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label" for="upFirstName">Ad</label><input type="text" class="form-control" id="upFirstName" autocomplete="given-name" /></div>
+            <div class="col-md-6"><label class="form-label" for="upLastName">Soyad</label><input type="text" class="form-control" id="upLastName" autocomplete="family-name" /></div>
+            <div class="col-md-6"><label class="form-label" for="upEmail2">E-posta</label><input type="email" class="form-control" id="upEmail2" readonly /></div>
+            <div class="col-md-6"><label class="form-label" for="upPhone">Telefon</label><input type="tel" class="form-control" id="upPhone" autocomplete="tel" /></div>
+            <div class="col-md-6"><label class="form-label" for="upCity">Şehir</label><input type="text" class="form-control" id="upCity" autocomplete="address-level1" /></div>
+            <div class="col-md-6"><label class="form-label" for="upStoreType">Sık ziyaret edilen mağaza türü</label><select class="form-select" id="upStoreType"><option value="chain">Zincir market</option><option value="local">Yerel market</option><option value="hyper">Hipermarket</option><option value="online">Online market</option></select></div>
+          </div>
+          <div id="profileMsg" class="mt-3" role="status" aria-live="polite"></div>
+          <button type="submit" class="btn btn-primary mt-4" id="upSaveBtn">Bilgileri kaydet</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="profil-gizlilik"><h2>Katılımınız sizin seçiminiz.</h2><p>Kesin konum paylaşmadan bölge seçerek ürünleri inceleyebilirsiniz. Fiyat kanıtları inceleme için özel tutulur; herkese açık fiyat ekranlarında kimliğiniz ve özel fotoğraflarınız gösterilmez.</p><a class="btn btn-outline-primary" href="../kvkk.html">Veri haklarını incele</a></section>
+    <section class="profil-hesap-notu"><h2>Tek Perkuno hesabı. Açık erişim sınırları.</h2><p>2BS Anket ve Perkuno aynı hesap kimliğini kullanır. Mağaza yetkisi ayrı başvuru ve yönetici incelemesi gerektirir.</p><div><a class="btn btn-light" href="../panel-select.html">Panel seçimine geç</a><a class="btn btn-light" href="../magaza-basvurusu.html">Mağaza başvurusu</a></div></section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/profil-fotografi.js"></script>
+  <script>
+    requireAuth();
+    let yuklenenProfil = null;
+    document.getElementById('fotografGuncelleBaglantisi').href = new URL(
+      'profile.html', new URL(anketPaneliAdresi(), location.origin)).href;
+
+    function profilMesajiGoster(metin, basarili = false) {
+      const alan = document.getElementById('profileMsg');
+      alan.className = 'alert mt-3 ' + (basarili ? 'alert-success' : 'alert-danger');
+      alan.textContent = metin;
+    }
+
+    function rolleriGoster(profil) {
+      const roller = new Set(Array.isArray(profil.roles) ? profil.roles : (Auth.getUser()?.roles || []));
+      const tanimlar = [
+        ['price_user', 'Fiyat kullanıcısı', 'Ürün keşfi ve fiyat katkısı'],
+        ['survey_user', 'Anket katılımcısı', '2BS Anket paneli erişimi'],
+        ['store_owner', 'Mağaza hesabı', 'Onaylı mağaza çalışma alanı'],
+      ];
+      const etkinler = tanimlar.filter(([kod]) => roller.has(kod));
+      const alan = document.getElementById('upRolesDesktop');
+      alan.replaceChildren();
+      for (const [, baslik, aciklama] of etkinler) {
+        const satir = document.createElement('div');
+        satir.className = 'profil-rol-satiri';
+        const metin = document.createElement('div');
+        const ad = document.createElement('strong'); ad.textContent = baslik;
+        const bilgi = document.createElement('small'); bilgi.textContent = aciklama;
+        const durum = document.createElement('span'); durum.textContent = 'Etkin';
+        metin.append(ad, bilgi); satir.append(metin, durum); alan.append(satir);
+      }
+      if (!etkinler.length) {
+        const bilgi = document.createElement('p');
+        bilgi.textContent = 'Bu hesap için etkin panel rolü bulunamadı.';
+        alan.append(bilgi);
+      }
+      const basvuru = profil.magaza_basvurusu;
+      if (basvuru && basvuru.status !== 'active' && !roller.has('store_owner')) {
+        const bilgi = document.createElement('p');
+        bilgi.className = 'profil-rol-basvuru';
+        bilgi.textContent = `Mağaza başvurusu: ${basvuru.status === 'pending' ? 'incelemede' : basvuru.status === 'rejected' ? 'reddedildi' : basvuru.status}`;
+        alan.append(bilgi);
+      }
+      document.getElementById('upRolesMobile').textContent = etkinler.length
+        ? etkinler.map(([, baslik]) => baslik).join(' · ')
+        : 'Etkin panel rolü bulunamadı.';
+    }
+
+    function profilAlanlariniDoldur(user) {
+      const ad = user.ad || '';
+      const soyad = user.soyad || '';
+      const eposta = user.email || Auth.getUser()?.email || '';
+      document.getElementById('upFirstName').value = ad;
+      document.getElementById('upLastName').value = soyad;
+      document.getElementById('upEmail2').value = eposta;
+      document.getElementById('upPhone').value = user.telefon || '';
+      document.getElementById('upCity').value = user.sehir || '';
+      const tercihler = user.preferences && typeof user.preferences === 'object' ? user.preferences : {};
+      document.getElementById('upStoreType').value = tercihler.price_store_type || 'chain';
+      profilFotografiniGoster(document.getElementById('upAvatar'), user);
+      document.getElementById('upEmail').textContent = eposta || 'E-posta bilgisi bulunamadı';
+      document.getElementById('profilAdBaslik').textContent = [ad, soyad].filter(Boolean).join(' ').trim() || 'Profiliniz';
+      document.getElementById('upCitySummary').textContent = user.sehir || 'Şehir bilgisi girilmemiş';
+      rolleriGoster(user);
+    }
+
+    async function profiliYukle() {
+      try {
+        const user = await api.me();
+        yuklenenProfil = user;
+        profilAlanlariniDoldur(user);
+      } catch (e) {
+        const onbellek = Auth.getUser();
+        if (onbellek) profilAlanlariniDoldur(onbellek);
+        profilMesajiGoster(e.message);
+      }
+    }
+
+    document.getElementById('profileForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      document.getElementById('profileMsg').replaceChildren();
+      const btn = document.getElementById('upSaveBtn');
+      setButtonLoading(btn, true);
+      try {
+        const ad = document.getElementById('upFirstName').value.trim();
+        const soyad = document.getElementById('upLastName').value.trim();
+        if (yuklenenProfil?.ad && !ad) throw new Error('Ad alanı boş bırakılamaz.');
+        if (yuklenenProfil?.soyad && !soyad) throw new Error('Soyad alanı boş bırakılamaz.');
+        const guncelProfil = await api.updateMe({
+          ...(ad ? { ad } : {}),
+          ...(soyad ? { soyad } : {}),
+          telefon: document.getElementById('upPhone').value.trim(),
+          sehir: document.getElementById('upCity').value.trim(),
+          preferences: {
+            ...(yuklenenProfil?.preferences && typeof yuklenenProfil.preferences === 'object' ? yuklenenProfil.preferences : {}),
+            price_store_type: document.getElementById('upStoreType').value,
+          },
+        });
+        yuklenenProfil = { ...yuklenenProfil, ...guncelProfil };
+        Auth.set(Auth.getToken(), Auth.getRefreshToken(), { ...Auth.getUser(),
+          ad: guncelProfil.ad, soyad: guncelProfil.soyad });
+        profilAlanlariniDoldur(yuklenenProfil);
+        profilMesajiGoster('Profil güncellendi.', true);
+      } catch (err) {
+        profilMesajiGoster(err.message);
+      } finally {
+        setButtonLoading(btn, false);
+      }
+    });
+
+    profiliYukle();
+  </script>
+  <script src="../js/pulse-kabuk.js"></script>
+</body>
+</html>

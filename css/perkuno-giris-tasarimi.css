@@ -1,0 +1,26 @@
+/* Overlay/Web sign in.svg örneğinin gerçek ortak oturuma uyarlanmış görünümü. */
+body.pulse-ziyaretci { background:#f6f8fb; font-family:Inter,'Segoe UI',sans-serif; color:#18232d; }
+body.pulse-ziyaretci .auth-wrapper { max-width:760px; padding:48px 20px; }
+body.pulse-ziyaretci .auth-card { border:1px solid #e3e8f0; border-radius:24px; box-shadow:0 18px 50px rgba(24,35,45,.055); }
+body.pulse-ziyaretci .auth-card .col-lg-6:first-child { display:none; }
+body.pulse-ziyaretci .auth-card .col-lg-6:last-child { width:100%; }
+body.pulse-ziyaretci .auth-right { padding:48px 56px 42px; }
+body.pulse-ziyaretci .perkuno-giris-marka { display:inline-block; width:180px; height:60px; margin:0 0 22px; }
+body.pulse-ziyaretci .perkuno-giris-marka img { display:block; width:180px; height:60px; object-fit:contain; object-position:left center; }
+body.pulse-ziyaretci .auth-right h2 { color:#18232d; font-size:clamp(31px,4vw,48px); font-weight:700 !important; letter-spacing:-.04em; line-height:1.15; }
+body.pulse-ziyaretci .auth-right > p:first-of-type { color:#66768a !important; font-size:15px; }
+body.pulse-ziyaretci .form-label { margin-bottom:8px; color:#596b7f; font-size:14px; font-weight:600; }
+body.pulse-ziyaretci .form-control { min-height:56px; padding:14px 17px; border:1px solid #dfe6ef; border-radius:12px; background:#fff; color:#18232d; font-size:16px; }
+body.pulse-ziyaretci .form-control::placeholder { color:#8492a3; }
+body.pulse-ziyaretci .btn { min-height:48px; border-radius:10px; font-size:14px; font-weight:700; }
+body.pulse-ziyaretci .btn-primary { background:#2455e8; border-color:#2455e8; }
+body.pulse-ziyaretci .btn-outline-secondary { border-color:#dfe6ef; color:#18232d; }
+body.pulse-ziyaretci .small-link { color:#66768a; font-size:13px; }
+body.pulse-ziyaretci .small-link a { font-size:13px; }
+@media(max-width:600px) {
+  body.pulse-ziyaretci .auth-wrapper { align-items:flex-start; padding:18px 12px; }
+  body.pulse-ziyaretci .auth-card { border-radius:18px; }
+  body.pulse-ziyaretci .auth-right { padding:25px 20px 28px; }
+  body.pulse-ziyaretci .perkuno-giris-marka { margin-bottom:18px; }
+  body.pulse-ziyaretci .auth-right h2 { font-size:32px; }
+}

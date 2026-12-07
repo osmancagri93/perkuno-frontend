@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Perkuno · Ürün kataloğu</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../js/pulse-tasarim.css" rel="stylesheet">
+  <style>
+    body.pulse-sayfa .perkuno-kesif { color:#18232d; }
+    body.pulse-sayfa .perkuno-kesif .kesif-ust-satir { display:flex; justify-content:space-between; gap:16px; align-items:center; margin:0 0 18px; }
+    body.pulse-sayfa .perkuno-kesif .kesif-ust-satir .perkuno-sayfa-kimligi { margin:0; }
+    body.pulse-sayfa .perkuno-kesif .kesif-veri-etiketi { color:#7a8795; font-size:.73rem; }
+    body.pulse-sayfa .perkuno-kesif .perkuno-giris { margin-bottom:20px; }
+    body.pulse-sayfa .perkuno-kesif .perkuno-giris h1 { font-size:clamp(1.9rem,2.7vw,2.25rem); line-height:1.18; margin-bottom:18px; }
+    body.pulse-sayfa .perkuno-kesif .perkuno-giris p { font-size:.9rem; line-height:1.55; }
+    body.pulse-sayfa .perkuno-kesif .perkuno-kategori-secimi { margin:0 0 20px; gap:8px; }
+    body.pulse-sayfa .perkuno-kesif .perkuno-kategori-secimi button { min-height:44px; padding:10px 19px; background:#fff; border-color:#dfe5ef; font-size:.82rem; }
+    body.pulse-sayfa .perkuno-kesif .perkuno-kategori-secimi button[aria-pressed="true"] { background:#2455e8; border-color:#2455e8; color:#fff; }
+    body.pulse-sayfa .perkuno-kesif .perkuno-kesif-govde { grid-template-columns:250px minmax(0,1fr); gap:24px; }
+    body.pulse-sayfa .perkuno-kesif .perkuno-filtre { position:static; padding:24px; border:1px solid #e0e6ef; border-radius:16px; box-shadow:none; }
+    body.pulse-sayfa .perkuno-kesif .perkuno-filtre h2 { font-size:1.05rem; margin-bottom:24px !important; }
+    body.pulse-sayfa .perkuno-kesif .perkuno-filtre .form-label { font-size:.78rem; color:#596b7f; font-weight:500; margin-bottom:10px; }
+    body.pulse-sayfa .perkuno-kesif .perkuno-filtre .form-control,
+    body.pulse-sayfa .perkuno-kesif .perkuno-filtre .form-select { background:#f3f6fa; border:0; border-radius:8px; min-height:40px; font-size:.82rem; padding:8px 10px; }
+    body.pulse-sayfa .perkuno-kesif .perkuno-filtre .btn { width:auto !important; min-height:42px; padding:8px 20px; }
+    body.pulse-sayfa .perkuno-kesif .perkuno-filtre #filtreSifirla { display:block; margin-top:10px !important; }
+    body.pulse-sayfa .perkuno-kesif .kesif-sonuc-baslik { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:16px; min-height:24px; }
+    body.pulse-sayfa .perkuno-kesif .kesif-sonuc-baslik #durum { color:#18232d !important; font-size:.88rem; font-weight:700; }
+    body.pulse-sayfa .perkuno-kesif .kesif-siralama { color:#65758a; font-size:.76rem; white-space:nowrap; }
+    body.pulse-sayfa .perkuno-kesif #liste.pulse-urun-izgara { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 24px; }
+    body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-kart { display:flex; flex-direction:column; gap:0; min-height:220px; padding:22px 20px; border:1px solid #dfe5ef; border-radius:15px; box-shadow:none; background:#fff; }
+    body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-gorsel { display:grid; }
+    body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-bilgi { display:flex; flex-direction:column; gap:0; flex:1; }
+    body.pulse-sayfa .perkuno-kesif .kesif-urun-turu { color:#5d7085; font-size:.72rem; text-transform:uppercase; letter-spacing:.025em; margin:0 0 14px; }
+    body.pulse-sayfa .perkuno-kesif #liste h3 { font-size:1.18rem; font-weight:750; line-height:1.26; margin:0 0 14px; }
+    body.pulse-sayfa .perkuno-kesif #liste h3 a { text-decoration:none; color:#18232d; }
+    body.pulse-sayfa .perkuno-kesif #liste h3 a:hover { color:#2455e8; text-decoration:underline; }
+    body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-fiyat { font-size:1.83rem; line-height:1.1; font-weight:800; letter-spacing:-.04em; color:#18232d; margin:0 0 12px; }
+    body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-fiyat.fiyatsiz { color:#596b7f; font-size:.94rem; font-weight:600; letter-spacing:0; line-height:1.4; }
+    body.pulse-sayfa .perkuno-kesif .kesif-kaynak { color:#65758a; font-size:.76rem; line-height:1.35; }
+    body.pulse-sayfa .perkuno-kesif .kesif-kart-eylem { display:flex; justify-content:flex-end; align-items:center; margin-top:12px; padding-top:10px; border-top:1px solid #f0f3f7; }
+    body.pulse-sayfa .perkuno-kesif .kesif-kart-eylem a { color:#2455e8; font-size:.75rem; font-weight:700; text-decoration:none; }
+    body.pulse-sayfa .perkuno-kesif .kesif-kart-eylem a:hover { text-decoration:underline; }
+    body.pulse-sayfa .perkuno-kesif .kesif-alt-aksiyon { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:13px; font-size:.77rem; }
+    body.pulse-sayfa .perkuno-kesif .kesif-alt-aksiyon a { color:#2455e8; text-decoration:none; font-weight:650; }
+    body.pulse-sayfa .perkuno-kesif .kesif-alt-aksiyon a:hover { text-decoration:underline; }
+    body.pulse-sayfa .perkuno-kesif .kesif-sayfalama { display:flex; align-items:center; gap:10px; margin-top:18px; }
+    body.pulse-sayfa .perkuno-kesif .kesif-sayfalama .btn { background:#fff; border:1px solid #dfe5ef; color:#18232d; font-size:.8rem; min-height:42px; }
+    body.pulse-sayfa .perkuno-kesif .kesif-sayfalama .btn:disabled { opacity:.45; }
+    body.pulse-sayfa .perkuno-kesif .kesif-sayfalama #sayfa { color:#65758a; font-size:.78rem; }
+    body.pulse-sayfa .perkuno-kesif .perkuno-barkod { margin-top:22px; box-shadow:none; padding:22px; }
+    .barkod-video { display:block; width:min(100%,420px); aspect-ratio:4/3; object-fit:cover; border-radius:14px; background:#111827; }
+    .barkod-video[hidden] { display:none; }
+    body.pulse-sayfa .perkuno-kesif .kesif-mobil-filtreler { display:none; }
+    @media(max-width:760px) {
+      body.pulse-sayfa .perkuno-kesif .kesif-ust-satir,
+      body.pulse-sayfa .perkuno-kesif .perkuno-giris p,
+      body.pulse-sayfa .perkuno-kesif .perkuno-kategori-secimi,
+      body.pulse-sayfa .perkuno-kesif .kesif-siralama { display:none; }
+      body.pulse-sayfa .perkuno-kesif .perkuno-giris { margin:4px 0 20px; }
+      body.pulse-sayfa .perkuno-kesif .perkuno-giris h1 { font-size:clamp(1.75rem,7vw,2.1rem); line-height:1.1; margin:0; }
+      body.pulse-sayfa .perkuno-kesif .kesif-mobil-filtreler { display:grid; gap:16px; margin-bottom:20px; }
+      body.pulse-sayfa .perkuno-kesif .kesif-mobil-filtreler button { width:100%; text-align:left; display:flex; justify-content:space-between; align-items:center; min-height:46px; padding:11px 18px; border:1px solid #dfe5ef; background:#fff; border-radius:10px; color:#18232d; font-weight:700; font-size:.85rem; }
+      body.pulse-sayfa .perkuno-kesif .kesif-mobil-filtreler button i { font-size:.8rem; }
+      body.pulse-sayfa .perkuno-kesif .perkuno-kesif-govde { display:block; }
+      body.pulse-sayfa .perkuno-kesif .perkuno-filtre { display:none; margin:0 0 20px; }
+      body.pulse-sayfa .perkuno-kesif .perkuno-filtre.acik { display:block; }
+      body.pulse-sayfa .perkuno-kesif #liste.pulse-urun-izgara { grid-template-columns:minmax(0,1fr); gap:20px; }
+      body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-kart { min-height:215px; padding:20px; }
+      body.pulse-sayfa .perkuno-kesif .kesif-sonuc-baslik.basarili { display:none; }
+      body.pulse-sayfa .perkuno-kesif .kesif-alt-aksiyon { justify-content:space-between; }
+    }
+  </style>
+  <link href="../js/kesif-tasarimi.css" rel="stylesheet">
+</head>
+<body class="pulse-sayfa" data-pulse-rol="kullanici">
+  <main class="pulse-icerik perkuno-kesif container-fluid py-4">
+    <div class="kesif-ust-satir"><span class="perkuno-sayfa-kimligi">PERKUNO / KEŞFET</span><span class="kesif-veri-etiketi">Kaynaklı mağaza fiyatları · Ürün kataloğu</span></div>
+    <header class="perkuno-giris"><h1>İyi keşifler. Doğru kararlar.</h1><p>Güncel fiyatları ve süresi dolmuş son gözlemleri tarihleriyle görün. Eski tutarlar bugünkü fiyat değildir.</p><a id="kadikoyPilot" class="btn btn-outline-primary" hidden>İstanbul / Kadıköy fiyat pilotunu gör</a></header>
+    <nav id="kategoriCipleri" class="perkuno-kategori-secimi" aria-label="Ürün kategorileri"></nav>
+    <div class="kesif-mobil-filtreler">
+      <button id="filtreAc" type="button" aria-controls="filtrePaneli" aria-expanded="false">Gelişmiş filtreler <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+      <button id="filtreOzeti" type="button" aria-controls="filtrePaneli" aria-expanded="false">Tüm ürünler / Tüm bölgeler <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+    </div>
+    <div class="perkuno-kesif-govde">
+      <aside id="filtrePaneli" class="perkuno-filtre" aria-label="Ürün filtreleri">
+        <h2 class="h6 fw-bold mb-3">Aramayı daralt</h2>
+        <form id="filtreFormu">
+          <div class="mb-3"><label for="bolge" class="form-label">Bölge</label><select id="bolge" class="form-select"><option value="">Tüm bölgeler</option></select></div>
+          <div class="mb-3"><label for="kategori" class="form-label">Kategori</label><select id="kategori" class="form-select"><option value="">Tüm kategoriler</option></select></div>
+          <div class="mb-3"><label for="arama" class="form-label">Ürün adı</label><input id="arama" type="search" class="form-control" maxlength="100" placeholder="Ürün ara"></div>
+          <p class="small text-secondary">Mağaza kaynaklı fiyatlar ve yönetici onaylı kullanıcı gözlemleri ayrı etiketlenir. Konumsuz web fiyatının bölgesi doğrulanmamıştır.</p>
+          <button class="btn btn-primary" type="submit">Filtreleri uygula</button>
+          <button id="filtreSifirla" class="btn btn-outline-secondary mt-2" type="button">Sıfırla</button>
+          <p id="filtreDurumu" class="small text-secondary mt-2 mb-0" role="status"></p>
+        </form>
+        <section class="perkuno-barkod" aria-label="Barkodla ürün arama">
+          <h3>Barkodla ürün bul</h3>
+          <p>8–14 haneli barkodu yazın veya kamerayla okutun.</p>
+          <form id="barkodFormu">
+            <label for="barkod" class="form-label">Ürün barkodu</label>
+            <input id="barkod" type="search" class="form-control" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="8–14 haneli barkod">
+            <button type="submit" class="btn btn-outline-primary">Barkodu ara</button>
+            <button id="barkodTara" type="button" class="btn btn-outline-primary"><i class="bi bi-upc-scan me-1" aria-hidden="true"></i>Kamerayla tara</button>
+            <button id="barkodDurdur" type="button" class="btn btn-outline-secondary" hidden>Taramayı durdur</button>
+          </form>
+          <video id="barkodVideo" class="barkod-video" aria-label="Barkod kamerası" playsinline muted hidden></video>
+          <p id="barkodDurum" role="status">Katalogda kayıtlı bir barkodu arayabilirsiniz.</p>
+        </section>
+      </aside>
+      <div>
+        <section aria-label="Ürün listesi">
+          <div class="kesif-sonuc-baslik"><div id="durum" role="status">Ürünler yükleniyor...</div><span class="kesif-siralama">Ürün adına göre sıralı</span></div>
+          <div id="liste" class="pulse-urun-izgara"></div>
+          <div class="kesif-alt-aksiyon"><span>Fiyatlar gözlem tarihine aittir; mağazada değişmiş olabilir.</span><a href="urun-oner.html">Ürün öner</a><a href="price-entry.html">Fiyat bildir</a></div>
+          <div class="kesif-sayfalama"><button id="onceki" class="btn" type="button">Önceki</button><span id="sayfa"></span><button id="sonraki" class="btn" type="button">Sonraki</button><button id="dahaFazla" class="btn" type="button" hidden>Daha fazla ürün göster</button></div>
+        </section>
+      </div>
+    </div>
+  </main>  <script src="../js/api.js"></script>
+  <script src="../js/urun-gorseli.js"></script>
+  <script src="../js/barkod-tarayici.js"></script>
+  <script src="../js/pulse-kabuk.js"></script>
+  <script>
+    requireAuth();
+    let sayfa = 1;
+    let yuklemeSirasi = 0;
+    let etkinBarkod = '';
+    const durum = document.getElementById('durum');
+    const filtrePaneli = document.getElementById('filtrePaneli');
+    const mobilEkran = window.matchMedia('(max-width:767px)');
+    function mobilFiltreyiAyarla(acik) {
+      filtrePaneli.classList.toggle('acik', acik);
+      for (const kimlik of ['filtreAc', 'filtreOzeti']) document.getElementById(kimlik).setAttribute('aria-expanded', String(acik));
+    }
+    function filtreOzetiniGuncelle() {
+      const kategori = document.getElementById('kategori');
+      const bolge = document.getElementById('bolge');
+      const metin = etkinBarkod ? `Barkod: ${etkinBarkod}` : [
+        kategori.selectedOptions[0]?.textContent || 'Tüm ürünler',
+        bolge.selectedOptions[0]?.textContent || 'Tüm bölgeler',
+      ].join(' / ');
+      document.getElementById('filtreOzeti').firstChild.textContent = metin + ' ';
+    }
+    function bolgeSeciminiKaydet() {
+      const alan = document.getElementById('bolge');
+      const kimlik = alan.value;
+      const ad = kimlik ? alan.selectedOptions[0]?.textContent || '' : '';
+      window.PerkunoBolge?.sec(kimlik, ad);
+      const adres = new URL(location.href);
+      if (kimlik) adres.searchParams.set('region_id', kimlik);
+      else adres.searchParams.delete('region_id');
+      history.replaceState(null, '', adres);
+      filtreOzetiniGuncelle();
+    }
+    for (const kimlik of ['filtreAc', 'filtreOzeti']) document.getElementById(kimlik).addEventListener('click', () => mobilFiltreyiAyarla(!filtrePaneli.classList.contains('acik')));
+    function filtreHatasiniGoster(ileti) {
+      const alan = document.getElementById('filtreDurumu');
+      alan.textContent = [alan.textContent.trim(), ileti].filter(Boolean).join(' ');
+    }
+    function secenekEkle(alan, kayitlar, ad) {
+      for (const kayit of kayitlar) alan.add(new Option(ad(kayit), String(kayit.id)));
+    }
+    function kategoriCipleriniGuncelle() {
+      const secili = document.getElementById('kategori').value;
+      document.querySelectorAll('#kategoriCipleri button').forEach(dugme => {
+        dugme.setAttribute('aria-pressed', String(dugme.dataset.kategori === secili));
+      });
+    }
+    function kategoriCipleriniOlustur(kategoriler) {
+      const alan = document.getElementById('kategoriCipleri');
+      alan.replaceChildren();
+      for (const kayit of [{ id: '', name: 'Tüm ürünler' }, ...kategoriler]) {
+        const dugme = document.createElement('button');
+        dugme.type = 'button';
+        dugme.dataset.kategori = String(kayit.id);
+        dugme.textContent = kayit.name;
+        dugme.addEventListener('click', () => {
+          document.getElementById('kategori').value = dugme.dataset.kategori;
+          etkinBarkod = '';
+          document.getElementById('barkod').value = '';
+          sayfa = 1;
+          kategoriCipleriniGuncelle();
+          filtreOzetiniGuncelle();
+          urunleriYukle();
+        });
+        alan.append(dugme);
+      }
+      kategoriCipleriniGuncelle();
+    }
+    function urunSatiri(urun) {
+      const satir = document.createElement('article'); satir.className = 'pulse-kart pulse-urun-kart';
+      const baglanti = document.createElement('a'); baglanti.className = 'kesif-urun-baglanti';
+      const gorsel = urunGorseliOlustur(urun, 'pulse-urun-gorsel');
+      const bilgi = document.createElement('div'); bilgi.className = 'pulse-urun-bilgi';
+      const tur = document.createElement('div'); tur.className = 'kesif-urun-turu';
+      tur.textContent = [urun.product_categories?.name, urun.unit_size].filter(Boolean).join(' / ') || 'Ürün';
+      const bolge = document.getElementById('bolge').value;
+      const baslikSarmali = document.createElement('h3'); baslikSarmali.textContent = urun.name;
+      const fiyat = document.createElement('div'); fiyat.className = 'pulse-urun-fiyat';
+      const gecerliReferans = kayit => kayit && Number.isFinite(Number(kayit.fiyat)) && Number(kayit.fiyat) > 0;
+      const onayliFiyatVar = bolge && gecerliReferans(urun.guncel_fiyat);
+      const ornekOnayli = !bolge && urun.ornek_fiyat?.fiyat_turu === 'onayli'
+        && gecerliReferans(urun.ornek_fiyat) ? urun.ornek_fiyat : null;
+      const onayliKayit = onayliFiyatVar ? urun.guncel_fiyat : ornekOnayli;
+      const bolgeselReferans = bolge && gecerliReferans(urun.referans_fiyat)
+        && urun.referans_fiyat.konum_kapsami === 'region'
+        && String(urun.referans_fiyat.region_id) === bolge ? urun.referans_fiyat : null;
+      const ornekReferans = !bolge && urun.ornek_fiyat?.fiyat_turu === 'referans'
+        && gecerliReferans(urun.ornek_fiyat)
+        && urun.ornek_fiyat.konum_kapsami === 'region'
+        && urun.ornek_fiyat.region_id != null ? urun.ornek_fiyat : null;
+      const konumsuzReferans = gecerliReferans(urun.konumsuz_referans_fiyat)
+        && urun.konumsuz_referans_fiyat.konum_kapsami === 'unlocated_web'
+        && urun.konumsuz_referans_fiyat.region_id == null ? urun.konumsuz_referans_fiyat : null;
+      const anaReferans = bolgeselReferans || ornekReferans || konumsuzReferans;
+      const sonGozlem = !onayliKayit && !anaReferans && gecerliReferans(urun.son_gozlem_fiyati)
+        && urun.son_gozlem_fiyati.guncel_mi === false ? urun.son_gozlem_fiyati : null;
+      if (!onayliKayit && !anaReferans && !sonGozlem) return null;
+      const detayBolgesi = bolge || String(ornekOnayli?.region_id || ornekReferans?.region_id || sonGozlem?.region_id || '');
+      baglanti.href = 'urun-detay.html?' + new URLSearchParams({ id: urun.id,
+        ...(detayBolgesi ? { region_id: detayBolgesi } : {}) });
+      const tutar = Number(onayliKayit?.fiyat);
+      const referansTutar = Number(anaReferans?.fiyat);
+      if (onayliKayit) fiyat.textContent = '₺' + tutar.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      else if (anaReferans) {
+        fiyat.classList.add('referans');
+        fiyat.textContent = '₺' + referansTutar.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      } else if (sonGozlem) {
+        fiyat.classList.add('referans');
+        fiyat.textContent = '₺' + Number(sonGozlem.fiyat).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      const bolgeSatiri = document.createElement('div');
+      bolgeSatiri.className = 'kesif-bolge' + (onayliKayit ? ' onayli' : '');
+      const bolgeAdi = onayliKayit?.bolge_adi || anaReferans?.bolge_adi || sonGozlem?.bolge_adi ||
+        (bolge ? document.getElementById('bolge').selectedOptions[0]?.textContent || '' : '');
+      const konumsuzUyari = `Konumu doğrulanmamış web fiyatı · ${bolge ? 'seçtiğiniz bölge için doğrulanmadı' : 'bölgesel fiyat değil'}`;
+      bolgeSatiri.textContent = onayliFiyatVar
+        ? `${bolgeAdi || 'Seçili bölge'} · Yönetici onaylı kullanıcı fiyatı`
+        : ornekOnayli
+          ? `${bolgeAdi || 'Kaynak bölge'} · Örnek kullanıcı fiyatı; genel fiyat değil`
+        : bolgeselReferans
+          ? `${bolgeAdi || 'Seçili bölge'} · Mağaza kaynaklı fiyat`
+          : ornekReferans
+            ? `${bolgeAdi || 'Kaynak bölge'} · Örnek mağaza fiyatı; genel fiyat değil`
+            : sonGozlem ? `${sonGozlem.bolge_adi || (sonGozlem.konum_kapsami === 'unlocated_web' ? 'Konumu doğrulanmamış web fiyatı' : 'Kaynak bölge')} · Son gözlem, güncel değil`
+              : konumsuzUyari;
+      const fiyatTuru = document.createElement('div');
+      fiyatTuru.className = 'kesif-fiyat-turu';
+      if (ornekOnayli) fiyatTuru.textContent = 'Yönetici onaylı kullanıcı gözlemi · Örnek bölge';
+      else if (!onayliFiyatVar && anaReferans) fiyatTuru.textContent = bolgeselReferans || ornekReferans
+        ? 'Mağaza kaynaklı fiyat · Kullanıcı gözlemi değil' : konumsuzUyari;
+      else if (sonGozlem) fiyatTuru.textContent = `Güncel değil · Gösterim süresi ${sonGozlem.gecerlilik_sonu || 'bilinmeyen tarihte'} sona erdi`;
+      const magaza = document.createElement('div'); magaza.className = 'kesif-kaynak';
+      const tarih = onayliKayit?.entry_date && new Date(onayliKayit.entry_date);
+      const tarihMetni = tarih && !Number.isNaN(tarih.getTime()) ? tarih.toLocaleDateString('tr-TR') : '';
+      const referansTarihi = anaReferans?.gozlem_tarihi && new Date(anaReferans.gozlem_tarihi);
+      const referansTarihMetni = referansTarihi && !Number.isNaN(referansTarihi.getTime())
+        ? referansTarihi.toLocaleDateString('tr-TR') : '';
+      magaza.textContent = onayliKayit?.store_name
+        ? `${onayliKayit.store_name}${tarihMetni ? ' · Son gözlem ' + tarihMetni : ''}`
+        : anaReferans
+          ? `${anaReferans.magaza_adi || 'Mağaza'}${referansTarihMetni ? ' · Kaynak gözlemi ' + referansTarihMetni : ''}${anaReferans.kaynak_notu ? ' · ' + anaReferans.kaynak_notu.split(';')[0] : ''}`
+          : sonGozlem ? `${sonGozlem.magaza_adi || 'Mağaza'} · Son gözlem ${sonGozlem.gozlem_tarihi || '—'} · Güncel değil`
+            : 'Kaynak bilgisi bulunamadı.';
+      bilgi.append(tur, baslikSarmali, fiyat);
+      if (fiyatTuru.textContent) bilgi.append(fiyatTuru);
+      bilgi.append(bolgeSatiri, magaza);
+      for (const [referans, konumsuzMu] of [[bolgeselReferans, false], [ornekReferans, false], [konumsuzReferans, true]]) {
+        if (!referans) continue;
+        const referansSatiri = document.createElement('div');
+        referansSatiri.className = 'kesif-referans';
+        const referansTarihi = referans.gozlem_tarihi && new Date(referans.gozlem_tarihi);
+        const referansTarihMetni = referansTarihi && !Number.isNaN(referansTarihi.getTime())
+          ? referansTarihi.toLocaleDateString('tr-TR') : '';
+        const etiket = konumsuzMu ? konumsuzUyari :
+          referans === ornekReferans ? 'Örnek bölge mağaza fiyatı · Genel fiyat değil' : 'Mağaza kaynaklı fiyat · Kullanıcı gözlemi değil';
+        const tutarMetni = onayliKayit || referans !== anaReferans
+          ? ': ₺' + Number(referans.fiyat).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '';
+        const kaynakKapsami = !konumsuzMu && referans.kaynak_notu
+          ? ' · ' + referans.kaynak_notu.split(';')[0] : '';
+        referansSatiri.textContent = `${etiket}${tutarMetni}${referans.magaza_adi ? ' · ' + referans.magaza_adi : ''}${kaynakKapsami}${referansTarihMetni ? ' · ' + referansTarihMetni : ''}`;
+        bilgi.append(referansSatiri);
+      }
+      baglanti.append(gorsel, bilgi); satir.append(baglanti);
+      if (urun.image_url && urun.image_rights === 'licensed' && urun.image_source_url?.startsWith('https://world.openfoodfacts.org/')) {
+        const gorselAtfi = document.createElement('small');
+        gorselAtfi.className = 'kesif-gorsel-atfi';
+        const kaynak = document.createElement('a');
+        kaynak.href = urun.image_source_url;
+        kaynak.target = '_blank';
+        kaynak.rel = 'noopener noreferrer';
+        kaynak.textContent = 'Fotoğraf: Open Food Facts contributors';
+        const lisans = document.createElement('a');
+        lisans.href = 'https://creativecommons.org/licenses/by-sa/3.0/';
+        lisans.target = '_blank';
+        lisans.rel = 'noopener noreferrer';
+        lisans.textContent = 'CC BY-SA 3.0';
+        gorselAtfi.append(kaynak, document.createTextNode(' · '), lisans, document.createTextNode(' · WebP olarak küçültüldü'));
+        satir.append(gorselAtfi);
+      }
+      return satir;
+    }
+    async function urunleriYukle({ biriktir = false } = {}) {
+      const sira = ++yuklemeSirasi;
+      const dahaFazla = document.getElementById('dahaFazla');
+      dahaFazla.disabled = true;
+      durum.textContent = 'Ürünler yükleniyor...';
+      document.querySelector('.kesif-sonuc-baslik').classList.remove('basarili');
+      if (!biriktir) {
+        document.getElementById('liste').replaceChildren();
+        document.getElementById('sayfa').textContent = '';
+        document.getElementById('onceki').disabled = true;
+        document.getElementById('sonraki').disabled = true;
+        dahaFazla.hidden = true;
+      }
+      try {
+        const parametreler = etkinBarkod
+          ? { page: sayfa, barcode: etkinBarkod }
+          : { page: sayfa, q: document.getElementById('arama').value.trim() };
+        parametreler.include_historical = '1';
+        const kategori = document.getElementById('kategori').value;
+        const bolge = document.getElementById('bolge').value;
+        if (kategori && !etkinBarkod) parametreler.category_id = kategori;
+        if (bolge) parametreler.region_id = bolge;
+        const sonuc = await api.katalogUrunleri(parametreler);
+        if (sira !== yuklemeSirasi) return;
+        const liste = document.getElementById('liste');
+        if (!biriktir) liste.replaceChildren();
+        const urunler = Array.isArray(sonuc.data) ? sonuc.data : [];
+        const kartlar = urunler.map(urunSatiri).filter(Boolean);
+        liste.append(...kartlar);
+        if (!kartlar.length && !biriktir) {
+          const bos = document.createElement('p'); bos.className = 'pulse-kart pulse-bos-durum';
+          bos.textContent = etkinBarkod
+            ? 'Bu barkod için fiyat gözlemi olan katalog ürünü bulunamadı. Ürünü fiyat girişinde bildirebilirsiniz; bu işlem otomatik katalog ürünü oluşturmaz.'
+            : 'Bu filtrede fiyat gözlemi olan ürün bulunamadı. Başka bir arama veya bölge deneyebilirsin.';
+          liste.append(bos);
+          if (etkinBarkod) {
+            const serbestGiris = document.createElement('a');
+            serbestGiris.className = 'btn btn-outline-primary mt-2';
+            serbestGiris.href = 'price-entry.html?' + new URLSearchParams({ barcode: etkinBarkod });
+            serbestGiris.textContent = 'Ürün adıyla fiyat gir';
+            bos.append(document.createElement('br'), serbestGiris);
+            const urunOner = document.createElement('a');
+            urunOner.className = 'btn btn-outline-primary mt-2 ms-2';
+            urunOner.href = 'urun-oner.html?' + new URLSearchParams({ barcode: etkinBarkod });
+            urunOner.textContent = 'Ürünü kataloğa öner';
+            bos.append(urunOner);
+          }
+        }
+        durum.textContent = biriktir && !kartlar.length ? 'Başka fiyat gözlemi bulunamadı.'
+          : kartlar.length ? `${sonuc.total} fiyat gözlemi olan katalog ürünü bulundu. Süresi dolanlar ayrıca etiketlendi.` : 'Fiyat gözlemi olan katalog ürünü bulunamadı.';
+        document.querySelector('.kesif-sonuc-baslik').classList.toggle('basarili', Boolean(sonuc.total));
+        if (etkinBarkod) {
+          document.getElementById('barkodDurum').textContent = kartlar.length
+            ? `${etkinBarkod} barkoduyla ${sonuc.total} fiyat gözlemi olan katalog ürünü bulundu. Doğru ürün ve paket bilgisini seçin.`
+            : `${etkinBarkod} barkoduyla fiyat gözlemi olan katalog ürünü bulunamadı. Fiyat girişinde ürünü arayabilirsiniz.`;
+        }
+        document.getElementById('sayfa').textContent = `Sayfa ${sayfa}`;
+        document.getElementById('onceki').disabled = sayfa <= 1;
+        const devamVar = urunler.length > 0 && sayfa * sonuc.limit < sonuc.total;
+        document.getElementById('sonraki').disabled = !devamVar;
+        dahaFazla.hidden = !devamVar;
+        dahaFazla.disabled = false;
+      } catch (hata) {
+        if (sira === yuklemeSirasi) {
+          if (biriktir) sayfa = Math.max(1, sayfa - 1);
+          durum.textContent = hata.message;
+          if (etkinBarkod) document.getElementById('barkodDurum').textContent = hata.message;
+          dahaFazla.disabled = false;
+        }
+      }
+    }
+    document.getElementById('filtreFormu').addEventListener('submit', olay => {
+      olay.preventDefault();
+      tarayici.durdur('Kamera kapatıldı. Ürün filtreleri gösteriliyor.');
+      etkinBarkod = '';
+      document.getElementById('barkod').value = '';
+      document.getElementById('barkodDurum').textContent = 'Barkod araması temizlendi. Ürün filtreleri gösteriliyor.';
+      sayfa = 1;
+      kategoriCipleriniGuncelle();
+      bolgeSeciminiKaydet();
+      mobilFiltreyiAyarla(false);
+      urunleriYukle();
+    });
+    document.getElementById('filtreSifirla').addEventListener('click', () => {
+      tarayici.durdur('Kamera kapatıldı. Filtreler temizlendi.');
+      document.getElementById('filtreFormu').reset();
+      document.getElementById('barkod').value = '';
+      etkinBarkod = '';
+      sayfa = 1;
+      kategoriCipleriniGuncelle();
+      bolgeSeciminiKaydet();
+      urunleriYukle();
+    });
+    document.getElementById('bolge').addEventListener('change', () => {
+      sayfa = 1;
+      bolgeSeciminiKaydet();
+      urunleriYukle();
+    });
+    document.getElementById('onceki').addEventListener('click', () => { if (sayfa > 1) { sayfa--; urunleriYukle(); } });
+    document.getElementById('sonraki').addEventListener('click', () => { sayfa++; urunleriYukle(); });
+    document.getElementById('dahaFazla').addEventListener('click', () => {
+      sayfa++;
+      urunleriYukle({ biriktir: true });
+    });
+    mobilEkran.addEventListener('change', () => { sayfa = 1; urunleriYukle(); });
+    document.querySelector('.pulse-ust-bolge')?.addEventListener('click', olay => {
+      olay.preventDefault();
+      if (mobilEkran.matches) mobilFiltreyiAyarla(true);
+      const alan = document.getElementById('bolge');
+      alan.scrollIntoView({ block: 'center' });
+      alan.focus({ preventScroll: true });
+    });
+    document.getElementById('arama').value = (new URLSearchParams(location.search).get('q') || '').slice(0, 100);
+    async function barkoduAra(kod) {
+      const temizKod = String(kod || '').trim();
+      const barkodDurum = document.getElementById('barkodDurum');
+      if (!/^\d{8,14}$/.test(temizKod)) {
+        barkodDurum.textContent = 'Barkod yalnız rakamlardan oluşmalı ve 8–14 haneli olmalı.';
+        return;
+      }
+      tarayici.durdur('Kamera kapatıldı. Barkod katalogda aranıyor...');
+      document.getElementById('barkod').value = temizKod;
+      document.getElementById('arama').value = '';
+      document.getElementById('kategori').value = '';
+      kategoriCipleriniGuncelle();
+      etkinBarkod = temizKod;
+      sayfa = 1;
+      filtreOzetiniGuncelle();
+      mobilFiltreyiAyarla(false);
+      await urunleriYukle();
+    }
+    document.getElementById('barkodFormu').addEventListener('submit', olay => {
+      olay.preventDefault();
+      barkoduAra(document.getElementById('barkod').value);
+    });
+    const tarayici = barkodTarayicisiKur({
+      video: document.getElementById('barkodVideo'),
+      durum: document.getElementById('barkodDurum'),
+      baslatDugmesi: document.getElementById('barkodTara'),
+      durdurDugmesi: document.getElementById('barkodDurdur'),
+      kodBulundu: barkoduAra,
+    });
+    const baglantiParametreleri = new URLSearchParams(location.search);
+    filtreOzetiniGuncelle();
+    const ilkBarkod = baglantiParametreleri.get('barcode');
+    const gecerliIlkBarkod = ilkBarkod && /^\d{8,14}$/.test(ilkBarkod) ? ilkBarkod : '';
+    if (ilkBarkod && !gecerliIlkBarkod) document.getElementById('barkodDurum').textContent = 'Bağlantıdaki barkod geçersiz; 8–14 haneli bir kod girin.';
+    api.urunKategorileri().then(kategoriler => {
+      secenekEkle(document.getElementById('kategori'), kategoriler, kayit => kayit.name);
+      kategoriCipleriniOlustur(kategoriler);
+      filtreOzetiniGuncelle();
+    }).catch(hata => { filtreHatasiniGoster('Kategoriler yüklenemedi: ' + hata.message); });
+    api.bolgeler().then(bolgeler => {
+      secenekEkle(document.getElementById('bolge'), bolgeler, kayit => kayit.bolge_adi || [kayit.sehir, kayit.ilce].filter(Boolean).join(' / '));
+      const pilotBolge = bolgeler.find(bolge => bolge.sehir === 'İstanbul' && bolge.ilce === 'Kadıköy');
+      if (pilotBolge) {
+        const pilot = document.getElementById('kadikoyPilot');
+        pilot.href = 'urunler.html?' + new URLSearchParams({ region_id: pilotBolge.id });
+        pilot.hidden = false;
+      }
+      const adresBolgesi = baglantiParametreleri.get('region_id') || '';
+      const kayitliBolge = window.PerkunoBolge?.oku?.()?.id || '';
+      const seciliBolge = [adresBolgesi, kayitliBolge]
+        .find(kimlik => bolgeler.some(bolge => String(bolge.id) === kimlik)) || '';
+      document.getElementById('bolge').value = seciliBolge;
+      bolgeSeciminiKaydet();
+      if (gecerliIlkBarkod) barkoduAra(gecerliIlkBarkod);
+      else urunleriYukle();
+    }).catch(hata => {
+      filtreHatasiniGoster('Bölgeler yüklenemedi: ' + hata.message);
+      if (gecerliIlkBarkod) barkoduAra(gecerliIlkBarkod);
+      else urunleriYukle();
+    });
+  </script>
+</body>
+</html>

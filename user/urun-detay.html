@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Perkuno · Ürün detayı</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../js/pulse-tasarim.css" rel="stylesheet">
+  <style>
+    body.pulse-sayfa .perkuno-detay { color:#18232d; }
+    body.pulse-sayfa .perkuno-detay .detay-ust-satir { display:flex; justify-content:space-between; gap:16px; align-items:center; margin:0 0 17px; }
+    body.pulse-sayfa .perkuno-detay .detay-ust-satir .perkuno-sayfa-kimligi { margin:0; }
+    body.pulse-sayfa .perkuno-detay .detay-veri-etiketi { font-size:.73rem; color:#7a8795; }
+    body.pulse-sayfa .perkuno-detay .perkuno-giris { margin-bottom:22px; }
+    body.pulse-sayfa .perkuno-detay .perkuno-giris h1 { font-size:clamp(1.9rem,2.8vw,2.25rem); margin:0 0 16px; }
+    body.pulse-sayfa .perkuno-detay .pulse-geri-baglanti { margin:0; color:#65758a; font-weight:500; font-size:.87rem; }
+    body.pulse-sayfa .perkuno-detay .perkuno-urun-ust { display:grid; grid-template-columns:minmax(295px,360px) minmax(0,1fr); gap:20px; align-items:stretch; }
+    body.pulse-sayfa .perkuno-detay .pulse-kart { border:1px solid #dfe5ef; border-radius:15px; box-shadow:none; padding:24px; }
+    body.pulse-sayfa .perkuno-detay .detay-urun-kart { display:flex; flex-direction:column; align-items:flex-start; }
+    body.pulse-sayfa .perkuno-detay .perkuno-kaynak-etiketi { background:#e8f6ee; color:#157650; border-radius:6px; padding:6px 10px; font-size:.75rem; }
+    body.pulse-sayfa .perkuno-detay .detay-kategori { margin:18px 0 9px; color:#5d7085; font-size:.76rem; text-transform:uppercase; letter-spacing:.025em; }
+    body.pulse-sayfa .perkuno-detay .detay-urun-kart h2 { font-size:clamp(1.7rem,2.5vw,2.2rem); line-height:1.18; font-weight:800; letter-spacing:-.025em; margin:0 0 14px; }
+    body.pulse-sayfa .perkuno-detay #urunBilgileri { color:#65758a; font-size:.83rem; line-height:1.5; margin:0 0 22px; }
+    body.pulse-sayfa .perkuno-detay .detay-fiyat-etiketi { font-size:.82rem; color:#65758a; margin:0 0 6px; }
+    body.pulse-sayfa .perkuno-detay .perkuno-urun-fiyat { font-size:clamp(2.2rem,3.5vw,2.75rem); line-height:1.08; letter-spacing:-.05em; }
+    body.pulse-sayfa .perkuno-detay #fiyatKaynak { font-size:.81rem; color:#65758a; line-height:1.55; margin:12px 0 18px !important; }
+    body.pulse-sayfa .perkuno-detay .detay-urun-kart .btn { margin-top:auto; min-height:44px; }
+    body.pulse-sayfa .perkuno-detay .detay-fiyat-paneli h2 { font-size:1.05rem; margin:0; }
+    body.pulse-sayfa .perkuno-detay .detay-fiyat-paneli .form-select { min-height:40px; padding:7px 10px; font-size:.78rem; }
+    body.pulse-sayfa .perkuno-detay .detay-fiyat-paneli table { font-size:.83rem; margin:6px 0 0; }
+    body.pulse-sayfa .perkuno-detay .detay-fiyat-paneli th { color:#65758a; font-size:.74rem; font-weight:600; border-color:#edf0f5; }
+    body.pulse-sayfa .perkuno-detay .detay-fiyat-paneli td { border-color:#edf0f5; padding:15px 8px; }
+    body.pulse-sayfa .perkuno-detay .detay-fiyat-paneli .detay-tablo-notu { margin:20px 0 0; font-size:.76rem; color:#65758a; }
+    body.pulse-sayfa .perkuno-detay .perkuno-urun-alt { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr); gap:20px; margin:20px 0; }
+    body.pulse-sayfa .perkuno-detay .perkuno-urun-alt h2 { font-size:1.05rem; margin-bottom:14px; }
+    body.pulse-sayfa .perkuno-detay .perkuno-urun-alt p { font-size:.84rem; line-height:1.55; color:#65758a; }
+    body.pulse-sayfa .perkuno-detay .detay-kaynak-satir { display:flex; justify-content:space-between; align-items:start; gap:12px; margin:12px 0; font-size:.82rem; }
+    body.pulse-sayfa .perkuno-detay .detay-kaynak-satir span:first-child { color:#65758a; }
+    body.pulse-sayfa .perkuno-detay .detay-kaynak-satir strong { font-weight:650; text-align:right; }
+    body.pulse-sayfa .perkuno-detay .perkuno-veri-notu { margin-top:0; padding:24px; background:#eaf0ff; border:1px solid #dce6ff; }
+    body.pulse-sayfa .perkuno-detay .perkuno-veri-notu h2 { font-size:1.18rem; }
+    body.pulse-sayfa .perkuno-detay .perkuno-veri-notu p { font-size:.86rem; line-height:1.6; }
+    @media(max-width:760px) {
+      body.pulse-sayfa .perkuno-detay .detay-ust-satir,
+      body.pulse-sayfa .perkuno-detay .perkuno-giris h1 { display:none; }
+      body.pulse-sayfa .perkuno-detay .perkuno-giris { margin:0 0 12px; }
+      body.pulse-sayfa .perkuno-detay .perkuno-urun-ust,
+      body.pulse-sayfa .perkuno-detay .perkuno-urun-alt { display:block; }
+      body.pulse-sayfa .perkuno-detay .detay-urun-kart { background:transparent; border:0; border-radius:0; padding:0; display:block; }
+      body.pulse-sayfa .perkuno-detay .detay-kategori { margin:15px 0 8px; }
+      body.pulse-sayfa .perkuno-detay .detay-urun-kart h2 { font-size:clamp(1.7rem,7vw,2.05rem); margin:0 0 7px; }
+      body.pulse-sayfa .perkuno-detay #urunBilgileri { margin:0 0 18px; }
+      body.pulse-sayfa .perkuno-detay .detay-fiyat-kutu { background:#fff; border:1px solid #dfe5ef; border-radius:15px; padding:21px; margin-bottom:20px; }
+      body.pulse-sayfa .perkuno-detay .perkuno-urun-fiyat { font-size:2.65rem; }
+      body.pulse-sayfa .perkuno-detay .detay-urun-kart .btn { width:100%; }
+      body.pulse-sayfa .perkuno-detay .detay-fiyat-paneli { margin-bottom:20px; }
+      body.pulse-sayfa .perkuno-detay .detay-fiyat-paneli table thead { display:none; }
+      body.pulse-sayfa .perkuno-detay .detay-fiyat-paneli table tbody tr { display:block; padding:12px 0; border-top:1px solid #edf0f5; }
+      body.pulse-sayfa .perkuno-detay .detay-fiyat-paneli table tbody td { display:flex; justify-content:space-between; gap:14px; text-align:right; border:0; padding:4px 0; }
+      body.pulse-sayfa .perkuno-detay .detay-fiyat-paneli table tbody td::before { content:attr(data-label); color:#65758a; text-align:left; }
+      body.pulse-sayfa .perkuno-detay .perkuno-urun-alt .pulse-kart { margin-bottom:20px; }
+    }
+  </style>
+  <link href="../js/urun-detay-tasarimi.css" rel="stylesheet">
+</head>
+<body class="pulse-sayfa" data-pulse-rol="kullanici">
+  <main class="pulse-icerik perkuno-detay container-fluid py-4">
+    <div class="detay-ust-satir"><span class="perkuno-sayfa-kimligi">PERKUNO / KEŞFET</span><span class="detay-veri-etiketi">Kaynaklı mağaza fiyatları · kullanıcı gözlemleri</span></div>
+    <header class="perkuno-giris"><h1>Fiyatı bil. Kaynağını gör.</h1><a class="pulse-geri-baglanti" href="urunler.html">Keşfet / Ürün detayı</a></header>
+    <div id="durum" role="status" aria-live="polite" class="text-secondary mb-3">Ürün yükleniyor...</div>
+    <div class="perkuno-urun-ust">
+      <section class="pulse-kart detay-urun-kart" aria-labelledby="urunAdi">
+        <span id="onayEtiketi" class="perkuno-kaynak-etiketi">Fiyatlar yükleniyor</span>
+        <div id="urunGorselAlani"><div class="detay-urun-gorsel"><i class="bi bi-box-seam" aria-hidden="true"></i></div></div>
+        <p id="urunGorselAtfi" class="detay-gorsel-atfi" hidden></p>
+        <div id="urunKategorisi" class="detay-kategori">Ürün</div>
+        <h2 id="urunAdi">Ürün yükleniyor...</h2>
+        <p id="urunBilgileri">Ürün bilgileri yükleniyor...</p>
+        <div class="detay-fiyat-kutu">
+          <div id="fiyatEtiketi" class="detay-fiyat-etiketi">Güncel kaynak fiyatı</div>
+          <div id="fiyatOzet" class="perkuno-urun-fiyat">—</div>
+          <p id="fiyatKaynak">Bölge ve mağaza bilgisi yükleniyor...</p>
+          <a id="fiyatGir" class="btn btn-primary d-none">Yeni fiyat bildir</a>
+        </div>
+      </section>
+      <section class="pulse-kart detay-gecmis-paneli" aria-labelledby="gecmisBaslik">
+        <div class="detay-gecmis-baslik"><h2 id="gecmisBaslik">Kullanıcı fiyat geçmişi</h2><span>Son 30 gün · yönetici onaylı</span></div>
+        <div id="gecmisGrafikAlani" class="detay-gecmis-grafik" hidden><svg id="gecmisGrafik" viewBox="0 0 600 210" preserveAspectRatio="none" role="img" aria-label="Günlük ortalama fiyat grafiği" hidden></svg></div>
+        <p id="gecmisDurumu" class="detay-gecmis-durumu">Tarihsel veri kontrol ediliyor...</p>
+      </section>
+    </div>
+    <div class="perkuno-urun-alt">
+      <section class="pulse-kart detay-fiyat-paneli" aria-labelledby="fiyatlarBaslik">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <h2 id="fiyatlarBaslik">Yönetici onaylı kullanıcı fiyatları</h2>
+          <label class="visually-hidden" for="bolgeSecimi">Bölge seç</label>
+          <select id="bolgeSecimi" class="form-select" style="max-width:185px" disabled><option value="">Tüm bölgeler</option></select>
+        </div>
+        <p id="bolgeDurumu" class="small text-secondary mb-2" role="status"></p>
+        <div id="onayliFiyatTablosu" class="table-responsive"><table class="table align-middle"><thead><tr><th>Bölge</th><th>Mağaza</th><th>Fiyat</th><th>Gözlem tarihi</th></tr></thead><tbody id="fiyatlar"></tbody></table></div>
+        <p id="fiyatTablosuNotu" class="detay-tablo-notu">Kaynaklı mağaza fiyatları yukarıda ayrı gösterilir.</p>
+      </section>
+      <section class="pulse-kart detay-kaynak-paneli" aria-labelledby="kaynakBaslik">
+        <h2 id="kaynakBaslik">Kaynağı tanıyın</h2>
+        <div class="detay-kaynak-satir"><span>Durum</span><strong id="kaynakDurumu">—</strong></div>
+        <div class="detay-kaynak-satir"><span>Mağaza</span><strong id="kaynakMagaza">—</strong></div>
+        <div class="detay-kaynak-satir"><span>Gözlem tarihi</span><strong id="kaynakTarih">—</strong></div>
+        <p>Onaylı gözlemler ve mağaza referansları ayrı gösterilir. Konumu doğrulanmamış web fiyatları bölgesel fiyat değildir. Özel fiyat kanıtı fotoğrafları herkese açılmaz.</p>
+      </section>
+    </div>
+    <section id="karsilastirmaPaneli" class="pulse-kart detay-karsilastirma" aria-labelledby="karsilastirmaBaslik" hidden>
+      <h2 id="karsilastirmaBaslik">Mağaza fiyatlarını karşılaştırın</h2>
+      <p id="karsilastirmaNotu"></p>
+      <div id="karsilastirmaKartlari" class="detay-karsilastirma-izgara"></div>
+    </section>
+    <section id="referansPaneli" class="pulse-kart detay-referans-paneli" aria-labelledby="referansBaslik" hidden>
+      <h2 id="referansBaslik">Seçili bölgedeki mağaza fiyatları</h2>
+      <p id="referansOzeti">Fiyatlar belirtilen mağaza ve satış kanalında gözlenmiştir; ilçedeki diğer şubeleri temsil etmez. Perakendeci barkodu göstermediğinde ürün eşleşmesinin dayanağı ayrıca belirtilir. Bunlar Perkuno kullanıcılarından gelen yönetici onaylı gözlemler değildir.</p>
+      <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Mağaza ve kapsam</th><th>Referans fiyat</th><th>Bölge</th><th>Gözlem tarihi</th><th>Gösterim sonu</th><th>Kaynak</th></tr></thead><tbody id="referansFiyatlar"></tbody></table></div>
+    </section>
+    <section id="konumsuzReferansPaneli" class="pulse-kart detay-referans-paneli" aria-labelledby="konumsuzReferansBaslik" hidden>
+      <h2 id="konumsuzReferansBaslik">Konumu doğrulanmamış web fiyatları</h2>
+      <p>Kaynak sayfada görülen tutarlar seçtiğiniz bölgenin mağaza fiyatı olarak doğrulanmadı. Kadıköy mağaza fiyatlarıyla aynı kapsamda sıralanmaz veya en ucuz mağaza hesabına katılmaz.</p>
+      <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Mağaza ve kapsam</th><th>Web fiyatı</th><th>Konum</th><th>Gözlem tarihi</th><th>Gösterim sonu</th><th>Kaynak</th></tr></thead><tbody id="konumsuzReferansFiyatlar"></tbody></table></div>
+    </section>
+    <section id="tarihiReferansPaneli" class="pulse-kart detay-referans-paneli" aria-labelledby="tarihiReferansBaslik" hidden>
+      <h2 id="tarihiReferansBaslik">Son gözlenen fiyatlar · güncel değil</h2>
+      <p>Bu tutarların gösterim süresi doldu. Bugünkü mağaza fiyatı veya güncel karşılaştırma olarak kullanılmaz.</p>
+      <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Mağaza ve kapsam</th><th>Son tutar</th><th>Gözlem tarihi</th><th>Gösterim sonu</th><th>Kaynak</th></tr></thead><tbody id="tarihiReferansFiyatlar"></tbody></table></div>
+    </section>
+    <section id="benzerUrunler" class="detay-benzerler" aria-labelledby="benzerlerBaslik" hidden>
+      <h2 id="benzerlerBaslik">Aynı kategorideki ürünler</h2>
+      <div id="benzerUrunListesi" class="detay-benzer-izgara"></div>
+    </section>
+    <aside class="perkuno-veri-notu" aria-label="Veri kaynağı açıklaması">
+      <h2>Kaynağı izlenebilen bir fiyat.</h2>
+      <p>Fiyatı ürünün paketi, mağazası, bölgesi ve gözlem tarihiyle birlikte değerlendirin. Mağaza referansları onaylı gözlem değildir. Konumu doğrulanmamış web fiyatları seçili bölgeyi temsil etmez. Fiyat mağazada değişmiş olabilir.</p>
+      <a id="katkiBaglantisi" href="price-entry.html" class="btn btn-outline-primary">Güncel fiyatı bildir</a>
+    </aside>
+  </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/urun-gorseli.js"></script>
+  <script src="../js/pulse-kabuk.js"></script>
+  <script>
+    requireAuth();
+    const parametreler = new URLSearchParams(location.search);
+    const urlUrunId = parametreler.get('id') || '';
+    const urunId = /^\d+$/.test(urlUrunId) ? Number(urlUrunId) : 0;
+    const urlBolgeId = parametreler.get('region_id') || '';
+    let bolgeId = /^\d+$/.test(urlBolgeId) && Number.isSafeInteger(Number(urlBolgeId)) ? Number(urlBolgeId) : 0;
+    let yuklemeSirasi = 0;
+    const durum = document.getElementById('durum');
+    function tarihYaz(deger) {
+      if (!deger) return '—';
+      const tarih = new Date(deger);
+      return Number.isNaN(tarih.getTime()) ? '—' : tarih.toLocaleDateString('tr-TR');
+    }
+    function fiyatYaz(deger) {
+      const sayi = Number(deger);
+      return deger != null && Number.isFinite(sayi) && sayi > 0
+        ? '₺' + sayi.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—';
+    }
+    function referanslariGoster(kayitlar, konumsuz = false) {
+      const panel = document.getElementById(konumsuz ? 'konumsuzReferansPaneli' : 'referansPaneli');
+      const tablo = document.getElementById(konumsuz ? 'konumsuzReferansFiyatlar' : 'referansFiyatlar');
+      tablo.replaceChildren();
+      const referanslar = (Array.isArray(kayitlar) ? kayitlar : [])
+        .filter(kayit => fiyatYaz(kayit.fiyat) !== '—' && (konumsuz
+          ? kayit.konum_kapsami === 'unlocated_web' && kayit.region_id == null
+          : bolgeId && kayit.konum_kapsami === 'region' && Number(kayit.region_id) === bolgeId));
+      for (const kayit of referanslar) {
+        const satir = document.createElement('tr');
+        for (const [etiket, deger] of [
+          ['Mağaza ve kapsam', kayit.magaza_adi || '—'], [konumsuz ? 'Web fiyatı' : 'Referans fiyat', fiyatYaz(kayit.fiyat)],
+          [konumsuz ? 'Konum' : 'Bölge', konumsuz ? 'Konumu doğrulanmadı' : kayit.bolge_adi || 'Belirtilmemiş'],
+          ['Gözlem tarihi', tarihYaz(kayit.gozlem_tarihi)],
+          ['Gösterim sonu', tarihYaz(kayit.gecerlilik_sonu)],
+        ]) {
+          const hucre = document.createElement('td');
+          hucre.dataset.label = etiket;
+          hucre.textContent = deger;
+          if (etiket === 'Mağaza ve kapsam' && kayit.kaynak_notu) {
+            const aciklama = document.createElement('small');
+            aciklama.className = 'detay-referans-notu';
+            aciklama.textContent = kayit.kaynak_notu;
+            hucre.append(aciklama);
+          }
+          satir.append(hucre);
+        }
+        const kaynakHucresi = document.createElement('td');
+        kaynakHucresi.dataset.label = 'Kaynak';
+        let kaynak;
+        try {
+          kaynak = new URL(kayit.kaynak_url);
+          if (kaynak.protocol !== 'https:') kaynak = null;
+        } catch { kaynak = null; }
+        if (kaynak) {
+          const baglanti = document.createElement('a');
+          baglanti.href = kaynak.href;
+          baglanti.target = '_blank';
+          baglanti.rel = 'noopener noreferrer';
+          baglanti.textContent = 'Mağaza sayfası';
+          kaynakHucresi.append(baglanti);
+        } else kaynakHucresi.textContent = '—';
+        satir.append(kaynakHucresi);
+        tablo.append(satir);
+      }
+      panel.hidden = referanslar.length === 0;
+      return referanslar;
+    }
+    function tarihiFiyatlariGoster(kayitlar) {
+      const panel = document.getElementById('tarihiReferansPaneli');
+      const tablo = document.getElementById('tarihiReferansFiyatlar');
+      tablo.replaceChildren();
+      const kayitlarListesi = (Array.isArray(kayitlar) ? kayitlar : [])
+        .filter(kayit => fiyatYaz(kayit.fiyat) !== '—' && kayit.guncel_mi === false);
+      for (const kayit of kayitlarListesi) {
+        const satir = document.createElement('tr');
+        const hucreler = [
+          `${kayit.magaza_adi || 'Mağaza'} · ${kayit.konum_kapsami === 'unlocated_web'
+            ? 'Konumu doğrulanmamış web fiyatı' : kayit.bolge_adi || 'Kaynak bölge'}`,
+          fiyatYaz(kayit.fiyat), tarihYaz(kayit.gozlem_tarihi), tarihYaz(kayit.gecerlilik_sonu),
+        ];
+        for (const deger of hucreler) {
+          const hucre = document.createElement('td'); hucre.textContent = deger; satir.append(hucre);
+        }
+        const kaynak = document.createElement('td');
+        try {
+          const adres = new URL(kayit.kaynak_url);
+          if (adres.protocol === 'https:') {
+            const baglanti = document.createElement('a');
+            baglanti.href = adres.href; baglanti.target = '_blank';
+            baglanti.rel = 'noopener noreferrer'; baglanti.textContent = 'Kaynak sayfası';
+            kaynak.append(baglanti);
+          }
+        } catch { /* Geçersiz kaynak adresi gösterilmez. */ }
+        if (!kaynak.firstChild) kaynak.textContent = '—';
+        satir.append(kaynak); tablo.append(satir);
+      }
+      panel.hidden = kayitlarListesi.length === 0;
+      return kayitlarListesi;
+    }
+    function karsilastirmayiGoster(bolgesel, konumsuz) {
+      const panel = document.getElementById('karsilastirmaPaneli');
+      const alan = document.getElementById('karsilastirmaKartlari');
+      alan.replaceChildren();
+      const fiyatlar = [...bolgesel, ...konumsuz];
+      if (new Set(fiyatlar.map(kayit => kayit.magaza_adi)).size < 2) {
+        panel.hidden = true;
+        return;
+      }
+      const karmaKapsam = bolgesel.length > 0 && konumsuz.length > 0;
+      document.getElementById('karsilastirmaNotu').textContent = karmaKapsam
+        ? 'Konumu doğrulanmış mağaza fiyatı ile konumsuz web fiyatı farklı kapsamlıdır. En ucuz mağaza hesabı yapılmaz; ürün ve kanal notlarını birlikte okuyun.'
+        : bolgesel.length > 1
+          ? 'Fiyatlar seçili bölgedeki belirtilen mağaza ve kanallarda gözlendi. Diğer şubelerin fiyatı değişebilir.'
+          : 'Bu web fiyatlarının konumu doğrulanmadı; yerel mağaza fiyatı sayılmaz.';
+      const bolgeselEnDusuk = !karmaKapsam && bolgesel.length > 1
+        ? Math.min(...bolgesel.map(kayit => Number(kayit.fiyat))) : null;
+      for (const kayit of fiyatlar) {
+        const kart = document.createElement('article');
+        kart.className = 'detay-karsilastirma-kart';
+        const baslik = document.createElement('h3');
+        baslik.textContent = kayit.magaza_adi || 'Mağaza';
+        const tutar = document.createElement('strong');
+        tutar.className = 'detay-karsilastirma-fiyat';
+        tutar.textContent = fiyatYaz(kayit.fiyat);
+        const kapsam = document.createElement('p');
+        kapsam.className = 'detay-karsilastirma-kapsam';
+        kapsam.textContent = kayit.konum_kapsami === 'region'
+          ? 'Seçili bölgedeki belirtilen mağaza' : 'Konumu doğrulanmamış web fiyatı';
+        const tarih = document.createElement('small');
+        tarih.textContent = `Gözlem ${tarihYaz(kayit.gozlem_tarihi)} · Gösterim sonu ${tarihYaz(kayit.gecerlilik_sonu)}`;
+        kart.append(baslik, tutar, kapsam);
+        if (bolgeselEnDusuk != null && Number(kayit.fiyat) === bolgeselEnDusuk) {
+          const enDusuk = document.createElement('span');
+          enDusuk.className = 'detay-karsilastirma-etiket';
+          enDusuk.textContent = 'Bu kapsamda en düşük';
+          kart.append(enDusuk);
+        }
+        if (kayit.kaynak_notu) {
+          const not = document.createElement('p');
+          not.className = 'detay-karsilastirma-aciklama';
+          not.textContent = kayit.kaynak_notu;
+          kart.append(not);
+        }
+        kart.append(tarih);
+        try {
+          const url = new URL(kayit.kaynak_url);
+          if (url.protocol === 'https:') {
+            const kaynak = document.createElement('a');
+            kaynak.href = url.href;
+            kaynak.target = '_blank';
+            kaynak.rel = 'noopener noreferrer';
+            kaynak.textContent = 'Fiyat kaynağı';
+            kart.append(kaynak);
+          }
+        } catch (_hata) { /* Geçersiz kaynak bağlantısı gösterilmez. */ }
+        alan.append(kart);
+      }
+      panel.hidden = false;
+    }
+    function fiyatSatiri(fiyat) {
+      const satir = document.createElement('tr');
+      const alanlar = [
+        fiyat.bolge_adi || [fiyat.sehir, fiyat.ilce].filter(Boolean).join(' / ') || '—',
+        fiyat.store_name || '—', fiyatYaz(fiyat.fiyat), tarihYaz(fiyat.entry_date),
+      ];
+      const etiketler = ['Bölge', 'Mağaza', 'Fiyat', 'Gözlem tarihi'];
+      alanlar.forEach((deger, sira) => { const hucre = document.createElement('td'); hucre.dataset.label = etiketler[sira]; hucre.textContent = deger; satir.append(hucre); });
+      return satir;
+    }
+    function gecmisGrafiginiGoster(sonuc) {
+      const grafik = document.getElementById('gecmisGrafik');
+      const aciklama = document.getElementById('gecmisDurumu');
+      const grafikAlani = document.getElementById('gecmisGrafikAlani');
+      grafik.replaceChildren();
+      grafik.setAttribute('hidden', '');
+      grafikAlani.hidden = true;
+      if (sonuc.sinir_asildi) {
+        aciklama.textContent = 'Son 30 günde 1000’den fazla onaylı gözlem var. Eksik bir eğilim çizgisi göstermiyoruz.';
+        return;
+      }
+      const gunler = (Array.isArray(sonuc.gunler) ? sonuc.gunler : [])
+        .filter(gun => /^\d{4}-\d{2}-\d{2}$/.test(gun.tarih)
+          && Number.isFinite(Number(gun.ortalama_fiyat)) && Number(gun.ortalama_fiyat) > 0);
+      if (!gunler.length) {
+        aciklama.textContent = 'Seçili bölgede son 30 güne ait onaylı fiyat gözlemi yok.';
+        return;
+      }
+      const baslangic = Date.parse(`${sonuc.baslangic}T00:00:00Z`);
+      const bitis = Date.parse(`${sonuc.bitis}T00:00:00Z`);
+      if (!Number.isFinite(baslangic) || !Number.isFinite(bitis) || bitis <= baslangic) {
+        aciklama.textContent = 'Fiyat geçmişinin tarih aralığı okunamadı.';
+        return;
+      }
+      grafikAlani.hidden = false;
+      const tutarlar = gunler.map(gun => Number(gun.ortalama_fiyat));
+      const enDusuk = Math.min(...tutarlar);
+      const enYuksek = Math.max(...tutarlar);
+      const aralik = enYuksek - enDusuk;
+      const noktalar = gunler.map(gun => {
+        const zaman = Date.parse(`${gun.tarih}T00:00:00Z`);
+        const x = 24 + Math.max(0, Math.min((zaman - baslangic) / (bitis - baslangic), 1)) * 552;
+        const y = aralik ? 175 - (Number(gun.ortalama_fiyat) - enDusuk) / aralik * 140 : 105;
+        return { x, y, gun };
+      });
+      const adAlani = 'http://www.w3.org/2000/svg';
+      if (noktalar.length > 1) {
+        const ilk = noktalar[0];
+        const son = noktalar.at(-1);
+        const dolgu = document.createElementNS(adAlani, 'path');
+        dolgu.setAttribute('d', `M ${ilk.x} 185 L ${noktalar.map(nokta => `${nokta.x} ${nokta.y}`).join(' L ')} L ${son.x} 185 Z`);
+        dolgu.setAttribute('fill', '#eaf0ff');
+        grafik.append(dolgu);
+        const cizgi = document.createElementNS(adAlani, 'path');
+        cizgi.setAttribute('d', 'M ' + noktalar.map(nokta => `${nokta.x} ${nokta.y}`).join(' L '));
+        cizgi.setAttribute('fill', 'none');
+        cizgi.setAttribute('stroke', '#2455e8');
+        cizgi.setAttribute('stroke-width', '3');
+        cizgi.setAttribute('vector-effect', 'non-scaling-stroke');
+        grafik.append(cizgi);
+      }
+      for (const nokta of noktalar) {
+        const daire = document.createElementNS(adAlani, 'circle');
+        daire.setAttribute('cx', String(nokta.x));
+        daire.setAttribute('cy', String(nokta.y));
+        daire.setAttribute('r', '4');
+        daire.setAttribute('fill', '#2455e8');
+        const baslik = document.createElementNS(adAlani, 'title');
+        baslik.textContent = `${tarihYaz(nokta.gun.tarih)} · ${fiyatYaz(nokta.gun.ortalama_fiyat)} · ${nokta.gun.magaza_sayisi} mağaza`;
+        daire.append(baslik);
+        grafik.append(daire);
+      }
+      grafik.removeAttribute('hidden');
+      grafik.setAttribute('aria-label', `${gunler.length} gözlem gününün ortalama fiyat grafiği`);
+      aciklama.textContent = gunler.length === 1
+        ? `Yalnız ${tarihYaz(gunler[0].tarih)} tarihinde gözlem var: ${fiyatYaz(gunler[0].ortalama_fiyat)}. Eğilim için ikinci gün gerekli.`
+        : `${gunler.length} gözlem günü · günlük mağaza ortalaması ${fiyatYaz(enDusuk)}–${fiyatYaz(enYuksek)}. Çizgi yalnız gözlem günlerini birleştirir.`;
+    }
+    async function benzerUrunleriYukle(urun, sira) {
+      const bolum = document.getElementById('benzerUrunler');
+      const liste = document.getElementById('benzerUrunListesi');
+      bolum.hidden = true;
+      liste.replaceChildren();
+      if (!urun.category_id) return;
+      try {
+        const sonuc = await api.katalogUrunleri({ category_id: urun.category_id, page: 1,
+          include_historical: '1', ...(bolgeId ? { region_id: bolgeId } : {}) });
+        if (sira !== yuklemeSirasi) return;
+        const urunler = (sonuc.data || []).filter(kayit => Number(kayit.id) !== urunId).slice(0, 3);
+        for (const kayit of urunler) {
+          const baglanti = document.createElement('a');
+          baglanti.className = 'detay-benzer-kart';
+          baglanti.href = 'urun-detay.html?' + new URLSearchParams({ id: kayit.id, ...(bolgeId ? { region_id: bolgeId } : {}) });
+          const kategori = document.createElement('span');
+          kategori.className = 'detay-benzer-kategori';
+          kategori.textContent = [kayit.product_categories?.name, kayit.unit_size].filter(Boolean).join(' / ') || 'Ürün';
+          const ad = document.createElement('strong'); ad.textContent = kayit.name;
+          const fiyat = document.createElement('span'); fiyat.className = 'detay-benzer-fiyat';
+          const sayi = Number(kayit.guncel_fiyat?.fiyat);
+          const referansSayi = Number(kayit.referans_fiyat?.fiyat);
+          const konumsuzSayi = Number(kayit.konumsuz_referans_fiyat?.fiyat);
+          const tarihiSayi = Number(kayit.son_gozlem_fiyati?.fiyat);
+          const onayli = kayit.guncel_fiyat && Number.isFinite(sayi) && sayi > 0;
+          const referansVar = bolgeId && kayit.referans_fiyat && Number.isFinite(referansSayi) && referansSayi > 0
+            && kayit.referans_fiyat.konum_kapsami === 'region' && Number(kayit.referans_fiyat.region_id) === bolgeId;
+          const konumsuzVar = kayit.konumsuz_referans_fiyat && Number.isFinite(konumsuzSayi) && konumsuzSayi > 0
+            && kayit.konumsuz_referans_fiyat.konum_kapsami === 'unlocated_web'
+            && kayit.konumsuz_referans_fiyat.region_id == null;
+          fiyat.textContent = onayli ? fiyatYaz(sayi) : referansVar ? fiyatYaz(referansSayi)
+            : konumsuzVar ? fiyatYaz(konumsuzSayi)
+            : kayit.son_gozlem_fiyati?.guncel_mi === false ? fiyatYaz(tarihiSayi)
+            : (bolgeId ? 'Bu bölgede onaylı fiyat yok' : 'Fiyat için bölge seçin');
+          const kaynak = document.createElement('small');
+          kaynak.textContent = onayli ? `${kayit.guncel_fiyat.store_name || 'Mağaza'} · Yönetici onaylı`
+            : referansVar ? `${kayit.referans_fiyat.magaza_adi || 'Mağaza'} · Bölge referansı, onaylı değil · ${tarihYaz(kayit.referans_fiyat.gozlem_tarihi)}`
+              : konumsuzVar ? `${kayit.konumsuz_referans_fiyat.magaza_adi || 'Mağaza'} · Konumu doğrulanmamış web fiyatı · ${tarihYaz(kayit.konumsuz_referans_fiyat.gozlem_tarihi)}`
+                : kayit.son_gozlem_fiyati?.guncel_mi === false
+                  ? `${kayit.son_gozlem_fiyati.magaza_adi || 'Mağaza'} · Son gözlem ${tarihYaz(kayit.son_gozlem_fiyati.gozlem_tarihi)} · Güncel değil`
+                : 'Fiyat bildirebilirsiniz';
+          baglanti.append(urunGorseliOlustur(kayit, 'detay-benzer-gorsel'), kategori, ad, fiyat, kaynak);
+          const kart = document.createElement('div');
+          kart.className = 'detay-benzer-kart-sarmali';
+          kart.append(baglanti);
+          if (kayit.image_url && kayit.image_rights === 'licensed' && kayit.image_source_url?.startsWith('https://world.openfoodfacts.org/')) {
+            const atif = document.createElement('small');
+            atif.className = 'detay-benzer-atif';
+            const fotograf = document.createElement('a');
+            fotograf.href = kayit.image_source_url;
+            fotograf.target = '_blank';
+            fotograf.rel = 'noopener noreferrer';
+            fotograf.textContent = 'Fotoğraf: Open Food Facts contributors';
+            const lisans = document.createElement('a');
+            lisans.href = 'https://creativecommons.org/licenses/by-sa/3.0/';
+            lisans.target = '_blank';
+            lisans.rel = 'noopener noreferrer';
+            lisans.textContent = 'CC BY-SA 3.0';
+            atif.append(fotograf, document.createTextNode(' · '), lisans, document.createTextNode(' · WebP olarak küçültüldü'));
+            kart.append(atif);
+          }
+          liste.append(kart);
+        }
+        bolum.hidden = urunler.length === 0;
+      } catch (_hata) { bolum.hidden = true; }
+    }
+    async function urunuYukle() {
+      if (!Number.isSafeInteger(urunId) || urunId < 1) { durum.textContent = 'Ürün kimliği geçersiz.'; return; }
+      const sira = ++yuklemeSirasi;
+      durum.textContent = 'Güncel mağaza fiyatları yükleniyor...';
+      document.getElementById('fiyatlar').replaceChildren();
+      document.getElementById('fiyatOzet').textContent = '—';
+      document.getElementById('fiyatKaynak').textContent = 'Mağaza kaynakları kontrol ediliyor...';
+      document.getElementById('fiyatGir').classList.add('d-none');
+      document.getElementById('onayEtiketi').textContent = 'Fiyatlar yükleniyor';
+      document.getElementById('onayEtiketi').classList.remove('referans');
+      document.getElementById('fiyatEtiketi').textContent = 'Güncel kaynak fiyatı';
+      document.getElementById('fiyatTablosuNotu').textContent = '';
+      document.getElementById('kaynakDurumu').textContent = '—';
+      document.getElementById('kaynakMagaza').textContent = '—';
+      document.getElementById('kaynakTarih').textContent = '—';
+      document.getElementById('bolgeDurumu').textContent = '';
+      document.getElementById('benzerUrunler').hidden = true;
+      document.getElementById('karsilastirmaPaneli').hidden = true;
+      document.getElementById('karsilastirmaKartlari').replaceChildren();
+      document.getElementById('referansPaneli').hidden = true;
+      document.getElementById('referansFiyatlar').replaceChildren();
+      document.getElementById('konumsuzReferansPaneli').hidden = true;
+      document.getElementById('konumsuzReferansFiyatlar').replaceChildren();
+      document.getElementById('tarihiReferansPaneli').hidden = true;
+      document.getElementById('tarihiReferansFiyatlar').replaceChildren();
+      document.getElementById('gecmisDurumu').textContent = bolgeId ? 'Tarihsel veri kontrol ediliyor...' : 'Fiyat geçmişi için bölge seçin.';
+      document.getElementById('gecmisGrafikAlani').hidden = true;
+      document.getElementById('gecmisGrafik').setAttribute('hidden', '');
+      document.getElementById('gecmisGrafik').replaceChildren();
+      try {
+        const urun = await api.urunDetayi(urunId, bolgeId || null);
+        if (sira !== yuklemeSirasi) return;
+        document.getElementById('urunAdi').textContent = urun.name;
+        document.getElementById('urunGorselAlani').replaceChildren(urunGorseliOlustur(urun, 'detay-urun-gorsel', true));
+        const gorselAtfi = document.getElementById('urunGorselAtfi');
+        gorselAtfi.replaceChildren();
+        gorselAtfi.hidden = true;
+        if (urun.image_url && urun.image_source_url && urun.image_rights_note) {
+          try {
+            const kaynak = new URL(urun.image_source_url);
+            if (kaynak.protocol === 'https:') {
+              const baglanti = document.createElement('a');
+              baglanti.href = kaynak.href;
+              baglanti.target = '_blank';
+              baglanti.rel = 'noopener noreferrer';
+              baglanti.textContent = `Fotoğraf: ${urun.image_rights_note}`;
+              gorselAtfi.append(baglanti);
+              if (kaynak.hostname === 'world.openfoodfacts.org' && urun.image_rights === 'licensed') {
+                const lisans = document.createElement('a');
+                lisans.href = 'https://creativecommons.org/licenses/by-sa/3.0/';
+                lisans.target = '_blank';
+                lisans.rel = 'noopener noreferrer';
+                lisans.textContent = ' · Lisans';
+                gorselAtfi.append(lisans);
+              }
+              gorselAtfi.hidden = false;
+            }
+          } catch (_hata) { /* Kaynak bağlantısı geçersizse atıf bağlantısı gösterilmez. */ }
+        }
+        document.getElementById('urunKategorisi').textContent = [urun.product_categories?.name, urun.unit_size].filter(Boolean).join(' / ') || 'Ürün';
+        document.getElementById('urunBilgileri').textContent = [urun.unit_size, urun.product_categories?.name, urun.brand, urun.barcode ? 'Barkod: ' + urun.barcode : ''].filter(Boolean).join(' · ') || 'Paket ve marka bilgilerini karşılaştırın.';
+        const referanslar = referanslariGoster(urun.referans_fiyatlar);
+        document.getElementById('referansOzeti').textContent = referanslar.length > 1
+          ? `${referanslar.length} mağaza kaynağı düşük fiyattan yükseğe sıralandı. Her fiyat yalnız belirtilen mağaza ve kanalda gözlendi; ilçedeki diğer şubeleri temsil etmez. Perakendeci barkodu göstermediğinde eşleşme dayanağını mağaza satırında okuyun.`
+          : 'Fiyat yalnız belirtilen mağaza ve satış kanalında gözlendi; ilçedeki diğer şubeleri temsil etmez. Perakendeci barkodu göstermediğinde eşleşme dayanağını mağaza satırında okuyun.';
+        const ilkReferans = referanslar[0] || null;
+        const konumsuzReferanslar = referanslariGoster(urun.konumsuz_referans_fiyatlar, true);
+        karsilastirmayiGoster(referanslar, konumsuzReferanslar);
+        const tarihiReferanslar = tarihiFiyatlariGoster(urun.tarihi_referans_fiyatlar);
+        const sonTarihiFiyat = tarihiReferanslar[0] || null;
+        const ilkKonumsuzReferans = konumsuzReferanslar[0] || null;
+        const gosterilenReferans = ilkReferans || ilkKonumsuzReferans;
+        const konumsuzUyari = `Konumu doğrulanmamış web fiyatı · ${bolgeId ? 'seçtiğiniz bölge için doğrulanmadı' : 'bölgesel fiyat değil'}`;
+        const adres = 'price-entry.html?' + new URLSearchParams({ product_id: urunId, ...(bolgeId ? { region_id: bolgeId } : {}) });
+        const fiyatGir = document.getElementById('fiyatGir');
+        fiyatGir.href = bolgeId ? adres : '#bolgeSecimi';
+        fiyatGir.textContent = bolgeId ? 'Yeni fiyat bildir' : 'Bölge seç';
+        fiyatGir.classList.remove('d-none');
+        document.getElementById('katkiBaglantisi').href = adres;
+        const magazaSonucu = bolgeId
+          ? await Promise.allSettled([api.urunMagazaFiyatlari(urunId, bolgeId), api.urunFiyatGecmisi(urunId, bolgeId)])
+          : [];
+        if (sira !== yuklemeSirasi) return;
+        const magazaKayitlari = magazaSonucu[0]?.status === 'fulfilled' && Array.isArray(magazaSonucu[0].value.data)
+          ? magazaSonucu[0].value.data : null;
+        const magazaKarsilastirmasiVar = Boolean(magazaKayitlari?.length);
+        const fiyatlar = magazaKarsilastirmasiVar ? magazaKayitlari
+          : (Array.isArray(urun.fiyatlar) ? urun.fiyatlar : []);
+        const tablo = document.getElementById('fiyatlar');
+        tablo.replaceChildren(...fiyatlar.map(fiyatSatiri));
+        document.getElementById('onayliFiyatTablosu').hidden = fiyatlar.length === 0;
+        const sonFiyat = bolgeId ? fiyatlar[0] : null;
+        const bolgeAdi = document.getElementById('bolgeSecimi').selectedOptions[0]?.textContent || 'Seçili bölge';
+        document.getElementById('fiyatEtiketi').textContent = sonFiyat
+          ? magazaKayitlari?.length > 1 ? 'Bölgedeki en düşük yönetici onaylı kullanıcı fiyatı' : 'Yönetici onaylı kullanıcı fiyatı'
+          : ilkReferans ? 'Mağaza kaynaklı fiyat · kullanıcı gözlemi değil'
+            : ilkKonumsuzReferans ? konumsuzUyari : sonTarihiFiyat ? 'Son gözlenen tutar · güncel değil'
+              : bolgeId ? 'Güncel kaynak fiyatı yok' : 'Yerel fiyat için bölge seçin';
+        document.getElementById('fiyatlarBaslik').textContent = 'Yönetici onaylı kullanıcı fiyatları';
+        document.getElementById('fiyatTablosuNotu').textContent = !bolgeId
+          ? fiyatlar.length
+            ? 'Her bölgede yalnız bu ürünün son yönetici onaylı kullanıcı fiyatı gösterilir; anlık kasa fiyatı değildir.'
+            : 'Yönetici onaylı kullanıcı fiyatı henüz yok. Yerel mağaza fiyatları için bölge seçin.'
+          : magazaKarsilastirmasiVar
+            ? `Yalnız ${bolgeAdi} bölgesindeki mağazaların son onaylı fiyatları gösterilir${magazaSonucu[0].value.daha_fazla ? '; ilk 50 mağaza listelenir' : ''}. Anlık kasa fiyatı değildir.`
+            : fiyatlar.length
+              ? `Mağaza karşılaştırması şu anda yok; ${bolgeAdi} için yalnız son onaylı bölgesel kayıt gösteriliyor.`
+              : `Bu ürün için yönetici onaylı kullanıcı fiyatı henüz yok. Mağaza kaynaklı fiyatlar ayrı gösterilir.`;
+        const onayEtiketi = document.getElementById('onayEtiketi');
+        onayEtiketi.classList.toggle('referans', !sonFiyat && !!(gosterilenReferans || sonTarihiFiyat));
+        onayEtiketi.textContent = sonFiyat ? 'Yönetici onaylı kullanıcı gözlemi'
+          : ilkReferans ? 'Mağaza kaynağı · kullanıcı gözlemi değil'
+            : ilkKonumsuzReferans ? konumsuzUyari : sonTarihiFiyat ? 'Güncel değil · gösterim süresi doldu'
+              : bolgeId ? 'Güncel kaynak fiyatı yok' : 'Bölge seçin';
+        document.getElementById('fiyatOzet').textContent = sonFiyat ? fiyatYaz(sonFiyat.fiyat)
+          : gosterilenReferans ? fiyatYaz(gosterilenReferans.fiyat)
+            : sonTarihiFiyat ? fiyatYaz(sonTarihiFiyat.fiyat) : bolgeId ? 'Güncel kaynak fiyatı yok' : 'Bölge seçin';
+        document.getElementById('fiyatKaynak').textContent = sonFiyat
+          ? [sonFiyat.store_name, bolgeAdi, tarihYaz(sonFiyat.entry_date)].filter(Boolean).join(' · ')
+          : ilkReferans ? [ilkReferans.magaza_adi, ilkReferans.bolge_adi, ilkReferans.kaynak_notu, tarihYaz(ilkReferans.gozlem_tarihi)].filter(Boolean).join(' · ')
+            : ilkKonumsuzReferans ? [ilkKonumsuzReferans.magaza_adi, tarihYaz(ilkKonumsuzReferans.gozlem_tarihi), 'Konumu doğrulanmadı'].filter(Boolean).join(' · ')
+              : sonTarihiFiyat ? [sonTarihiFiyat.magaza_adi, 'Son gözlem ' + tarihYaz(sonTarihiFiyat.gozlem_tarihi),
+                  'Geçerlilik sonu ' + tarihYaz(sonTarihiFiyat.gecerlilik_sonu), 'Güncel değil'].join(' · ')
+              : bolgeId ? 'Bu ürün için güncel kaynak fiyatı bulunamadı. Yeni fiyat bildirebilirsiniz.' : 'Yerel kaynak fiyatını görmek için bölge seçin.';
+        document.getElementById('kaynakDurumu').textContent = sonFiyat ? 'Yönetici onaylı kullanıcı gözlemi'
+          : ilkReferans ? 'Mağaza kaynaklı fiyat · kullanıcı gözlemi değil'
+            : ilkKonumsuzReferans ? konumsuzUyari : sonTarihiFiyat ? 'Son gözlem · güncel değil' : 'Kayıt yok';
+        document.getElementById('kaynakMagaza').textContent = sonFiyat?.store_name || gosterilenReferans?.magaza_adi || sonTarihiFiyat?.magaza_adi || '—';
+        document.getElementById('kaynakTarih').textContent = tarihYaz(sonFiyat?.entry_date || gosterilenReferans?.gozlem_tarihi || sonTarihiFiyat?.gozlem_tarihi);
+        document.getElementById('bolgeDurumu').textContent = bolgeId && magazaSonucu[0]?.status === 'rejected'
+          ? 'Mağaza karşılaştırması alınamadı; son onaylı bölgesel kayıt gösteriliyor.' : '';
+        if (bolgeId && magazaSonucu[1]?.status === 'fulfilled') gecmisGrafiginiGoster(magazaSonucu[1].value);
+        else if (bolgeId) document.getElementById('gecmisDurumu').textContent = 'Fiyat geçmişi şu anda alınamadı.';
+        durum.textContent = '';
+        benzerUrunleriYukle(urun, sira);
+      } catch (hata) {
+        if (sira === yuklemeSirasi) {
+          durum.textContent = hata.message;
+          document.getElementById('onayEtiketi').textContent = 'Fiyatlar alınamadı';
+          document.getElementById('fiyatKaynak').textContent = 'Bölgesel fiyat sorgusunu yeniden deneyin.';
+          document.getElementById('gecmisDurumu').textContent = 'Fiyat geçmişi alınamadı.';
+        }
+      }
+    }
+    if (Number.isSafeInteger(urunId) && urunId > 0) {
+      api.bolgeler().then(bolgeler => {
+        const secim = document.getElementById('bolgeSecimi');
+        for (const bolge of bolgeler) secim.add(new Option(bolge.bolge_adi || [bolge.sehir, bolge.ilce].filter(Boolean).join(' / '), String(bolge.id)));
+        const kayitliBolge = String(window.PerkunoBolge?.oku?.()?.id || '');
+        const secilenBolge = [urlBolgeId, kayitliBolge]
+          .find(aday => bolgeler.some(bolge => String(bolge.id) === aday));
+        bolgeId = secilenBolge ? Number(secilenBolge) : 0;
+        secim.value = bolgeId ? String(bolgeId) : '';
+        secim.disabled = false;
+        if (window.PerkunoBolge?.sec) window.PerkunoBolge.sec(secim.value, secim.value ? secim.selectedOptions[0]?.textContent || '' : '');
+        const adres = new URL(location.href);
+        if (bolgeId) adres.searchParams.set('region_id', String(bolgeId));
+        else adres.searchParams.delete('region_id');
+        history.replaceState(null, '', adres);
+      }).catch(() => {
+        bolgeId = 0;
+        document.getElementById('bolgeSecimi').disabled = true;
+        document.getElementById('bolgeDurumu').textContent = 'Bölgeler yüklenemedi; tüm bölgelerdeki fiyatlar gösteriliyor.';
+        const adres = new URL(location.href);
+        adres.searchParams.delete('region_id');
+        history.replaceState(null, '', adres);
+      }).finally(urunuYukle);
+      document.getElementById('bolgeSecimi').addEventListener('change', olay => {
+        bolgeId = Number(olay.target.value) || 0;
+        if (window.PerkunoBolge?.sec) window.PerkunoBolge.sec(olay.target.value,
+          olay.target.value ? olay.target.selectedOptions[0]?.textContent || '' : '');
+        const adres = new URL(location.href);
+        if (bolgeId) adres.searchParams.set('region_id', String(bolgeId));
+        else adres.searchParams.delete('region_id');
+        history.replaceState(null, '', adres);
+        urunuYukle();
+      });
+    } else urunuYukle();
+  </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perkuno | Ürün Yönetimi</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body{background:#f8fafc;color:#111827;font-family:Segoe UI,Tahoma,sans-serif}
+    .sidebar{background:white;min-height:100vh;padding:24px;border-right:1px solid #e5e7eb}
+    .sidebar .nav-link{color:#111827;border-radius:12px;padding:11px}
+    .sidebar .nav-link.active,.sidebar .nav-link:hover{background:#eff6ff;color:#2563eb}
+    main{max-width:1100px;padding:32px;margin:auto}
+    .card{border:1px solid #e5e7eb;border-radius:18px;box-shadow:0 10px 24px #1118270a}
+    @media(max-width:767px){.sidebar{min-height:auto;border-right:0;border-bottom:1px solid #e5e7eb}main{padding:16px}}
+  </style>
+  <link rel="stylesheet" href="../js/pulse-tasarim.css">
+</head>
+<body class="pulse-sayfa" data-pulse-rol="magaza">
+<div class="container-fluid"><div class="row">
+  <aside class="sidebar col-md-3 col-lg-2">
+    <a class="fw-bold text-decoration-none d-block mb-4" href="magaza-paneli.html">2BS Mağaza</a>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="magaza-paneli.html">Genel Bakış</a>
+      <a class="nav-link active" href="urun-yonetimi.html">Ürün Yönetimi</a>
+      <a class="nav-link" href="products.html">Fiyat Kayıtları</a>
+      <a class="nav-link" href="subeler.html">Şubeler</a>
+      <a class="nav-link" href="store-profile.html">Mağaza Profili</a>
+    </nav>
+  </aside>
+  <main class="pulse-icerik col-md-9 col-lg-10">
+    <h1 class="pulse-sayfa-baslik h2 fw-bold">Ürün Yönetimi</h1>
+    <p class="text-secondary">Ortak katalogdaki ürünleri mağazanızın takip listesine ekleyin. Hedef fiyat ve takip durumunu buradan yönetin.</p>
+    <div id="bildirim" role="alert" aria-live="polite"></div>
+    <section class="pulse-kart card p-4 mb-4" aria-label="Ürün ekle">
+      <h2 class="h5">Ürün ekle</h2>
+      <form id="eklemeFormu" class="row g-3">
+        <div class="col-md-5"><label for="arama" class="form-label">Katalogda ara</label><input id="arama" class="form-control" maxlength="100" placeholder="Ürün adı" autocomplete="off"></div>
+        <div class="col-md-4"><label for="urunSecimi" class="form-label">Ürün</label><select id="urunSecimi" class="form-select" required><option value="">Önce ürün arayın</option></select></div>
+        <div class="col-md-3"><label for="hedefFiyat" class="form-label">Hedef fiyat (₺)</label><input id="hedefFiyat" type="number" min="0.01" step="0.01" class="form-control" placeholder="İsteğe bağlı"></div>
+        <div class="col-12"><button class="btn btn-primary" type="submit">Mağazama ekle</button></div>
+      </form>
+    </section>
+    <section class="pulse-kart card p-4">
+      <h2 class="h5">Takip edilen ürünler</h2>
+      <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Ürün</th><th>Marka</th><th>Hedef fiyat (₺)</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="urunSatirlari"><tr><td colspan="5">Yükleniyor...</td></tr></tbody></table></div>
+    </section>
+  </main>
+</div></div>
+<script src="../js/api.js"></script>
+<script>
+  requireAuth();
+  const bildirim = document.getElementById('bildirim');
+  function mesajGoster(metin, hata = false) {
+    bildirim.className = 'alert ' + (hata ? 'alert-danger' : 'alert-success');
+    bildirim.textContent = metin;
+  }
+  async function urunleriYukle() {
+    const satirlar = document.getElementById('urunSatirlari');
+    try {
+      const urunler = await api.magazaUrunleri();
+      satirlar.replaceChildren();
+      if (!urunler.length) {
+        const satir = satirlar.insertRow();
+        satir.insertCell().colSpan = 5;
+        satir.cells[0].textContent = 'Henüz ürün eklenmedi.';
+      }
+      for (const kayit of urunler) {
+        const satir = satirlar.insertRow();
+        satir.insertCell().textContent = kayit.products?.name || 'Ürün #' + kayit.product_id;
+        satir.insertCell().textContent = kayit.products?.brand || '-';
+        const fiyatHucresi = satir.insertCell();
+        const fiyat = document.createElement('input');
+        fiyat.type = 'number'; fiyat.min = '0.01'; fiyat.step = '0.01'; fiyat.className = 'form-control';
+        fiyat.setAttribute('aria-label', 'Hedef fiyat');
+        fiyat.value = kayit.target_price ?? '';
+        fiyatHucresi.append(fiyat);
+        satir.insertCell().textContent = kayit.is_active ? 'Etkin' : 'Durduruldu';
+        const islemHucresi = satir.insertCell();
+        const kaydet = document.createElement('button');
+        kaydet.type = 'button'; kaydet.className = 'btn btn-outline-primary btn-sm me-2'; kaydet.textContent = 'Kaydet';
+        kaydet.onclick = async () => {
+          const tutar = fiyat.value === '' ? null : Number(fiyat.value);
+          if (tutar !== null && (!Number.isFinite(tutar) || tutar <= 0)) return mesajGoster('Geçerli bir hedef fiyat girin.', true);
+          try { await api.magazaUrunuGuncelle(kayit.id, { target_price: tutar }); mesajGoster('Hedef fiyat kaydedildi.'); await urunleriYukle(); }
+          catch (hata) { mesajGoster(hata.message, true); }
+        };
+        const degistir = document.createElement('button');
+        degistir.type = 'button'; degistir.className = 'btn btn-outline-secondary btn-sm';
+        degistir.textContent = kayit.is_active ? 'Takibi durdur' : 'Takibi aç';
+        degistir.onclick = async () => {
+          try { await api.magazaUrunuGuncelle(kayit.id, { is_active: !kayit.is_active }); mesajGoster('Takip durumu güncellendi.'); await urunleriYukle(); }
+          catch (hata) { mesajGoster(hata.message, true); }
+        };
+        islemHucresi.append(kaydet, degistir);
+      }
+    } catch (hata) { satirlar.replaceChildren(); mesajGoster(hata.message, true); }
+  }
+  let aramaSayaci = 0;
+  async function katalogdaAra() {
+    const sayac = ++aramaSayaci;
+    const secim = document.getElementById('urunSecimi');
+    try {
+      const sonuc = await api.urunler(document.getElementById('arama').value.trim());
+      if (sayac !== aramaSayaci) return;
+      secim.replaceChildren();
+      for (const urun of sonuc.data || []) {
+        const secenek = document.createElement('option');
+        secenek.value = urun.id;
+        secenek.textContent = [urun.name, urun.brand, urun.unit_size].filter(Boolean).join(' · ');
+        secim.append(secenek);
+      }
+      if (!secim.options.length) secim.add(new Option('Ürün bulunamadı', ''));
+    } catch (hata) { mesajGoster(hata.message, true); }
+  }
+  let aramaZamanlayicisi;
+  document.getElementById('arama').addEventListener('input', () => { clearTimeout(aramaZamanlayicisi); aramaZamanlayicisi = setTimeout(katalogdaAra, 250); });
+  document.getElementById('eklemeFormu').addEventListener('submit', async olay => {
+    olay.preventDefault();
+    const product_id = Number(document.getElementById('urunSecimi').value);
+    const girilen = document.getElementById('hedefFiyat').value;
+    const target_price = girilen === '' ? null : Number(girilen);
+    if (!product_id || (target_price !== null && (!Number.isFinite(target_price) || target_price <= 0))) return mesajGoster('Ürün ve fiyat alanlarını kontrol edin.', true);
+    try { await api.magazaUrunuEkle({ product_id, target_price }); mesajGoster('Ürün mağazanıza eklendi.'); await urunleriYukle(); }
+    catch (hata) { mesajGoster(hata.message, true); }
+  });
+  katalogdaAra(); urunleriYukle();
+</script>
+  <script src="../js/pulse-kabuk.js"></script>
+</body>
+</html>

@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perkuno · Fiyat girişi</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #ecfdf3;
+      --warning: #c2410c;
+      --warning-soft: #fff7ed;
+      --info: #0891b2;
+      --info-soft: #ecfeff;
+      --dark: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+    }
+
+    .sidebar {
+      min-height: 100vh;
+      background: #fff;
+      border-right: 1px solid var(--border);
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+    }
+
+    .brand-link {
+      text-decoration: none;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      margin-bottom: 28px;
+    }
+
+    .brand-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .sidebar-section-title {
+      font-size: .82rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin: 24px 0 10px;
+    }
+
+    .nav-pills .nav-link {
+      color: var(--dark);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .nav-pills .nav-link.active,
+    .nav-pills .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .content-wrapper {
+      padding: 26px;
+    }
+
+    .mobile-topbar {
+      display: none;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+    }
+
+    .page-card,
+    .form-card,
+    .cart-card,
+    .tips-card,
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 10px 24px rgba(17,24,39,.05);
+    }
+
+    .page-card,
+    .form-card,
+    .cart-card,
+    .tips-card,
+    .summary-card {
+      padding: 22px;
+    }
+
+    .page-card {
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      font-size: clamp(1.6rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .page-text {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      box-shadow: none;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 .2rem rgba(37,99,235,.12);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .84rem;
+      font-weight: 700;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag-success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .tag-warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .tag-info {
+      background: var(--info-soft);
+      color: var(--info);
+    }
+
+    .cart-visual {
+      background: linear-gradient(135deg, #eff6ff, #fffbeb);
+      border: 1px dashed #bfdbfe;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .cart-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .mini-stat {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+
+    .mini-stat:last-child {
+      margin-bottom: 0;
+    }
+
+    .mini-label {
+      color: var(--muted);
+      font-size: .92rem;
+      margin-bottom: 4px;
+    }
+
+    .mini-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .tip-item {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+
+    .tip-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      border-radius: 12px;
+      font-weight: 600;
+      padding: 10px 18px;
+    }
+
+    .btn-outline-primary {
+      color: var(--primary);
+      border-color: var(--primary);
+      border-radius: 12px;
+      font-weight: 600;
+      padding: 10px 18px;
+    }
+
+    .btn-light-custom {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-weight: 600;
+      padding: 10px 18px;
+    }
+
+    @media (max-width: 991px) {
+      .sidebar { display: none; }
+      .mobile-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .content-wrapper { padding: 18px; }
+    }
+  </style>
+  <link rel="stylesheet" href="../js/pulse-tasarim.css" />
+  <link rel="stylesheet" href="../css/perkuno-fiyat-katkisi.css" />
+</head>
+<body class="pulse-sayfa" data-pulse-rol="kullanici">
+  <main class="pulse-icerik content-wrapper fiyat-girisi container-fluid py-4">
+
+          <header class="katki-baslik">
+            <span class="katki-kimligi">PERKUNO / FİYAT KATKISI</span>
+            <h1 class="page-title">Gördüğünüz fiyatı paylaşın.</h1>
+            <p>Ürünü, mağazayı ve bölgeyi seçin; gözlediğiniz fiyatı yazıp incelemeye gönderin.</p>
+          </header>
+
+          <div class="katki-yerlesim">
+            <div class="katki-ana">
+              <div class="form-card">
+                <form id="priceForm">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label" for="peRegion">Bölge *</label>
+                      <select id="peRegion" class="form-select" required>
+                        <option value="">Bölgeler yükleniyor…</option>
+                      </select>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label" for="peStore">Mağaza *</label>
+                      <select id="peStore" class="form-select" required>
+                        <option value="">Mağazalar yükleniyor…</option>
+                      </select>
+                    </div>
+
+                    <div class="col-12">
+                      <label class="form-label" for="peBarcode">Ürün barkodu</label>
+                      <p class="text-secondary small mb-2">8–14 haneli barkodu girin veya kamerayla okutun. Yalnız kod katalogda aranır; kamera görüntüsü yüklenmez.</p>
+                      <div class="barkod-eylemleri">
+                        <input type="search" id="peBarcode" class="form-control" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="8–14 haneli barkod" />
+                        <button id="peBarcodeSearch" type="button" class="btn btn-outline-primary">Barkodu ara</button>
+                        <button id="peBarcodeScan" type="button" class="btn btn-outline-primary"><i class="bi bi-upc-scan me-1" aria-hidden="true"></i>Kamerayla tara</button>
+                        <button id="peBarcodeStop" type="button" class="btn btn-outline-secondary" hidden>Taramayı durdur</button>
+                      </div>
+                      <video id="peBarcodeVideo" class="barkod-video mt-3" aria-label="Barkod kamerası" playsinline muted hidden></video>
+                      <p id="peBarcodeStatus" role="status" class="small text-secondary mt-2 mb-0">Katalogda kayıtlı bir barkodu arayabilirsiniz.</p>
+                      <a id="peUrunOner" class="small" href="urun-oner.html">Ürün katalogda yoksa öner</a>
+                    </div>
+
+                    <div class="col-12">
+                      <label class="form-label" for="peProductSearch">Ürün ara</label>
+                      <input type="search" id="peProductSearch" class="form-control" placeholder="Ürün adına göre ara" autocomplete="off" />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label" for="peProduct">Katalog ürünü</label>
+                      <select id="peProduct" class="form-select">
+                        <option value="">Listeden seç veya ürün adı yaz</option>
+                      </select>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label" for="peProductName">Ürün adı (katalogda yoksa)</label>
+                      <input type="text" id="peProductName" class="form-control" maxlength="255" placeholder="Örn: Coca-Cola 1L" />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label" for="peBrand">Marka (isteğe bağlı)</label>
+                      <input type="text" id="peBrand" class="form-control" maxlength="100" placeholder="Örn: Coca-Cola" />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label" for="pePrice">Fiyat / para birimi *</label>
+                      <div class="fiyat-kutusu"><span aria-hidden="true">₺</span><input type="number" id="pePrice" class="form-control" min="0.01" step="0.01" inputmode="decimal" required placeholder="0,00" /><span>TRY</span></div>
+                    </div>
+
+                    <div class="col-12">
+                      <label class="form-label" for="peNote">Promosyon veya gözlem notu (isteğe bağlı)</label>
+                      <textarea id="peNote" class="form-control" rows="3" maxlength="500" placeholder="Fiyatı gördüğünüz tarih, promosyon koşulu veya açıklama..."></textarea>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="peProductPhoto">Ürünün ön yüzü (isteğe bağlı)</label>
+                      <input id="peProductPhoto" type="file" class="form-control" accept="image/jpeg,image/png,image/webp">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="peShelfPhoto">Raf etiketi (isteğe bağlı)</label>
+                      <input id="peShelfPhoto" type="file" class="form-control" accept="image/jpeg,image/png,image/webp">
+                    </div>
+                    <p class="small text-secondary mb-0">Fotoğraflar inceleme için özel olarak saklanır. Yüz, fiş veya kişisel belge içeren görüntü yüklemeyin. Her dosya en fazla 6 MB olabilir.</p>
+                    <p id="pePhotoStatus" role="status" class="small text-secondary mb-0"></p>
+                  </div>
+
+                </form>
+              </div>
+            </div>
+
+            <div class="katki-yan">
+              <div class="katki-bilgi">
+                <h2>Onaylanan katkınız ödüllendirilir.</h2>
+                <p>Mevcut kurala göre yönetici tarafından onaylanan fiyat kaydı için 10 TL ödül işlenir. Yanlış veya tutarsız fiyatlar ödüllendirilmez.</p>
+                <p>Kesin konumunuz istenmez; seçtiğiniz mağaza ve bölge kayda girer. Fotoğraflar yalnız inceleme için özel tutulur.</p>
+                <button id="saveBtn" type="submit" form="priceForm" class="btn btn-primary">Fiyatı Kaydet</button>
+                <button id="saveNewBtn" type="button" class="btn btn-light-custom">Kaydet ve Yeni Ürün Gir</button>
+                <a href="user-dashboard.html" class="btn btn-light-custom">İptal</a>
+                <p class="katki-bilgi-not">Gönderimden sonra kayıt incelemeye alınır. Onaylı fiyatlar ürün ve bölge bilgisinde görünür.</p>
+              </div>
+              <div class="summary-card mb-4">
+                <h3 class="section-title">Bugünkü durum</h3>
+
+                <div class="mini-stat">
+                  <div class="mini-label">Fiyat girişleri</div>
+                  <div id="bugunToplam" class="mini-value">—</div>
+                </div>
+
+                <div class="mini-stat">
+                  <div class="mini-label">Onaylanan</div>
+                  <div id="bugunOnaylanan" class="mini-value">—</div>
+                </div>
+
+                <div class="mini-stat">
+                  <div class="mini-label">İnceleme bekleyen</div>
+                  <div id="bugunBekleyen" class="mini-value">—</div>
+                </div>
+              </div>
+
+              <div class="tips-card">
+                <h3 class="section-title">İpuçları</h3>
+
+                <div class="tip-item">
+                  <div class="fw-semibold mb-1">Ürün ve bölgeyi doğru seç</div>
+                  <div class="text-secondary small">Fiyatlar aynı ürün ve bölgedeki kayıtlarla karşılaştırılır.</div>
+                </div>
+
+                <div class="tip-item">
+                  <div class="fw-semibold mb-1">Gerçek raf fiyatını yaz</div>
+                  <div class="text-secondary small">Tahmini veya yuvarlanmış değerler reddedilebilir.</div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 text-center small text-secondary">
+            <a href="../help.html" class="text-decoration-none me-3">Yardım</a>
+            <a href="../privacy.html" class="text-decoration-none me-3">Gizlilik</a>
+            <a href="../kvkk.html" class="text-decoration-none me-3">KVKK</a>
+            <a href="../terms.html" class="text-decoration-none">Şartlar</a>
+          </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/barkod-tarayici.js"></script>
+  <script>
+    requireAuth();
+
+    let saveAndNew = false;
+    let kayitAnahtari = crypto.randomUUID();
+    let kayitGonderiliyor = false;
+    let aramaSirasi = 0;
+    let barkodAramaSirasi = 0;
+    let arananBarkod = '';
+    let barkodAraniyor = false;
+    let barkodSonucSayisi = 0;
+    let kaydedilenFiyatId = null;
+    const yuklenenFotografTurleri = new Set();
+    let aramaZamanlayicisi;
+    const baglantiParametreleri = new URLSearchParams(location.search);
+    const form = document.getElementById('priceForm');
+    const kaydetDugmesi = document.getElementById('saveBtn');
+    const yeniDugmesi = document.getElementById('saveNewBtn');
+
+    function secenekleriDoldur(alan, kayitlar, etiket, deger) {
+      alan.replaceChildren(new Option(etiket, ''));
+      kayitlar.forEach(kayit => alan.add(new Option(deger(kayit), String(kayit.id))));
+    }
+
+    async function urunleriYukle(arama = '') {
+      const sira = ++aramaSirasi;
+      const urunAlani = document.getElementById('peProduct');
+      try {
+        const aranan = arama.trim();
+        const sonuc = await api.katalogUrunleri(aranan
+          ? { q: aranan, include_unpriced: 1 } : {});
+        if (sira !== aramaSirasi) return;
+        secenekleriDoldur(
+          urunAlani, sonuc.data || [],
+          'Listeden seç veya ürün adı yaz',
+          urun => [urun.name, urun.brand, urun.unit_size].filter(Boolean).join(' · ')
+        );
+      } finally {
+        if (sira === aramaSirasi) urunAlani.disabled = false;
+      }
+    }
+
+    async function barkodaGoreUrunAra(kod) {
+      const temizKod = String(kod || '').trim();
+      const durum = document.getElementById('peBarcodeStatus');
+      const urunAlani = document.getElementById('peProduct');
+      clearTimeout(aramaZamanlayicisi);
+      aramaSirasi += 1;
+      arananBarkod = '';
+      barkodSonucSayisi = 0;
+      secenekleriDoldur(urunAlani, [], 'Doğru ürünü arayın veya ürün adı yazın', urun => urun.name);
+      urunAlani.disabled = false;
+      if (!/^\d{8,14}$/.test(temizKod)) {
+        barkodAramaSirasi += 1;
+        barkodAraniyor = false;
+        durum.textContent = 'Barkod yalnız rakamlardan oluşmalı ve 8–14 haneli olmalı.';
+        return;
+      }
+      barkodTarayicisi.durdur('Kamera kapatıldı. Barkod katalogda aranıyor...');
+      document.getElementById('peBarcode').value = temizKod;
+      document.getElementById('peProductSearch').value = '';
+      kayitAnahtari = crypto.randomUUID();
+      const sira = ++barkodAramaSirasi;
+      barkodAraniyor = true;
+      secenekleriDoldur(urunAlani, [], 'Barkod aranıyor...', urun => urun.name);
+      urunAlani.disabled = true;
+      durum.textContent = 'Barkod katalogda aranıyor...';
+      try {
+        const sonuc = await api.katalogUrunleri({ barcode: temizKod, include_unpriced: 1 });
+        if (sira !== barkodAramaSirasi) return;
+        const urunler = sonuc.data || [];
+        arananBarkod = temizKod;
+        barkodSonucSayisi = Number(sonuc.total || 0);
+        secenekleriDoldur(
+          urunAlani, urunler,
+          urunler.length ? 'Doğru ürünü ve paketi seçin' : 'Katalogda bulunmadı; ürün adını yazın',
+          urun => [urun.name, urun.brand, urun.unit_size].filter(Boolean).join(' · ')
+        );
+        if (urunler.length === 1 && sonuc.total === 1) {
+          urunAlani.value = String(urunler[0].id);
+          document.getElementById('peProductName').value = '';
+          durum.textContent = `${urunler[0].name} katalogdan seçildi. Paket ve marka bilgisini kontrol edin.`;
+        } else if (urunler.length > 1) {
+          durum.textContent = `${sonuc.total} katalog ürünü bulundu. Doğru ürünü ve paketi listeden seçin.`;
+        } else {
+          durum.textContent = 'Bu barkod katalogda bulunamadı. Ürün adını yazarak fiyat gönderebilirsiniz; barkod fiyat kaydında saklanmaz ve katalog ürünü otomatik açılmaz.';
+        }
+        if (sonuc.total > urunler.length) {
+          urunAlani.value = '';
+          durum.textContent = 'Bu barkoda ait çok sayıda ürün var. Doğru ürünü bulmak için ürün adına göre arayın.';
+        }
+      } catch (hata) {
+        if (sira === barkodAramaSirasi) {
+          arananBarkod = '';
+          barkodSonucSayisi = 0;
+          secenekleriDoldur(urunAlani, [], 'Barkod araması başarısız; ürün adıyla arayın', urun => urun.name);
+          durum.textContent = hata.message || 'Barkod araması başarısız oldu. Ürün adıyla arayabilirsiniz.';
+        }
+      } finally {
+        if (sira === barkodAramaSirasi) {
+          barkodAraniyor = false;
+          urunAlani.disabled = false;
+        }
+      }
+    }
+
+    async function kataloguYukle() {
+      kaydetDugmesi.disabled = true;
+      yeniDugmesi.disabled = true;
+      try {
+        const [magazalar, bolgeler] = await Promise.all([api.magazalar(), api.bolgeler()]);
+        secenekleriDoldur(document.getElementById('peStore'), magazalar, 'Mağaza seçiniz', magaza => magaza.store_name);
+        secenekleriDoldur(document.getElementById('peRegion'), bolgeler, 'Bölge seçiniz', bolge => bolge.bolge_adi || [bolge.sehir, bolge.ilce].filter(Boolean).join(' / '));
+        try { await urunleriYukle(); }
+        catch (hata) {
+          secenekleriDoldur(document.getElementById('peProduct'), [], 'Katalog alınamadı; ürün adını yazın', urun => urun.name);
+          showFormError(form, `Ürün kataloğu alınamadı: ${hata.message} Ürün adını yazarak devam edebilirsiniz.`);
+        }
+        const bolgeAlani = document.getElementById('peRegion');
+        const urlBolgesi = baglantiParametreleri.get('region_id');
+        const kayitliBolge = String(window.PerkunoBolge?.oku?.()?.id || '');
+        const seciliBolge = [urlBolgesi, kayitliBolge]
+          .find(aday => aday && [...bolgeAlani.options].some(secenek => secenek.value === String(aday)));
+        if (seciliBolge) bolgeAlani.value = String(seciliBolge);
+        if (window.PerkunoBolge?.sec) window.PerkunoBolge.sec(bolgeAlani.value,
+          bolgeAlani.value ? bolgeAlani.selectedOptions[0]?.textContent || '' : '');
+        const seciliUrun = Number(baglantiParametreleri.get('product_id'));
+        if (Number.isSafeInteger(seciliUrun) && seciliUrun > 0) {
+          const urunAlani = document.getElementById('peProduct');
+          if (!Array.from(urunAlani.options).some(secenek => secenek.value === String(seciliUrun))) {
+            try {
+              const urun = await api.urunDetayi(seciliUrun);
+              urunAlani.add(new Option([urun.name, urun.brand, urun.unit_size].filter(Boolean).join(' · '), String(urun.id)));
+            } catch (hata) {
+              showFormError(form, `Bağlantıdaki ürün alınamadı: ${hata.message} Ürünü arayın veya adını yazın.`);
+            }
+          }
+          if ([...urunAlani.options].some(secenek => secenek.value === String(seciliUrun))) urunAlani.value = String(seciliUrun);
+        }
+        const seciliBarkod = baglantiParametreleri.get('barcode');
+        if (!seciliUrun && seciliBarkod) await barkodaGoreUrunAra(seciliBarkod);
+        if (!magazalar.length || !bolgeler.length) {
+          showFormError(form, 'Fiyat girişi için mağaza ve bölge verileri hazır olmalıdır.');
+          return;
+        }
+        kaydetDugmesi.disabled = false;
+        yeniDugmesi.disabled = false;
+      } catch (hata) {
+        showFormError(form, hata.message || 'Katalog verileri yüklenemedi.');
+      }
+    }
+
+    async function ozetiYukle() {
+      try {
+        const ozet = await api.priceToday();
+        document.getElementById('bugunToplam').textContent = ozet.total ?? '—';
+        document.getElementById('bugunOnaylanan').textContent = ozet.approved ?? '—';
+        document.getElementById('bugunBekleyen').textContent = (ozet.pending || 0) + (ozet.needs_review || 0);
+      } catch { /* Özet yoksa boş değerler kalır. */ }
+    }
+
+    function gonderimHatasi(mesaj) {
+      saveAndNew = false;
+      showFormError(form, mesaj);
+    }
+
+    async function submitPriceForm(e) {
+      if (e) e.preventDefault();
+      if (kayitGonderiliyor) return;
+      barkodTarayicisi.durdur('Kamera kapatıldı.');
+      clearFormError(form);
+      const yazilanBarkod = document.getElementById('peBarcode').value.trim();
+      if (barkodAraniyor) {
+        gonderimHatasi('Barkod araması tamamlanmadan fiyat gönderilemez.');
+        return;
+      }
+      if (yazilanBarkod && yazilanBarkod !== arananBarkod) {
+        gonderimHatasi('Değiştirdiğiniz barkodu yeniden arayın veya barkod alanını temizleyin.');
+        return;
+      }
+
+      const fiyat = Number(document.getElementById('pePrice').value);
+      const magaza = document.getElementById('peStore').value;
+      const bolge = document.getElementById('peRegion').value;
+      const urun = document.getElementById('peProduct').value;
+      const serbestAd = document.getElementById('peProductName').value.trim();
+      if (yazilanBarkod && barkodSonucSayisi > 0 && !urun) {
+        gonderimHatasi('Bu barkodla ürün bulundu. Doğru ürünü listeden seçin veya barkod alanını temizleyin.');
+        return;
+      }
+      if (!Number.isFinite(fiyat) || fiyat <= 0) {
+        gonderimHatasi('Geçerli bir fiyat giriniz.');
+        return;
+      }
+      if (!magaza || !bolge || (!urun && serbestAd.length < 2)) {
+        gonderimHatasi('Mağaza, bölge ve ürün seçimi gerekli.');
+        return;
+      }
+
+      const payload = {
+        request_id: kayitAnahtari,
+        fiyat,
+        store_id: magaza,
+        region_id: Number(bolge),
+        ...(urun ? { product_id: Number(urun) } : { urun_adi_serbest: serbestAd }),
+        marka_serbest: document.getElementById('peBrand').value.trim() || undefined,
+        not_field: document.getElementById('peNote').value.trim() || undefined,
+      };
+
+      const fotograflar = [
+        ['urun_onu', document.getElementById('peProductPhoto')?.files?.[0]],
+        ['raf_etiketi', document.getElementById('peShelfPhoto')?.files?.[0]],
+      ].filter(([, dosya]) => dosya && dosya.size > 0);
+      if (fotograflar.some(([, dosya]) => dosya.size > 6 * 1024 * 1024)) {
+        gonderimHatasi('Her fotoğraf en fazla 6 MB olabilir.');
+        return;
+      }
+
+      setButtonLoading(kaydetDugmesi, true);
+      yeniDugmesi.disabled = true;
+      kayitGonderiliyor = true;
+
+      try {
+        if (!kaydedilenFiyatId) {
+          const sonuc = await api.priceCreate(payload);
+          kaydedilenFiyatId = sonuc.id;
+          if (!kaydedilenFiyatId) throw new Error('Fiyat kaydı oluşturuldu ancak kimliği alınamadı. Fiyat geçmişini kontrol edin.');
+          if (fotograflar.length) {
+            form.querySelectorAll('input:not([type="file"]),select,textarea').forEach(alan => { alan.disabled = true; });
+            form.querySelectorAll('button:not(#saveBtn):not(#saveNewBtn)')
+              .forEach(dugme => { dugme.disabled = true; });
+          }
+        }
+        for (const [tur, dosya] of fotograflar) {
+          if (yuklenenFotografTurleri.has(tur)) continue;
+          document.getElementById('pePhotoStatus').textContent =
+            tur === 'urun_onu' ? 'Ürün fotoğrafı yükleniyor...' : 'Raf etiketi yükleniyor...';
+          await api.fiyatKanitiYukle(kaydedilenFiyatId, tur, dosya);
+          yuklenenFotografTurleri.add(tur);
+        }
+        document.getElementById('pePhotoStatus').textContent = fotograflar.length
+          ? 'Fotoğraflar incelemeye eklendi.' : '';
+        await ozetiYukle();
+
+        if (saveAndNew) {
+          const secilenMagaza = magaza;
+          const secilenBolge = bolge;
+          form.reset();
+          kaydedilenFiyatId = null;
+          yuklenenFotografTurleri.clear();
+          form.querySelectorAll('input,select,textarea').forEach(alan => { alan.disabled = false; });
+          form.querySelectorAll('button').forEach(dugme => { dugme.disabled = false; });
+          barkodAramaSirasi += 1;
+          arananBarkod = '';
+          barkodAraniyor = false;
+          barkodSonucSayisi = 0;
+          document.getElementById('peBarcodeStatus').textContent = 'Yeni ürün için barkod arayabilir veya ürün adı yazabilirsiniz.';
+          urunleriYukle().catch(() => {});
+          kayitAnahtari = crypto.randomUUID();
+          document.getElementById('peStore').value = secilenMagaza;
+          document.getElementById('peRegion').value = secilenBolge;
+          const note = document.createElement('div');
+          note.className = 'alert alert-success mt-2';
+          note.textContent = 'Kaydedildi! Yeni ürün girebilirsiniz.';
+          form.prepend(note);
+          setTimeout(() => note.remove(), 3000);
+        } else {
+          location.href = 'user-dashboard.html';
+        }
+      } catch (err) {
+        showFormError(form, kaydedilenFiyatId
+          ? `Fiyat kaydı oluşturuldu. Fotoğraf işlemi tamamlanamadı: ${err.message} Yeniden denemek için Kaydet'e basın; fiyat ikinci kez kaydedilmez.`
+          : err.message);
+      } finally {
+        kayitGonderiliyor = false;
+        setButtonLoading(kaydetDugmesi, false, 'Fiyatı Kaydet');
+        yeniDugmesi.disabled = false;
+        saveAndNew = false;
+      }
+    }
+
+    form.addEventListener('submit', submitPriceForm);
+    form.addEventListener('input', () => {
+      if (!kayitGonderiliyor) kayitAnahtari = crypto.randomUUID();
+    });
+    form.addEventListener('change', () => {
+      if (!kayitGonderiliyor) kayitAnahtari = crypto.randomUUID();
+    });
+
+    yeniDugmesi.addEventListener('click', () => {
+      if (!form.reportValidity()) return;
+      saveAndNew = true;
+      form.requestSubmit();
+    });
+    document.getElementById('peProductSearch').addEventListener('input', olay => {
+      barkodAramaSirasi += 1;
+      aramaSirasi += 1;
+      arananBarkod = '';
+      barkodAraniyor = false;
+      barkodSonucSayisi = 0;
+      const urunAlani = document.getElementById('peProduct');
+      secenekleriDoldur(urunAlani, [], 'Ürünler aranıyor...', urun => urun.name);
+      urunAlani.disabled = true;
+      document.getElementById('peBarcode').value = '';
+      document.getElementById('peBarcodeStatus').textContent = 'Ürün adına göre arıyorsunuz.';
+      clearTimeout(aramaZamanlayicisi);
+      aramaZamanlayicisi = setTimeout(() => {
+        urunleriYukle(olay.target.value.trim()).catch(hata => showFormError(form, hata.message));
+      }, 250);
+    });
+    document.getElementById('peRegion').addEventListener('change', olay => {
+      if (window.PerkunoBolge?.sec) window.PerkunoBolge.sec(olay.target.value,
+        olay.target.value ? olay.target.selectedOptions[0]?.textContent || '' : '');
+    });
+    document.getElementById('peBarcode').addEventListener('input', () => {
+      barkodTarayicisi.durdur('Kamera kapatıldı. Barkodu elle giriyorsunuz.');
+      clearTimeout(aramaZamanlayicisi);
+      barkodAramaSirasi += 1;
+      aramaSirasi += 1;
+      arananBarkod = '';
+      barkodAraniyor = false;
+      barkodSonucSayisi = 0;
+      const urunAlani = document.getElementById('peProduct');
+      secenekleriDoldur(urunAlani, [], 'Barkodu arayın veya ürün adı yazın', urun => urun.name);
+      urunAlani.disabled = false;
+      const barkodBos = !document.getElementById('peBarcode').value.trim();
+      document.getElementById('peBarcodeStatus').textContent = barkodBos
+        ? 'Barkod temizlendi. Ürün adına göre arayabilirsiniz.'
+        : 'Barkodu değiştirdiniz. Yeni kodu arayın veya alanı temizleyin.';
+      if (barkodBos) urunleriYukle(document.getElementById('peProductSearch').value.trim())
+        .catch(hata => showFormError(form, hata.message));
+    });
+    document.getElementById('peBarcodeSearch').addEventListener('click', () => {
+      barkodaGoreUrunAra(document.getElementById('peBarcode').value);
+    });
+    document.getElementById('peUrunOner').addEventListener('click', olay => {
+      const barkod = document.getElementById('peBarcode').value.trim();
+      olay.currentTarget.href = 'urun-oner.html' +
+        (/^[0-9]{8,14}$/.test(barkod) ? '?' + new URLSearchParams({ barcode: barkod }) : '');
+    });
+    document.getElementById('peBarcode').addEventListener('keydown', olay => {
+      if (olay.key === 'Enter') {
+        olay.preventDefault();
+        barkodaGoreUrunAra(olay.currentTarget.value);
+      }
+    });
+    const barkodTarayicisi = barkodTarayicisiKur({
+      video: document.getElementById('peBarcodeVideo'),
+      durum: document.getElementById('peBarcodeStatus'),
+      baslatDugmesi: document.getElementById('peBarcodeScan'),
+      durdurDugmesi: document.getElementById('peBarcodeStop'),
+      kodBulundu: barkodaGoreUrunAra,
+    });
+    kataloguYukle();
+    ozetiYukle();
+  </script>
+  <script src="../js/pulse-kabuk.js"></script>
+</body>
+</html>

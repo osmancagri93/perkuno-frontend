@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perkuno - Üyelik</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #ecfdf3;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --dark: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--dark);
+      margin: 0;
+    }
+
+    .page-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .page-card, .plan-card, .info-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 10px 24px rgba(17,24,39,.05);
+      padding: 22px;
+    }
+
+    .page-card, .info-card {
+      margin-bottom: 24px;
+    }
+
+    .plan-card {
+      height: 100%;
+    }
+
+    .plan-card.featured {
+      border: 2px solid var(--primary);
+      box-shadow: 0 18px 40px rgba(37,99,235,.12);
+      transform: translateY(-4px);
+    }
+
+    .page-title {
+      font-size: clamp(1.7rem, 3vw, 2.1rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .page-text {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .84rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .tag-success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .tag-purple {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .check-list li {
+      margin-bottom: 12px;
+      color: var(--muted);
+    }
+
+    .check-list li::marker {
+      color: var(--success);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      border-radius: 12px;
+      font-weight: 600;
+      padding: 10px 18px;
+    }
+
+    .btn-outline-primary {
+      color: var(--primary);
+      border-color: var(--primary);
+      border-radius: 12px;
+      font-weight: 600;
+      padding: 10px 18px;
+    }
+  </style>
+  <link rel="stylesheet" href="../js/pulse-tasarim.css">
+</head>
+<body class="pulse-sayfa" data-pulse-rol="magaza">
+  <div class="page-wrap pulse-icerik">
+    <div class="page-card">
+      <h1 class="pulse-sayfa-baslik page-title">Üyelik Planı</h1>
+      <p class="page-text">
+        Mağazanızın etkin planını ve sunulan özellikleri görüntüleyin.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <span class="tag tag-purple">Mevcut Plan</span>
+      <h3 class="fw-bold mb-2" id="currentPlanHeading">Plan Yükleniyor...</h3>
+      <p id="planAciklamasi" class="text-secondary mb-0">
+        Plan özellikleri yükleniyor.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="plan-card">
+          <span class="tag tag-success">Basic</span>
+          <h4 class="fw-bold">Temel Plan</h4>
+          <p class="text-secondary">
+            Ürün görünümü ve temel piyasa verisini görmek isteyen mağazalar için başlangıç planı.
+          </p>
+          <ul class="check-list">
+            <li>Temel dashboard</li>
+            <li>Ürün listesi görünümü</li>
+            <li>Sınırlı piyasa takibi</li>
+          </ul>
+          <button id="basicDugmesi" type="button" class="btn btn-outline-primary w-100" disabled>Plan durumu yükleniyor</button>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="plan-card featured">
+          <span class="tag tag-purple">Premium</span>
+          <h4 class="fw-bold">Gelişmiş Plan</h4>
+          <p class="text-secondary">
+            Rakip analizi ve detaylı içgörü isteyen mağazalar için gelişmiş plan.
+          </p>
+          <ul class="check-list">
+            <li>Gelişmiş analiz ekranları</li>
+            <li>Rakip mağaza karşılaştırması</li>
+            <li>Kategori trendleri ve içgörüler</li>
+          </ul>
+          <button id="premiumDugmesi" type="button" class="btn btn-primary w-100" disabled>Plan durumu yükleniyor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script>
+    requireAuth();
+    async function loadSubscription() {
+      try {
+        const store = await api.storeMe();
+        const plan  = (store.subscription_plans?.name||'basic').toLowerCase();
+        const title = document.querySelector('.info-card h3');
+        if (title) title.textContent = (store.subscription_plans?.name||'Basic') + ' Plan Aktif';
+        document.getElementById('planAciklamasi').textContent = plan === 'premium'
+          ? 'Rakip karşılaştırması ve gelişmiş analizler kullanılabilir.'
+          : 'Temel ürün ve piyasa fiyatlarını görüntüleyebilirsiniz. Premium geçişi için ödeme sistemi henüz açılmadı.';
+        document.getElementById('basicDugmesi').textContent = plan === 'basic' ? 'Mevcut plan' : 'Plan değişikliği kapalı';
+        document.getElementById('premiumDugmesi').textContent = plan === 'premium' ? 'Mevcut plan' : 'Premium geçişi kapalı';
+        document.querySelectorAll('.plan-card').forEach(card => {
+          const isPremium = card.querySelector('.tag-purple') !== null;
+          const active    = isPremium ? plan==='premium' : plan==='basic';
+          if (active) card.classList.add('featured');
+          else card.classList.remove('featured');
+        });
+      } catch(err){ console.error(err); }
+    }
+    loadSubscription();
+  </script>
+  <script src="../js/pulse-kabuk.js"></script>
+</body>
+</html>

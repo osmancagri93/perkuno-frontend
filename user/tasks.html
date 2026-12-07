@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perkuno - Görevler</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    body { background:#f8fafc; font-family:Segoe UI, sans-serif; color:#111827; }
+    .page-card,.task-card{background:#fff;border:1px solid #e5e7eb;border-radius:22px;box-shadow:0 10px 24px rgba(17,24,39,.05);padding:22px}
+    .task-item{border:1px solid #e5e7eb;border-radius:18px;padding:18px;background:#fff;margin-bottom:14px}
+    .task-item:last-child{margin-bottom:0}
+    .progress{height:10px;border-radius:999px;background:#e5e7eb}
+    .progress-bar{background:linear-gradient(90deg,#2563eb,#1d4ed8)}
+    .tag{display:inline-block;padding:6px 12px;border-radius:999px;font-size:.84rem;font-weight:700}
+    .tag-success{background:#ecfdf3;color:#15803d}
+    .tag-warning{background:#fff7ed;color:#c2410c}
+    .tag-info{background:#ecfeff;color:#0891b2}
+  </style>
+  <link href="../js/pulse-tasarim.css" rel="stylesheet" />
+  <link href="../js/gorevler-tasarimi.css" rel="stylesheet" />
+</head>
+<body class="pulse-sayfa" data-pulse-rol="kullanici">
+  <main class="pulse-icerik container-fluid py-4 gorevler-sayfasi">
+    <header class="gorevler-baslik">
+      <span class="perkuno-sayfa-kimligi">PERKUNO / KATKILAR</span>
+      <h1>Bilginiz, gündelik ekonomide.</h1>
+      <p>Fiyat ve anket katkılarınızla size açık görevlerdeki ilerlemenizi izleyin.</p>
+      <div class="gorevler-ust-eylemler"><a href="price-entry.html" class="btn btn-primary">Fiyat katkısı başlat</a><a href="price-history.html" class="btn btn-outline-primary">Gönderim geçmişim</a></div>
+    </header>
+
+    <section class="gorevler-ozet" aria-label="Görev özeti">
+      <div class="pulse-kart"><span>Etkin görev</span><strong id="gorevToplam">—</strong><small>Şu anda size açık görevler</small></div>
+      <div class="pulse-kart"><span>Hedefi bekleyen</span><strong id="gorevIlerleyen">—</strong><small>Henüz tamamlanmayan görevler</small></div>
+      <div class="pulse-kart"><span>Ödülü hazır</span><strong id="gorevHazir">—</strong><small>Talep edilebilir görevler</small></div>
+      <div class="pulse-kart"><span>Ödülü alınan</span><strong id="gorevAlinan">—</strong><small>Etkin görevlerin mevcut döneminde</small></div>
+    </section>
+
+    <div class="gorevler-yollar">
+      <section class="pulse-kart gorev-yolu"><span class="gorev-yolu-etiket">FİYAT KATKISI</span><h2>Gördüğünüz fiyatı paylaşın.</h2><p>Ürün, mağaza ve bölge bilgisiyle fiyat gönderin. Yönetici onayından geçen kayıtlar ödüllendirilir.</p><a href="price-entry.html" class="btn btn-primary">Fiyat bildir</a></section>
+      <section class="pulse-kart gorev-yolu"><span class="gorev-yolu-etiket mor">KATALOĞA KATKI</span><h2>Eksik ürünü önerin.</h2><p>Katalogda bulunmayan ürünün adını, paketini ve varsa fotoğrafını iletin. Ürün önerisi tek başına ödül oluşturmaz.</p><a href="urun-oner.html" class="btn btn-outline-primary">Ürün öner</a></section>
+    </div>
+
+    <section class="pulse-kart gorev-listesi" aria-labelledby="gorevListesiBaslik"><div class="gorevler-bolum-baslik"><h2 id="gorevListesiBaslik">Etkin görevler ve ödüller</h2><a href="verification-status.html">Fiyat incelemelerini gör</a></div><div id="gorevMesaji" role="status" aria-live="polite"></div><div id="taskList" role="status" aria-live="polite"><div class="text-secondary">Görevler yükleniyor...</div></div></section>
+    <aside class="gorevler-guven"><h2>Veriniz insanlara yardımcı olur.</h2><p>Yalnız incelemeden geçen fiyatlar bölgesel piyasa görünümüne alınır. Özel kanıt fotoğrafları ve kullanıcı kimliği herkese açık fiyat listesinde gösterilmez.</p><a href="canli-piyasa.html" class="btn btn-light">Canlı piyasayı aç</a></aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/pulse-kabuk.js"></script>
+  <script>
+    requireAuth();
+
+    function gorevSatiriOlustur(gorev) {
+      const mevcut = Number(gorev.current_value || 0);
+      const hedef = Math.max(Number(gorev.target_value || 1), 1);
+      const oran = Math.max(0, Math.min(Math.round(mevcut / hedef * 100), 100));
+      const durum = gorev.status || gorev.user_task_status || 'active';
+      const satir = document.createElement('article'); satir.className = 'gorev-satiri';
+      const ust = document.createElement('div'); ust.className = 'gorev-satiri-ust';
+      const baslik = document.createElement('h3'); baslik.textContent = gorev.title || gorev.tasks?.title || 'Görev';
+      const rozet = document.createElement('span'); rozet.className = 'gorev-durum ' + durum;
+      rozet.textContent = durum === 'claimed' ? 'Ödül alındı' : durum === 'completed' ? 'Ödül hazır' : mevcut > 0 ? 'İlerlemede' : 'Açık';
+      ust.append(baslik, rozet);
+      const aciklama = document.createElement('p');
+      aciklama.textContent = gorev.description || gorev.tasks?.description || ({
+        daily_price_count: 'Bugün onaylanan fiyat girişleriniz sayılır.',
+        store_diversity: 'Bugün onaylanan fiyatların farklı mağazaları sayılır.',
+        accuracy_rate: 'Son 7 günde karara bağlanan fiyatlarınızın onay oranı sayılır.',
+        survey_count: 'Onaylanan anket yanıtlarınız sayılır.',
+      })[gorev.task_type] || 'Görev koşullarını yöneticinin açıklamasından inceleyin.';
+      const donem = document.createElement('small'); donem.className = 'gorev-donem';
+      donem.textContent = gorev.task_type === 'accuracy_rate'
+        ? `Onay oranı son 7 günün kararlarına göre hesaplanır. Ödül ${gorev.resets_daily ? 'her gün İstanbul saatine göre yenilenir' : 'bir kez alınabilir'}.`
+        : gorev.resets_daily ? 'Ödül hakkı her gün İstanbul saatine göre yenilenir.'
+          : 'Ödül bu görev için bir kez alınabilir.';
+      const ilerleme = document.createElement('div'); ilerleme.className = 'gorev-ilerleme'; ilerleme.setAttribute('role', 'progressbar');
+      ilerleme.setAttribute('aria-valuemin', '0'); ilerleme.setAttribute('aria-valuemax', String(hedef));
+      ilerleme.setAttribute('aria-valuenow', String(Math.min(Math.max(mevcut, 0), hedef)));
+      const dolgu = document.createElement('span'); dolgu.style.width = oran + '%'; ilerleme.append(dolgu);
+      const alt = document.createElement('div'); alt.className = 'gorev-satiri-alt';
+      const sayac = document.createElement('span');
+      sayac.textContent = gorev.task_type === 'accuracy_rate'
+        ? `Onay oranı %${mevcut.toLocaleString('tr-TR')} / hedef %${hedef.toLocaleString('tr-TR')}`
+        : `${mevcut.toLocaleString('tr-TR')} / ${hedef.toLocaleString('tr-TR')} · %${oran}`;
+      const tutar = Number(gorev.reward_amount || 0);
+      const puan = Number(gorev.reward_credit || 0);
+      const odul = document.createElement('strong');
+      odul.textContent = tutar > 0 ? `${tutar.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL görev ödülü`
+        : puan > 0 ? `${puan.toLocaleString('tr-TR')} puan görev ödülü` : 'Ek ödül yok';
+      alt.append(sayac, odul);
+      satir.append(ust, aciklama, donem, ilerleme, alt);
+      const kimlik = Number(gorev.id);
+      if (durum === 'completed' && Number.isSafeInteger(kimlik) && kimlik > 0) {
+        const dugme = document.createElement('button'); dugme.type = 'button'; dugme.className = 'btn btn-primary btn-sm';
+        dugme.dataset.gorevId = String(kimlik); dugme.textContent = 'Ödülü al'; satir.append(dugme);
+      }
+      return satir;
+    }
+
+    async function gorevleriYukle() {
+      const liste = document.getElementById('taskList');
+      liste.textContent = 'Görevler yükleniyor...';
+      for (const id of ['gorevToplam', 'gorevIlerleyen', 'gorevHazir', 'gorevAlinan']) {
+        document.getElementById(id).textContent = '—';
+      }
+      try {
+        const sonuc = await api.tasks();
+        if (!Array.isArray(sonuc)) throw new Error('Görev listesi beklenen biçimde gelmedi.');
+        const gorevler = sonuc;
+        document.getElementById('gorevToplam').textContent = String(gorevler.length);
+        document.getElementById('gorevIlerleyen').textContent = String(gorevler.filter(gorev => gorev.status === 'active').length);
+        document.getElementById('gorevHazir').textContent = String(gorevler.filter(gorev => gorev.status === 'completed').length);
+        document.getElementById('gorevAlinan').textContent = String(gorevler.filter(gorev => gorev.status === 'claimed').length);
+        if (gorevler.length) liste.replaceChildren(...gorevler.map(gorevSatiriOlustur));
+        else { const bos = document.createElement('p'); bos.className = 'gorev-bos'; bos.textContent = 'Şu anda size açık görev bulunmuyor.'; liste.replaceChildren(bos); }
+      } catch (hata) { liste.textContent = hata.message || 'Görevler yüklenemedi.'; }
+    }
+
+    async function gorevOdulunuAl(dugme) {
+      dugme.disabled = true;
+      const mesaj = document.getElementById('gorevMesaji');
+      mesaj.textContent = '';
+      mesaj.classList.remove('hata');
+      try {
+        await api.taskClaim(Number(dugme.dataset.gorevId));
+        mesaj.textContent = 'Görev ödülü hesabınıza eklendi.';
+        await gorevleriYukle();
+      } catch (hata) {
+        mesaj.textContent = hata.message || 'Görev ödülü alınamadı.';
+        mesaj.classList.add('hata');
+        dugme.disabled = false;
+      }
+    }
+    document.getElementById('taskList').addEventListener('click', olay => {
+      const dugme = olay.target.closest('[data-gorev-id]');
+      if (dugme) gorevOdulunuAl(dugme);
+    });
+
+    gorevleriYukle();
+  </script>
+</body>
+</html>

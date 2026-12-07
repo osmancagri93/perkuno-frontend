@@ -1,0 +1,392 @@
+/* Web/05 Product detail SVG: kaynak, fiyat ve geçmiş hiyerarşisi. */
+body.pulse-sayfa .perkuno-detay .detay-ust-satir { margin:0 0 12px; }
+body.pulse-sayfa .perkuno-detay .perkuno-giris { margin:0 0 20px; }
+body.pulse-sayfa .perkuno-detay .perkuno-giris h1 {
+  margin:0 0 10px;
+  font-size:32px;
+  font-weight:600;
+  letter-spacing:-.025em;
+  line-height:1.4;
+}
+body.pulse-sayfa .perkuno-detay .pulse-geri-baglanti {
+  color:#5f6d7c;
+  font-size:14px;
+  line-height:20px;
+}
+body.pulse-sayfa .perkuno-detay #durum:empty { display:none; }
+body.pulse-sayfa .perkuno-detay .perkuno-urun-ust {
+  display:grid;
+  grid-template-columns:360px minmax(0,1fr);
+  align-items:start;
+  gap:20px;
+}
+body.pulse-sayfa .perkuno-detay .pulse-kart {
+  padding:24px;
+  border:1px solid #e3e8f0;
+  border-radius:14px;
+  background:#fff;
+  box-shadow:none;
+}
+body.pulse-sayfa .perkuno-detay .detay-urun-kart {
+  display:flex;
+  align-items:flex-start;
+  flex-direction:column;
+  min-height:390px;
+}
+body.pulse-sayfa .perkuno-detay #urunGorselAlani { width:100%; }
+body.pulse-sayfa .perkuno-detay .detay-urun-gorsel {
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:170px;
+  margin:14px 0 4px;
+  overflow:hidden;
+  border:1px solid #edf0f5;
+  border-radius:10px;
+  background:#f6f8fb;
+  color:#9aabc0;
+  font-size:2.4rem;
+}
+body.pulse-sayfa .perkuno-detay .detay-urun-gorsel img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+body.pulse-sayfa .perkuno-detay .detay-gorsel-atfi {
+  margin:0 0 10px;
+  color:#526271;
+  font-size:12px;
+  line-height:1.4;
+}
+body.pulse-sayfa .perkuno-detay .detay-gorsel-atfi a { color:inherit; }
+body.pulse-sayfa .perkuno-detay .perkuno-kaynak-etiketi {
+  padding:6px 10px;
+  border-radius:6px;
+  background:#eaf7f0;
+  color:#157650;
+  font-size:12px;
+  font-weight:500;
+  line-height:17px;
+}
+body.pulse-sayfa .perkuno-detay .perkuno-kaynak-etiketi.referans {
+  background:#eaf0ff;
+  color:#34517a;
+}
+body.pulse-sayfa .perkuno-detay .detay-kategori {
+  margin:12px 0 9px;
+  color:#5f6d7c;
+  font-size:12px;
+  font-weight:500;
+  line-height:17px;
+}
+body.pulse-sayfa .perkuno-detay .detay-urun-kart h2 {
+  margin:0 0 8px;
+  color:#18232d;
+  font-size:32px;
+  font-weight:600;
+  letter-spacing:-.025em;
+  line-height:1.25;
+}
+body.pulse-sayfa .perkuno-detay #urunBilgileri {
+  margin:0 0 13px;
+  color:#5f6d7c;
+  font-size:13px;
+  line-height:1.4;
+}
+body.pulse-sayfa .perkuno-detay .detay-fiyat-kutu {
+  width:100%;
+  margin-top:auto;
+}
+body.pulse-sayfa .perkuno-detay .detay-fiyat-etiketi {
+  margin:0 0 4px;
+  color:#5f6d7c;
+  font-size:13px;
+  line-height:18px;
+}
+body.pulse-sayfa .perkuno-detay .perkuno-urun-fiyat {
+  color:#18232d;
+  font-size:42px;
+  font-weight:600;
+  letter-spacing:-.035em;
+  line-height:1.2;
+}
+body.pulse-sayfa .perkuno-detay #fiyatKaynak {
+  min-height:38px;
+  margin:8px 0 12px !important;
+  color:#5f6d7c;
+  font-size:13px;
+  line-height:1.4;
+}
+body.pulse-sayfa .perkuno-detay .detay-urun-kart .btn {
+  min-height:44px;
+  margin:0;
+  padding:10px 20px;
+  border-radius:10px;
+  background:#2455e8;
+  border-color:#2455e8;
+  font-size:14px;
+  font-weight:600;
+}
+body.pulse-sayfa .perkuno-detay .detay-gecmis-paneli {
+  min-height:390px;
+  display:flex;
+  flex-direction:column;
+}
+body.pulse-sayfa .perkuno-detay .detay-gecmis-baslik {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:20px;
+}
+body.pulse-sayfa .perkuno-detay .detay-gecmis-baslik h2,
+body.pulse-sayfa .perkuno-detay .perkuno-urun-alt h2 {
+  margin:0;
+  color:#18232d;
+  font-size:16px;
+  font-weight:600;
+  line-height:22px;
+}
+body.pulse-sayfa .perkuno-detay .detay-gecmis-baslik span {
+  color:#2455e8;
+  font-size:12px;
+}
+body.pulse-sayfa .perkuno-detay .detay-gecmis-grafik {
+  position:relative;
+  flex:1 1 auto;
+  min-height:210px;
+  border-top:1px dashed #e3e8f0;
+  border-bottom:1px dashed #e3e8f0;
+  background:repeating-linear-gradient(to bottom,transparent 0,transparent 65px,#e8edf5 66px,transparent 67px);
+}
+body.pulse-sayfa .perkuno-detay .detay-gecmis-grafik svg {
+  display:block;
+  width:100%;
+  height:210px;
+  overflow:visible;
+}
+body.pulse-sayfa .perkuno-detay .detay-gecmis-grafik svg[hidden] { display:none; }
+body.pulse-sayfa .perkuno-detay .detay-gecmis-durumu {
+  margin:12px 0 0;
+  color:#5f6d7c;
+  font-size:12px;
+  line-height:1.5;
+}
+body.pulse-sayfa .perkuno-detay .perkuno-urun-alt {
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);
+  gap:20px;
+  margin:20px 0 0;
+}
+body.pulse-sayfa .perkuno-detay .detay-fiyat-paneli h2,
+body.pulse-sayfa .perkuno-detay .detay-kaynak-paneli h2 { margin:0 0 16px; }
+body.pulse-sayfa .perkuno-detay .detay-fiyat-paneli table { margin:0; }
+body.pulse-sayfa .perkuno-detay .detay-fiyat-paneli td {
+  padding:12px 8px;
+  color:#18232d;
+  font-size:13px;
+}
+body.pulse-sayfa .perkuno-detay .detay-tablo-notu {
+  margin:16px 0 0;
+  color:#5f6d7c;
+  font-size:12px;
+  line-height:1.5;
+}
+body.pulse-sayfa .perkuno-detay .detay-karsilastirma { margin:20px 0; }
+body.pulse-sayfa .perkuno-detay .detay-karsilastirma[hidden] { display:none; }
+body.pulse-sayfa .perkuno-detay .detay-karsilastirma h2 { margin:0 0 8px; font-size:18px; font-weight:700; }
+body.pulse-sayfa .perkuno-detay .detay-karsilastirma > p { margin:0 0 16px; color:#5f6d7c; font-size:13px; line-height:1.5; }
+body.pulse-sayfa .perkuno-detay .detay-karsilastirma-izgara { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+body.pulse-sayfa .perkuno-detay .detay-karsilastirma-kart { display:flex; flex-direction:column; gap:7px; min-width:0; padding:16px; border:1px solid #dfe5ef; border-radius:12px; background:#f8faff; }
+body.pulse-sayfa .perkuno-detay .detay-karsilastirma-kart h3 { margin:0; font-size:15px; font-weight:700; }
+body.pulse-sayfa .perkuno-detay .detay-karsilastirma-fiyat { font-size:24px; line-height:1.15; }
+body.pulse-sayfa .perkuno-detay .detay-karsilastirma-kapsam,
+body.pulse-sayfa .perkuno-detay .detay-karsilastirma-aciklama { margin:0; color:#526271; font-size:12px; line-height:1.4; }
+body.pulse-sayfa .perkuno-detay .detay-karsilastirma-etiket { align-self:flex-start; padding:3px 7px; border-radius:5px; background:#e8f6ee; color:#157650; font-size:11px; font-weight:700; }
+body.pulse-sayfa .perkuno-detay .detay-karsilastirma-kart small { color:#526271; font-size:11px; }
+body.pulse-sayfa .perkuno-detay .detay-karsilastirma-kart a { align-self:flex-start; margin-top:auto; color:#2455e8; font-size:12px; font-weight:600; }
+body.pulse-sayfa .perkuno-detay .detay-kaynak-paneli p {
+  margin:20px 0 0;
+  color:#5f6d7c;
+  font-size:12px;
+  line-height:1.5;
+}
+body.pulse-sayfa .perkuno-detay .detay-benzerler { margin-top:20px; }
+body.pulse-sayfa .perkuno-detay .detay-benzerler[hidden] { display:none; }
+body.pulse-sayfa .perkuno-detay .detay-benzerler h2 {
+  margin:0 0 14px;
+  font-size:16px;
+  font-weight:600;
+}
+body.pulse-sayfa .perkuno-detay .detay-benzer-izgara {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+body.pulse-sayfa .perkuno-detay .detay-benzer-kart-sarmali {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+body.pulse-sayfa .perkuno-detay .detay-benzer-kart {
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  min-height:170px;
+  padding:20px;
+  border:1px solid #e3e8f0;
+  border-radius:14px;
+  background:#fff;
+  color:#18232d !important;
+  text-decoration:none;
+}
+body.pulse-sayfa .perkuno-detay .detay-benzer-kart:hover { border-color:#9bb8fc; }
+body.pulse-sayfa .perkuno-detay .detay-benzer-gorsel {
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:90px;
+  margin-bottom:12px;
+  overflow:hidden;
+  border-radius:8px;
+  background:#f6f8fb;
+  color:#9aabc0;
+  font-size:1.6rem;
+}
+body.pulse-sayfa .perkuno-detay .detay-benzer-gorsel img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+body.pulse-sayfa .perkuno-detay .detay-benzer-kategori {
+  margin-bottom:9px;
+  color:#5f6d7c;
+  font-size:12px;
+  text-transform:uppercase;
+}
+body.pulse-sayfa .perkuno-detay .detay-benzer-kart strong {
+  margin-bottom:9px;
+  color:#18232d;
+  font-size:16px;
+  font-weight:600;
+}
+body.pulse-sayfa .perkuno-detay .detay-benzer-fiyat {
+  margin-bottom:9px;
+  color:#18232d;
+  font-size:22px;
+  font-weight:600;
+}
+body.pulse-sayfa .perkuno-detay .detay-benzer-kart small {
+  margin-top:auto;
+  color:#5f6d7c;
+  font-size:12px;
+}
+body.pulse-sayfa .perkuno-detay .detay-benzer-atif {
+  padding:7px 4px 0;
+  color:#526271;
+  font-size:11px;
+  line-height:1.4;
+}
+body.pulse-sayfa .perkuno-detay .detay-benzer-atif a { color:inherit; text-decoration:underline; }
+body.pulse-sayfa .perkuno-detay .detay-referans-paneli { margin:0 0 20px; }
+body.pulse-sayfa .perkuno-detay .detay-referans-paneli[hidden] { display:none; }
+body.pulse-sayfa .perkuno-detay .detay-referans-paneli h2 { margin:0 0 8px; font-size:18px; font-weight:700; }
+body.pulse-sayfa .perkuno-detay .detay-referans-paneli p { margin:0 0 14px; color:#5f6d7c; font-size:13px; line-height:1.5; }
+body.pulse-sayfa .perkuno-detay .detay-referans-notu {
+  display:block;
+  margin-top:4px;
+  color:#5f6d7c;
+  font-size:11px;
+  line-height:1.4;
+}
+body.pulse-sayfa .perkuno-detay .detay-referans-paneli table { margin:0; font-size:13px; }
+body.pulse-sayfa .perkuno-detay .detay-referans-paneli th { color:#5f6d7c; font-size:12px; font-weight:600; }
+body.pulse-sayfa .perkuno-detay .detay-referans-paneli a { color:#2455e8; }
+body.pulse-sayfa .perkuno-detay .perkuno-veri-notu {
+  margin:20px 0 0;
+  padding:24px;
+  border:1px solid #dce6ff;
+  border-radius:14px;
+  background:#eaf0ff;
+}
+body.pulse-sayfa .perkuno-detay .perkuno-veri-notu h2 {
+  margin:0 0 12px;
+  color:#2455e8;
+  font-size:22px;
+  font-weight:600;
+}
+body.pulse-sayfa .perkuno-detay .perkuno-veri-notu p {
+  max-width:760px;
+  margin:0 0 14px;
+  color:#5f6d7c;
+  font-size:13px;
+  line-height:1.5;
+}
+body.pulse-sayfa .perkuno-detay .perkuno-veri-notu .btn {
+  min-height:44px;
+  padding:11px 20px;
+  border:1px solid #e3e8f0;
+  border-radius:10px;
+  background:#fff;
+  color:#18232d;
+  font-size:13px;
+  font-weight:600;
+}
+@media(max-width:1100px) {
+  body.pulse-sayfa .perkuno-detay .perkuno-urun-ust { grid-template-columns:minmax(260px,360px) minmax(0,1fr); }
+}
+@media(max-width:767px) {
+  body.pulse-sayfa .perkuno-detay .detay-ust-satir,
+  body.pulse-sayfa .perkuno-detay .perkuno-giris { display:none; }
+  body.pulse-sayfa .perkuno-detay .perkuno-urun-ust,
+  body.pulse-sayfa .perkuno-detay .perkuno-urun-alt { display:block; }
+  body.pulse-sayfa .perkuno-detay .detay-urun-kart {
+    display:flex;
+    min-height:0;
+    margin:0;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+  }
+  body.pulse-sayfa .perkuno-detay .detay-kategori { display:none; }
+  body.pulse-sayfa .perkuno-detay .perkuno-kaynak-etiketi { margin:0 0 24px; }
+  body.pulse-sayfa .perkuno-detay .detay-urun-kart h2 {
+    margin:0 0 15px;
+    font-size:30px;
+    line-height:1.2;
+  }
+  body.pulse-sayfa .perkuno-detay #urunBilgileri {
+    margin:0 0 20px;
+    font-size:14px;
+    line-height:1.5;
+  }
+  body.pulse-sayfa .perkuno-detay .detay-fiyat-kutu {
+    margin:0 0 20px;
+    padding:20px;
+    border:1px solid #e3e8f0;
+    border-radius:14px;
+    background:#fff;
+  }
+  body.pulse-sayfa .perkuno-detay .detay-fiyat-etiketi { display:none; }
+  body.pulse-sayfa .perkuno-detay .perkuno-urun-fiyat {
+    font-size:42px;
+    line-height:1.3;
+  }
+  body.pulse-sayfa .perkuno-detay #fiyatKaynak { min-height:0; margin:10px 0 16px !important; }
+  body.pulse-sayfa .perkuno-detay .detay-urun-kart .btn { display:block; width:100%; text-align:center; }
+  body.pulse-sayfa .perkuno-detay .detay-gecmis-paneli {
+    min-height:270px;
+    margin:0 0 20px;
+    padding:20px;
+  }
+  body.pulse-sayfa .perkuno-detay .detay-gecmis-baslik h2 { font-size:18px; }
+  body.pulse-sayfa .perkuno-detay .detay-gecmis-baslik span { display:none; }
+  body.pulse-sayfa .perkuno-detay .detay-gecmis-grafik { min-height:150px; }
+  body.pulse-sayfa .perkuno-detay .detay-gecmis-grafik svg { height:150px; }
+  body.pulse-sayfa .perkuno-detay .perkuno-urun-alt .pulse-kart { margin:0 0 20px; }
+  body.pulse-sayfa .perkuno-detay .detay-benzer-izgara { grid-template-columns:minmax(0,1fr); }
+  body.pulse-sayfa .perkuno-detay .perkuno-veri-notu { margin-top:0; }
+}

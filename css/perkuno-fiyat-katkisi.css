@@ -1,0 +1,197 @@
+body.pulse-sayfa .content-wrapper.fiyat-girisi {
+  padding: 0 32px 60px;
+  font-family: Inter, 'Segoe UI', sans-serif;
+}
+
+body.pulse-sayfa .fiyat-girisi .katki-baslik { margin: 0 0 20px; }
+body.pulse-sayfa .fiyat-girisi .katki-kimligi {
+  display: block;
+  margin: 0 0 20px;
+  color: #2455e8;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+body.pulse-sayfa .fiyat-girisi .katki-baslik .page-title {
+  margin: 0;
+  color: #18232d;
+  font-size: 32px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+body.pulse-sayfa .fiyat-girisi .katki-baslik p {
+  margin: 9px 0 0;
+  color: #5f6d7c;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+body.pulse-sayfa .fiyat-girisi .katki-yerlesim {
+  display: grid;
+  grid-template-columns: minmax(0, 710fr) minmax(0, 422fr);
+  align-items: start;
+  gap: 20px;
+}
+body.pulse-sayfa .fiyat-girisi .katki-ana,
+body.pulse-sayfa .fiyat-girisi .katki-yan { min-width: 0; }
+body.pulse-sayfa .fiyat-girisi .form-card,
+body.pulse-sayfa .fiyat-girisi .summary-card,
+body.pulse-sayfa .fiyat-girisi .tips-card {
+  background: #fff;
+  border: 1px solid #e3e8f0;
+  border-radius: 14px;
+  box-shadow: none;
+  padding: 24px;
+}
+body.pulse-sayfa .fiyat-girisi #priceForm > .row {
+  --bs-gutter-x: 0;
+  --bs-gutter-y: 16px;
+}
+body.pulse-sayfa .fiyat-girisi #priceForm > .row > [class*="col-"] { width: 100%; }
+body.pulse-sayfa .fiyat-girisi .form-label {
+  display: block;
+  margin: 0 0 8px;
+  color: #5f6d7c;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+body.pulse-sayfa .fiyat-girisi .form-control,
+body.pulse-sayfa .fiyat-girisi .form-select {
+  min-height: 50px;
+  padding: 14px;
+  border: 1px solid #e3e8f0;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #18232d;
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: none;
+}
+body.pulse-sayfa .fiyat-girisi .form-control::placeholder { color: #788696; }
+body.pulse-sayfa .fiyat-girisi .form-control:focus,
+body.pulse-sayfa .fiyat-girisi .form-select:focus {
+  border-color: #8aabff;
+  box-shadow: 0 0 0 3px rgba(36, 85, 232, .12);
+}
+body.pulse-sayfa .fiyat-girisi textarea.form-control { min-height: 78px; resize: vertical; }
+body.pulse-sayfa .fiyat-girisi input[type="file"].form-control { padding: 10px 14px; }
+body.pulse-sayfa .fiyat-girisi .barkod-eylemleri { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+body.pulse-sayfa .fiyat-girisi .barkod-eylemleri input { flex: 1 1 200px; min-width: 0; }
+body.pulse-sayfa .fiyat-girisi .barkod-eylemleri .btn {
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+body.pulse-sayfa .fiyat-girisi #peBarcodeStop[hidden],
+body.pulse-sayfa .fiyat-girisi .barkod-video[hidden] { display: none !important; }
+body.pulse-sayfa .fiyat-girisi .barkod-video {
+  display: block;
+  width: min(100%, 420px);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #18232d;
+}
+body.pulse-sayfa .fiyat-girisi #peBarcodeStatus,
+body.pulse-sayfa .fiyat-girisi #pePhotoStatus,
+body.pulse-sayfa .fiyat-girisi .form-card .text-secondary.small {
+  color: #5f6d7c !important;
+  font-size: 12px !important;
+  line-height: 1.4;
+}
+body.pulse-sayfa .fiyat-girisi #peUrunOner { display: inline-block; margin-top: 8px; font-size: 13px; }
+body.pulse-sayfa .fiyat-girisi .fiyat-kutusu { display: flex; align-items: center; gap: 8px; }
+body.pulse-sayfa .fiyat-girisi .fiyat-kutusu span { color: #5f6d7c; font-size: 14px; font-weight: 600; }
+body.pulse-sayfa .fiyat-girisi .fiyat-kutusu input { flex: 1; min-width: 0; }
+
+body.pulse-sayfa .fiyat-girisi .katki-bilgi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  border: 1px solid #e3e8f0;
+  border-radius: 14px;
+  background: #edf2ff;
+}
+body.pulse-sayfa .fiyat-girisi .katki-bilgi h2 {
+  margin: 0;
+  color: #18232d;
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+body.pulse-sayfa .fiyat-girisi .katki-bilgi p {
+  margin: 0;
+  color: #18232d;
+  font-size: 14px;
+  line-height: 1.4;
+}
+body.pulse-sayfa .fiyat-girisi .katki-bilgi .btn {
+  min-height: 44px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+body.pulse-sayfa .fiyat-girisi .katki-bilgi .btn-primary { background: #2455e8; border-color: #2455e8; }
+body.pulse-sayfa .fiyat-girisi .katki-bilgi .btn-light-custom { background: #fff; border-color: #e3e8f0; color: #18232d; }
+body.pulse-sayfa .fiyat-girisi .katki-bilgi .btn-light-custom:hover { background: #f8faff; }
+body.pulse-sayfa .fiyat-girisi .katki-bilgi .katki-bilgi-not {
+  color: #2455e8;
+  font-size: 13px;
+  font-weight: 500;
+}
+body.pulse-sayfa .fiyat-girisi .summary-card { margin-bottom: 20px !important; }
+body.pulse-sayfa .fiyat-girisi .summary-card .section-title,
+body.pulse-sayfa .fiyat-girisi .tips-card .section-title {
+  margin: 0 0 8px;
+  color: #18232d;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+body.pulse-sayfa .fiyat-girisi .mini-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid #e3e8f0;
+  border-radius: 0;
+}
+body.pulse-sayfa .fiyat-girisi .mini-label { margin: 0; color: #5f6d7c; font-size: 13px; }
+body.pulse-sayfa .fiyat-girisi .mini-value { font-size: 18px; font-weight: 600; }
+body.pulse-sayfa .fiyat-girisi .tip-item {
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid #e3e8f0;
+  border-radius: 0;
+}
+body.pulse-sayfa .fiyat-girisi .tip-item .fw-semibold { font-size: 14px; }
+body.pulse-sayfa .fiyat-girisi .tip-item .text-secondary { color: #5f6d7c !important; font-size: 13px !important; line-height: 1.4; }
+
+@media (max-width: 1040px) {
+  body.pulse-sayfa .fiyat-girisi .katki-yerlesim { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  body.pulse-sayfa .content-wrapper.fiyat-girisi { padding: 0 16px 96px; }
+  body.pulse-sayfa .fiyat-girisi .katki-kimligi { margin-bottom: 12px; }
+  body.pulse-sayfa .fiyat-girisi .katki-baslik .page-title { font-size: 28px; }
+  body.pulse-sayfa .fiyat-girisi .form-card,
+  body.pulse-sayfa .fiyat-girisi .summary-card,
+  body.pulse-sayfa .fiyat-girisi .tips-card,
+  body.pulse-sayfa .fiyat-girisi .katki-bilgi { padding: 18px; }
+  body.pulse-sayfa .fiyat-girisi .barkod-eylemleri .btn { flex: 1 1 calc(50% - 4px); }
+  body.pulse-sayfa .fiyat-girisi .barkod-eylemleri input { flex-basis: 100%; }
+  body.pulse-sayfa .fiyat-girisi .katki-bilgi .btn { width: 100%; }
+}

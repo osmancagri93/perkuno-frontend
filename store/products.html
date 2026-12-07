@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perkuno | Mağaza Fiyat Kayıtları</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body{background:#f8fafc;color:#111827;font-family:Segoe UI,Tahoma,sans-serif}
+    .sidebar{background:white;min-height:100vh;padding:24px;border-right:1px solid #e5e7eb}
+    .sidebar .nav-link{color:#111827;border-radius:12px;padding:11px}
+    .sidebar .nav-link.active,.sidebar .nav-link:hover{background:#eff6ff;color:#2563eb}
+    main{max-width:1100px;padding:32px;margin:auto}.card{border:1px solid #e5e7eb;border-radius:18px}
+    @media(max-width:767px){.sidebar{min-height:auto;border-right:0;border-bottom:1px solid #e5e7eb}main{padding:16px}}
+  </style>
+  <link rel="stylesheet" href="../js/pulse-tasarim.css">
+</head>
+<body class="pulse-sayfa" data-pulse-rol="magaza"><div class="container-fluid"><div class="row">
+  <aside class="sidebar col-md-3 col-lg-2">
+    <a class="fw-bold text-decoration-none d-block mb-4" href="magaza-paneli.html">2BS Mağaza</a>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="magaza-paneli.html">Genel Bakış</a>
+      <a class="nav-link" href="urun-yonetimi.html">Ürün Yönetimi</a>
+      <a class="nav-link active" href="products.html">Fiyat Kayıtları</a>
+      <a class="nav-link" href="subeler.html">Şubeler</a>
+      <a class="nav-link" href="store-profile.html">Mağaza Profili</a>
+    </nav>
+  </aside>
+  <main class="pulse-icerik col-md-9 col-lg-10">
+    <h1 class="pulse-sayfa-baslik h2 fw-bold">Mağaza fiyat kayıtları</h1>
+    <p class="text-secondary">Mağazanız için girilen ve onaylanan fiyatları görüntüleyin. Ürünleri eklemek ve hedef fiyatı değiştirmek için <a href="urun-yonetimi.html">Ürün Yönetimi</a> sayfasını kullanın.</p>
+    <div id="bildirim" role="alert" aria-live="polite"></div>
+    <section class="pulse-kart card p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h5 mb-0">Onaylı fiyatlar</h2><span id="adet" class="text-secondary"></span></div>
+      <div class="table-responsive"><table class="table align-middle">
+        <thead><tr><th>Ürün</th><th>Marka</th><th>Fiyat</th><th>Bölge</th><th>Tarih</th><th>Detay</th></tr></thead>
+        <tbody id="fiyatSatirlari"><tr><td colspan="6">Yükleniyor...</td></tr></tbody>
+      </table></div>
+    </section>
+  </main>
+</div></div>
+<script src="../js/api.js"></script>
+<script>
+  requireAuth();
+  async function fiyatlariYukle() {
+    const govde = document.getElementById('fiyatSatirlari');
+    try {
+      const yanit = await api.storeProducts({ limit: 200 });
+      const kayitlar = yanit.data || [];
+      document.getElementById('adet').textContent = `${yanit.total ?? kayitlar.length} kayıt`;
+      govde.replaceChildren();
+      if (!kayitlar.length) { const satir = govde.insertRow(); satir.insertCell().colSpan = 6; satir.cells[0].textContent = 'Onaylı fiyat kaydı yok.'; }
+      for (const kayit of kayitlar) {
+        const satir = govde.insertRow();
+        satir.insertCell().textContent = kayit.products?.name || '-';
+        satir.insertCell().textContent = kayit.products?.brand || '-';
+        satir.insertCell().textContent = Number(kayit.fiyat).toLocaleString('tr-TR', { style: 'currency', currency: 'TRY' });
+        satir.insertCell().textContent = kayit.regions?.bolge_adi || '-';
+        satir.insertCell().textContent = kayit.entry_date ? new Date(kayit.entry_date).toLocaleDateString('tr-TR') : '-';
+        const detay = satir.insertCell();
+        if (kayit.product_id) {
+          const baglanti = document.createElement('a');
+          baglanti.href = 'urun-detay.html?id=' + encodeURIComponent(kayit.product_id);
+          baglanti.textContent = 'İncele'; baglanti.className = 'btn btn-outline-primary btn-sm';
+          detay.append(baglanti);
+        } else detay.textContent = '-';
+      }
+    } catch (hata) {
+      govde.replaceChildren();
+      const mesaj = document.getElementById('bildirim'); mesaj.className = 'alert alert-danger'; mesaj.textContent = hata.message;
+    }
+  }
+  fiyatlariYukle();
+</script>
+  <script src="../js/pulse-kabuk.js"></script>
+</body></html>

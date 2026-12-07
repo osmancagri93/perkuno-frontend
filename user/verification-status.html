@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perkuno - Doğrulama Durumu</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    body { background:#f8fafc; font-family:Segoe UI, sans-serif; color:#111827; }
+    .page-card,.status-card{background:#fff;border:1px solid #e5e7eb;border-radius:22px;box-shadow:0 10px 24px rgba(17,24,39,.05);padding:22px}
+    .tag{display:inline-block;padding:6px 12px;border-radius:999px;font-size:.84rem;font-weight:700}
+    .tag-success{background:#ecfdf3;color:#15803d}
+    .tag-warning{background:#fff7ed;color:#c2410c}
+    .tag-danger{background:#fef2f2;color:#dc2626}
+    .status-item{border:1px solid #e5e7eb;border-radius:16px;padding:16px;margin-bottom:12px;background:#fff}
+    .status-item:last-child{margin-bottom:0}
+  </style>
+  <link href="../js/pulse-tasarim.css" rel="stylesheet" />
+  <link href="../js/inceleme-durumu-tasarimi.css" rel="stylesheet" />
+</head>
+<body class="pulse-sayfa perkuno-inceleme-durumu" data-pulse-rol="kullanici">
+  <main class="pulse-icerik container-fluid py-4">
+    <header class="inceleme-baslik"><span class="perkuno-sayfa-kimligi">PERKUNO / İNCELEME DURUMU</span><h1>Her kaydın durumu açık.</h1><p>Fiyat girişinizin hangi aşamada olduğunu izleyin.</p><div class="inceleme-eylemler"><a href="price-history.html" class="btn btn-primary">Gönderim geçmişi</a><a href="price-entry.html" class="btn btn-light">Yeni fiyat bildir</a></div></header>
+    <p class="inceleme-kapsam">Özet son 50 fiyat kaydınızı, liste ise en yeni 10 kaydı gösterir.</p>
+    <div class="inceleme-ozet">
+      <section class="pulse-kart"><span>Onaylanan</span><strong id="statApproved">—</strong><small>Güncel piyasaya uygun kayıt</small></section>
+      <section class="pulse-kart"><span>Karar bekleyen</span><strong id="statPending">—</strong><small>Bekleyen ve ek incelemedeki kayıt</small></section>
+      <section class="pulse-kart"><span>Reddedilen</span><strong id="statRejected">—</strong><small>İnceleme kararı verildi</small></section>
+    </div>
+    <section class="pulse-kart inceleme-kayitlar"><h2>Son 10 fiyat girişiniz</h2><div id="statusList" role="status" aria-live="polite"><div class="text-center py-3"><div class="spinner-border spinner-border-sm"></div></div></div></section>
+    <aside class="inceleme-guven"><h2>Kaynağı belli fiyatlar.</h2><p>İnceleme bekleyen veya reddedilen fiyatlar ürünlerin güncel onaylı fiyatı olarak gösterilmez. Kanıt fotoğrafları özel tutulur. Burada kaydınızın karar durumunu izleyebilirsiniz.</p><a href="canli-piyasa.html" class="btn btn-light">Güncel piyasayı aç</a></aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/pulse-kabuk.js"></script>
+  <script>
+    requireAuth();
+
+    function durumBilgisi(durum) {
+      return ({
+        approved: ['Onaylandı', 'tag-success'],
+        rejected: ['Reddedildi', 'tag-danger'],
+        pending: ['Bekliyor', 'tag-warning'],
+        needs_review: ['Ek incelemede', 'tag-warning'],
+      })[durum] || ['Durum bilinmiyor', 'tag-warning'];
+    }
+
+    async function durumlariYukle() {
+      try {
+        const data = await api.prices({ limit: 50 });
+        if (!Array.isArray(data.data) || !Number.isSafeInteger(data.total)) {
+          throw new Error('İnceleme kayıtları eksiksiz alınamadı.');
+        }
+        const rows = data.data;
+
+        document.getElementById('statApproved').textContent = rows.filter(r=>r.status==='approved').length;
+        document.getElementById('statPending').textContent  = rows.filter(r=>r.status==='pending'||r.status==='needs_review').length;
+        document.getElementById('statRejected').textContent = rows.filter(r=>r.status==='rejected').length;
+
+        const list = document.getElementById('statusList');
+        if (!rows.length) { list.innerHTML = '<p class="text-secondary text-center">Henüz giriş yok.</p>'; return; }
+        list.innerHTML = '';
+        rows.slice(0,10).forEach(e => {
+          const [lbl, tag] = durumBilgisi(e.status);
+          const olusturulmaTarihi = e.created_at ? new Date(e.created_at) : null;
+          const tarih = olusturulmaTarihi && !Number.isNaN(olusturulmaTarihi.getTime())
+            ? olusturulmaTarihi.toLocaleString('tr-TR', { timeZone:'Europe/Istanbul', dateStyle:'short', timeStyle:'short' })
+            : e.entry_date || '—';
+          const odul = e.status === 'approved' && Number(e.reward_amount) > 0
+            ? Number(e.reward_amount).toLocaleString('tr-TR', { style:'currency', currency:'TRY' }) : '—';
+          const gerekce = e.status === 'rejected' && e.rejection_reason
+            ? `<small class="inceleme-red-gerekcesi">Red gerekçesi: ${guvenliMetin(e.rejection_reason)}</small>` : '';
+          list.innerHTML += `
+            <div class="status-item">
+              <div class="inceleme-satir">
+                <div class="inceleme-urun"><strong>${guvenliMetin(e.products?.name||e.urun_adi_serbest||'-')}</strong><small>${guvenliMetin(e.stores?.store_name||'-')} · ${guvenliMetin(e.regions?.bolge_adi||'-')}</small>${gerekce}</div>
+                <span class="tag ${tag}">${lbl}</span>
+                <time datetime="${guvenliMetin(e.created_at || e.entry_date || '')}" title="Gönderim tarihi">${guvenliMetin(tarih)}</time>
+                <span class="inceleme-odul">${guvenliMetin(odul)}</span>
+              </div>
+            </div>`;
+        });
+      } catch (err) {
+        for (const id of ['statApproved', 'statPending', 'statRejected']) document.getElementById(id).textContent = '—';
+        document.getElementById('statusList').innerHTML = `<p class="text-danger">${guvenliMetin(err.message)}</p>`;
+      }
+    }
+    durumlariYukle();
+  </script>
+</body>
+</html>

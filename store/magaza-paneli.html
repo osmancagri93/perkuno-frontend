@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Perkuno · Mağaza paneli</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>body{background:#f8fafc;color:#111827}.kart{background:white;border:1px solid #e5e7eb;border-radius:18px;padding:24px}.bilgi{color:#6b7280}</style>
+  <link rel="stylesheet" href="../js/pulse-tasarim.css">
+</head>
+<body class="pulse-sayfa" data-pulse-rol="magaza">
+  <main class="pulse-icerik container py-4">
+    <nav class="pulse-hizli-baglantilar d-flex gap-3 mb-3 flex-wrap"><a href="../panel-select.html">Paneller</a><a href="urun-yonetimi.html">Ürün yönetimi</a><a href="subeler.html">Şubeler</a><a href="piyasa.html">Piyasa</a><a href="analizler.html">Analizler</a><a href="rakip-karsilastirma.html">Rakipler</a><a href="store-profile.html">Profil</a><a href="subscription.html">Üyelik</a></nav>
+    <div class="pulse-kart pulse-vurgu-kart kart mb-4"><span class="pulse-rozet bg-white text-primary mb-3">MAĞAZA MERKEZİ</span><h1 id="magazaAdi" class="pulse-sayfa-baslik h3">Mağaza paneli</h1><p id="durum" role="status" class="text-white-50 mb-0">Mağaza verileri yükleniyor...</p></div>
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-xl-3"><div class="pulse-kart kart h-100"><div class="bilgi">İzlenen ürün</div><strong id="urunSayisi" class="fs-3">—</strong></div></div>
+      <div class="col-6 col-xl-3"><div class="pulse-kart kart h-100"><div class="bilgi">Şube</div><strong id="subeSayisi" class="fs-3">—</strong></div></div>
+      <div class="col-6 col-xl-3"><div class="pulse-kart kart h-100"><div class="bilgi">Onaylı fiyat kaydı</div><strong id="fiyatSayisi" class="fs-3">—</strong></div></div>
+      <div class="col-6 col-xl-3"><div class="pulse-kart kart h-100"><div class="bilgi">Üyelik planı</div><strong id="plan" class="fs-3">—</strong></div></div>
+    </div>
+    <div class="pulse-kart kart"><div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h5 mb-0">İzlenen ürünler</h2><a href="urun-yonetimi.html" class="btn btn-outline-primary btn-sm">İzlenen ürünleri yönet</a></div>
+      <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Ürün</th><th>Marka</th><th>Hedef fiyat</th><th>Durum</th></tr></thead><tbody id="urunTablosu"></tbody></table></div>
+    </div>
+  </main>
+  <script src="../js/api.js"></script>
+  <script>
+    requireAuth();
+    async function paneliYukle() {
+      const durum = document.getElementById('durum');
+      try {
+        const [magaza, urunler, subeler, fiyatlar] = await Promise.all([
+          api.storeMe(), api.magazaUrunleri(), api.magazaSubeleri(), api.storeProducts({ limit: 5 })
+        ]);
+        document.getElementById('magazaAdi').textContent = magaza.store_name || 'Mağaza paneli';
+        document.getElementById('urunSayisi').textContent = urunler.filter(urun => urun.is_active).length;
+        document.getElementById('subeSayisi').textContent = subeler.length;
+        document.getElementById('fiyatSayisi').textContent = fiyatlar.total || 0;
+        document.getElementById('plan').textContent = magaza.subscription_plans?.name || 'Basic';
+        const tablo = document.getElementById('urunTablosu'); tablo.replaceChildren();
+        for (const urun of urunler.slice(0, 10)) {
+          const satir = document.createElement('tr');
+          for (const deger of [urun.products?.name || `Ürün ${urun.product_id}`, urun.products?.brand || '-',
+            urun.target_price == null ? '—' : `${Number(urun.target_price).toLocaleString('tr-TR')} TL`, urun.is_active ? 'Aktif' : 'Pasif']) {
+            const hucre = document.createElement('td'); hucre.textContent = deger; satir.append(hucre);
+          }
+          tablo.append(satir);
+        }
+        durum.textContent = urunler.length ? 'Mağazanızın güncel ürün ve fiyat özeti.' : 'Henüz izlenen ürün yok. Ürün yönetiminden ekleyebilirsiniz.';
+      } catch (hata) { durum.textContent = hata.message; }
+    }
+    paneliYukle();
+  </script>
+  <script src="../js/pulse-kabuk.js"></script>
+</body>
+</html>

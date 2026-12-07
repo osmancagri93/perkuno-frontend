@@ -1,0 +1,26 @@
+/* Perkuno web tasarım sistemine uygun bildirim görünümü. */
+body.pulse-sayfa .bildirim-baslik { margin:0 0 22px; }
+body.pulse-sayfa .bildirim-baslik h1 { margin:0 0 10px; color:#18232d; font-size:clamp(29px,2.6vw,35px); line-height:1.2; font-weight:800; letter-spacing:-.035em; }
+body.pulse-sayfa .bildirim-baslik p { margin:0; color:#66768a; font-size:14px; }
+body.pulse-sayfa .bildirim-karti { max-width:1000px; padding:24px; border:1px solid #dfe6ef; border-radius:14px; box-shadow:none; }
+body.pulse-sayfa .bildirim-kart-basligi { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:8px; }
+body.pulse-sayfa .bildirim-kart-basligi h2 { margin:0; color:#18232d; font-size:19px; font-weight:800; }
+body.pulse-sayfa .bildirim-kart-basligi a { color:#2455e8; font-size:12px; font-weight:700; text-decoration:none; }
+body.pulse-sayfa .bildirim-kart-eylemler { display:flex; align-items:center; gap:12px; }
+body.pulse-sayfa .bildirim-kart-eylemler .btn { min-height:34px; border-radius:8px; font-size:12px; }
+body.pulse-sayfa .bildirim { display:flex; gap:15px; align-items:flex-start; border-bottom:1px solid #edf1f6; padding:18px 0; }
+body.pulse-sayfa .bildirim:last-child { border-bottom:0; }
+body.pulse-sayfa .bildirim-simge { display:grid; place-items:center; flex:none; width:40px; height:40px; border-radius:10px; background:#eaf0ff; color:#2455e8; font-size:17px; }
+body.pulse-sayfa .bildirim-icerik { display:flex; flex-direction:column; gap:3px; min-width:0; }
+body.pulse-sayfa .bildirim-icerik a { color:#18232d !important; font-size:14px; line-height:1.4; text-decoration:none; }
+body.pulse-sayfa .bildirim-icerik a:hover { color:#2455e8 !important; }
+body.pulse-sayfa .bildirim-icerik > div { color:#66768a; font-size:13px; overflow-wrap:anywhere; }
+body.pulse-sayfa .bildirim-icerik time { color:#8491a1 !important; font-size:11px; }
+@media(max-width:767px) {
+  body.pulse-sayfa .bildirim-baslik { margin:9px 0 22px; }
+  body.pulse-sayfa .bildirim-baslik h1 { font-size:30px; }
+  body.pulse-sayfa .bildirim-karti { padding:18px; }
+  body.pulse-sayfa .bildirim-kart-basligi h2 { font-size:17px; }
+  body.pulse-sayfa .bildirim-kart-eylemler { gap:8px; }
+  body.pulse-sayfa .bildirim-kart-eylemler a { font-size:11px; }
+}

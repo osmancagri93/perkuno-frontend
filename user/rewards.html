@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perkuno - Ödüller</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    body { background:#f8fafc; font-family:Segoe UI, sans-serif; color:#111827; }
+    .page-card,.reward-card,.list-card{background:#fff;border:1px solid #e5e7eb;border-radius:22px;box-shadow:0 10px 24px rgba(17,24,39,.05);padding:22px}
+    .hero-card{background:linear-gradient(135deg,#111827,#1f2937);color:#fff;border-radius:22px;padding:24px;box-shadow:0 18px 40px rgba(17,24,39,.18)}
+    .reward-item{border:1px solid #e5e7eb;border-radius:16px;padding:16px;margin-bottom:12px;background:#fff}
+    .reward-item:last-child{margin-bottom:0}
+    .tag{display:inline-block;padding:6px 12px;border-radius:999px;font-size:.84rem;font-weight:700}
+    .tag-success{background:#ecfdf3;color:#15803d}
+    .tag-info{background:#ecfeff;color:#0891b2}
+  </style>
+  <link href="../js/pulse-tasarim.css" rel="stylesheet" />
+  <link href="../js/kazanc-tasarimi.css" rel="stylesheet" />
+</head>
+<body class="pulse-sayfa perkuno-kazanc" data-pulse-rol="kullanici">
+  <main class="pulse-icerik container-fluid py-4">
+    <header class="kazanc-baslik"><span class="perkuno-sayfa-kimligi">PERKUNO / KAZANÇLAR</span><h1>Her katkının karşılığı izlenebilir.</h1><p>Ortak hesabınızdaki parasal ödülleri, bekleyen tutarları ve kredileri ayrı görün.</p></header>
+    <div class="kazanc-uyari" role="note">Ödüller hesabınızda izlenir. Para çekme ve banka hesabı işlemleri henüz sunulmuyor.</div>
+    <div class="kazanc-metrikler">
+      <section class="pulse-kart"><span>Onaylanan parasal ödül</span><strong id="rewardTotal">—</strong><small>Onaylandı veya işlendi</small></section>
+      <section class="pulse-kart"><span>İncelemede</span><strong id="rewardPending">—</strong><small>Henüz kazanılmış sayılmaz</small></section>
+      <section class="pulse-kart"><span>Onaylı ödül kaydı</span><strong id="rewardApprovedCount">—</strong><small>Ödenenler dahil</small></section>
+      <section class="pulse-kart"><span>Toplam hareket</span><strong id="rewardEventCount">—</strong><small>İptal edilenler dahil</small></section>
+    </div>
+    <div id="rewardSummaryMsg" role="status" aria-live="polite"></div>
+    <div class="kazanc-kaynak-grid">
+      <section class="pulse-kart kazanc-vurgu"><span>ONAYLANAN ÖDÜLLER</span><strong id="rewardToplamVurgu">—</strong><p>Bu tutar onaylanan ve hesaba işlenen parasal ödüllerin toplamıdır. Ödeme yapılabilir bakiye anlamına gelmez.</p><a href="price-history.html" class="btn btn-primary">Fiyat kayıtlarımı gör</a></section>
+      <section class="pulse-kart kazanc-dagilim"><h2>Ödül durumu</h2><div><span>Onaylanan parasal ödül</span><strong id="rewardOnayliDagilim">—</strong></div><div><span>İnceleme bekleyen tutar</span><strong id="rewardBekleyenDagilim">—</strong></div><div><span>Parasal olmayan kredi</span><strong id="rewardKrediDagilim">—</strong></div><p>Anket, fiyat ve görev ödülleri aynı hesapta kaydedilir. Kredi, TL bakiyesine eklenmez.</p></section>
+    </div>
+    <section class="pulse-kart kazanc-hareketler"><div class="kazanc-bolum-baslik"><h2>Ödül hareketleri</h2><a href="price-history.html">Fiyat geçmişi <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div><div id="rewardList" role="status" aria-live="polite"><div class="text-center py-3"><div class="spinner-border spinner-border-sm"></div></div></div><div class="kazanc-sayfalama"><small id="rewardPageInfo" class="text-secondary"></small><div><button type="button" id="rewardPrev" class="btn btn-light" disabled>Önceki</button><button type="button" id="rewardNext" class="btn btn-light" disabled>Sonraki</button></div></div></section>
+    <aside class="kazanc-guven"><h2>Her ödülün bir kaynağı var.</h2><p>Onaylı bir fiyat girişi ödül kaydıyla ilişkilendirilir. İnceleme bekleyen ve iptal edilen ödüller onaylanan tutara katılmaz; kredi ayrı izlenir.</p><a href="verification-status.html" class="btn btn-light">İnceleme durumunu aç</a></aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/pulse-kabuk.js"></script>
+  <script>
+    requireAuth();
+
+    function paraYaz(tutar) {
+      return Number(tutar || 0).toLocaleString('tr-TR', { style:'currency', currency:'TRY' });
+    }
+    function kaynakAdi(kaynak) {
+      return ({ survey:'Anket yanıtı', survey_response:'Anket yanıtı', price_entry:'Fiyat girişi', task:'Görev', bonus:'Ek ödül' })[kaynak] || 'Ödül';
+    }
+    function durumAdi(durum) {
+      return ({ paid:'İşlendi', approved:'Onaylandı', pending:'İncelemede', cancelled:'İptal edildi' })[durum] || 'Durum bilinmiyor';
+    }
+    let odulSayfasi = 1;
+    let yuklemeSirasi = 0;
+    const odulSayfaBoyutu = 20;
+    const ozetAlanlari = ['rewardTotal', 'rewardPending', 'rewardApprovedCount', 'rewardEventCount',
+      'rewardToplamVurgu', 'rewardOnayliDagilim', 'rewardBekleyenDagilim', 'rewardKrediDagilim'];
+
+    function ozetiGoster(ozet) {
+      const gerekenler = ['approved_amount', 'review_amount', 'approved_count', 'total_rewards', 'total_credit'];
+      if (ozet?.complete !== true || gerekenler.some(alan =>
+        typeof ozet[alan] !== 'number' || !Number.isFinite(ozet[alan]))) {
+        throw new Error('Ödül özeti eksiksiz alınamadı. Lütfen yeniden deneyin.');
+      }
+      document.getElementById('rewardTotal').textContent = paraYaz(ozet.approved_amount);
+      document.getElementById('rewardPending').textContent = paraYaz(ozet.review_amount);
+      document.getElementById('rewardApprovedCount').textContent = Number(ozet.approved_count).toLocaleString('tr-TR');
+      document.getElementById('rewardEventCount').textContent = Number(ozet.total_rewards).toLocaleString('tr-TR');
+      document.getElementById('rewardToplamVurgu').textContent = paraYaz(ozet.approved_amount);
+      document.getElementById('rewardOnayliDagilim').textContent = paraYaz(ozet.approved_amount);
+      document.getElementById('rewardBekleyenDagilim').textContent = paraYaz(ozet.review_amount);
+      document.getElementById('rewardKrediDagilim').textContent = Number(ozet.total_credit).toLocaleString('tr-TR') + ' kredi';
+    }
+
+    function hareketleriGoster(sonuc) {
+      if (sonuc?.complete !== true || !Array.isArray(sonuc.data) ||
+          !Number.isSafeInteger(sonuc.total) || sonuc.total < 0) {
+        throw new Error('Ödül hareketleri eksiksiz alınamadı. Lütfen yeniden deneyin.');
+      }
+      const list = document.getElementById('rewardList');
+      if (!sonuc.data.length) list.innerHTML = '<p class="text-secondary text-center">Henüz ödül hareketi yok.</p>';
+      else list.innerHTML = sonuc.data.map(r => {
+          const amount = Number(r.amount || 0) !== 0 ? paraYaz(r.amount) : `${Number(r.credit || 0).toLocaleString('tr-TR')} kredi`;
+          const gun = r.created_at ? new Date(r.created_at).toLocaleDateString('tr-TR') : '—';
+          return `
+            <div class="reward-item${r.status === 'cancelled' ? ' iptal' : ''}">
+              <strong>${guvenliMetin(r.description || kaynakAdi(r.source_type))}${r.source_id ? ` · ${guvenliMetin(String(r.source_id).slice(0,8))}` : ''}</strong>
+              <time title="Kayıt tarihi">${guvenliMetin(gun)}</time>
+              <b>${guvenliMetin(amount)}</b>
+              <span class="kazanc-durum">${guvenliMetin(durumAdi(r.status))}</span>
+            </div>`;
+        }).join('');
+      document.getElementById('rewardPageInfo').textContent =
+        `${sonuc.total.toLocaleString('tr-TR')} hareket · Sayfa ${odulSayfasi}`;
+      document.getElementById('rewardPrev').disabled = odulSayfasi <= 1;
+      document.getElementById('rewardNext').disabled = odulSayfasi * odulSayfaBoyutu >= sonuc.total;
+    }
+
+    async function odulleriYukle() {
+      const sira = ++yuklemeSirasi;
+      const liste = document.getElementById('rewardList');
+      liste.classList.remove('text-danger');
+      liste.textContent = 'Ödül hareketleri yükleniyor...';
+      document.getElementById('rewardPageInfo').textContent = '';
+      document.getElementById('rewardPrev').disabled = true;
+      document.getElementById('rewardNext').disabled = true;
+      document.getElementById('rewardSummaryMsg').textContent = '';
+      for (const id of ozetAlanlari) document.getElementById(id).textContent = '—';
+      const [ozetSonucu, listeSonucu] = await Promise.allSettled([
+        api.rewardsSummary(), api.rewards({ page: odulSayfasi, limit: odulSayfaBoyutu }),
+      ]);
+      if (sira !== yuklemeSirasi) return;
+      try {
+        if (ozetSonucu.status === 'rejected') throw ozetSonucu.reason;
+        ozetiGoster(ozetSonucu.value);
+      } catch (hata) {
+        document.getElementById('rewardSummaryMsg').textContent =
+          hata.message || 'Ödül özeti alınamadı; toplamlar gösterilmiyor.';
+      }
+      try {
+        if (listeSonucu.status === 'rejected') throw listeSonucu.reason;
+        hareketleriGoster(listeSonucu.value);
+      } catch (hata) {
+        liste.textContent = hata.message || 'Ödül hareketleri alınamadı.';
+        liste.classList.add('text-danger');
+        document.getElementById('rewardPageInfo').textContent = 'Geçmiş yüklenemedi';
+      }
+    }
+    document.getElementById('rewardPrev').addEventListener('click', () => {
+      if (odulSayfasi > 1) { odulSayfasi--; odulleriYukle(); }
+    });
+    document.getElementById('rewardNext').addEventListener('click', () => {
+      odulSayfasi++; odulleriYukle();
+    });
+    odulleriYukle();
+  </script>
+</body>
+</html>

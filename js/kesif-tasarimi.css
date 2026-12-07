@@ -1,0 +1,338 @@
+/* Web/03 Discover SVG: çalışan katalog verisiyle aynı yerleşim. */
+body.pulse-sayfa .perkuno-kesif {
+  color:#18232d;
+}
+body.pulse-sayfa .perkuno-kesif .kesif-ust-satir {
+  margin-bottom:12px;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-giris {
+  margin:0 0 20px;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-giris h1 {
+  margin:0 0 10px;
+  font-size:32px;
+  font-weight:600;
+  letter-spacing:-.025em;
+  line-height:1.4;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-giris p {
+  margin:0;
+  color:#5f6d7c;
+  font-size:14px;
+  line-height:1.4;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-kategori-secimi {
+  display:flex;
+  overflow-x:auto;
+  flex-wrap:nowrap;
+  gap:8px;
+  padding-bottom:2px;
+  margin:0 0 20px;
+  scrollbar-width:thin;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-kategori-secimi button {
+  flex:none;
+  min-height:44px;
+  padding:11px 20px;
+  border:1px solid #e3e8f0;
+  border-radius:10px;
+  background:#fff;
+  color:#18232d;
+  font-size:14px;
+  font-weight:600;
+  line-height:20px;
+  box-shadow:none;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-kategori-secimi button[aria-pressed="true"] {
+  background:#2455e8;
+  border-color:#2455e8;
+  color:#fff;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-kesif-govde {
+  grid-template-columns:250px minmax(0,1fr);
+  align-items:start;
+  gap:16px;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-filtre {
+  padding:24px;
+  border:1px solid #e3e8f0;
+  border-radius:14px;
+  background:#fff;
+  box-shadow:none;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-filtre h2 {
+  margin:0 0 20px !important;
+  font-size:16px;
+  font-weight:600 !important;
+  line-height:22px;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-filtre .form-label {
+  margin:0 0 10px;
+  color:#5f6d7c;
+  font-size:13px;
+  font-weight:400;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-filtre .form-control,
+body.pulse-sayfa .perkuno-kesif .perkuno-filtre .form-select {
+  width:100%;
+  min-height:40px;
+  padding:9px 12px;
+  border:0;
+  border-radius:8px;
+  background:#f4f6f9;
+  color:#18232d;
+  font-size:13px;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-filtre .btn {
+  min-height:44px;
+  padding:11px 20px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:600;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-filtre .btn-primary {
+  background:#2455e8;
+  border-color:#2455e8;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-barkod {
+  margin:24px 0 0;
+  padding:21px 0 0;
+  border:0;
+  border-top:1px solid #e3e8f0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-barkod h3 {
+  margin:0 0 8px;
+  font-size:15px;
+  font-weight:600;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-barkod p {
+  margin:0 0 14px;
+  color:#5f6d7c;
+  font-size:12px;
+  line-height:1.5;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-barkod form {
+  display:grid;
+  gap:8px;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-barkod .btn {
+  width:100% !important;
+  margin:0;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-barkod .barkod-video {
+  margin:12px 0 0;
+}
+body.pulse-sayfa .perkuno-kesif .perkuno-barkod #barkodDurum {
+  margin:12px 0 0;
+}
+body.pulse-sayfa .perkuno-kesif .kesif-sonuc-baslik {
+  min-height:23px;
+  margin:0 0 12px;
+}
+body.pulse-sayfa .perkuno-kesif .kesif-sonuc-baslik #durum {
+  font-size:14px;
+  font-weight:600;
+}
+body.pulse-sayfa .perkuno-kesif .kesif-siralama {
+  font-size:12px;
+}
+body.pulse-sayfa .perkuno-kesif #liste.pulse-urun-izgara {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-kart {
+  display:block;
+  min-height:212px;
+  padding:0;
+  border:1px solid #e3e8f0;
+  border-radius:14px;
+  background:#fff;
+  box-shadow:none;
+  transition:border-color .15s,transform .15s;
+}
+body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-kart:hover {
+  border-color:#9bb8fc;
+  transform:translateY(-2px);
+}
+body.pulse-sayfa .perkuno-kesif #liste .kesif-urun-baglanti {
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  min-height:212px;
+  padding:20px;
+  color:inherit;
+  text-decoration:none;
+}
+body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-gorsel {
+  display:grid;
+  flex:none;
+  place-items:center;
+  width:106px;
+  height:132px;
+  overflow:hidden;
+  border:1px solid #edf0f5;
+  border-radius:10px;
+  background:#f6f8fb;
+  color:#9aabc0;
+  font-size:2rem;
+}
+body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-gorsel img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+body.pulse-sayfa .perkuno-kesif #liste .kesif-urun-baglanti:focus-visible {
+  outline:3px solid #2455e8;
+  outline-offset:2px;
+  border-radius:14px;
+}
+body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-bilgi {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  width:100%;
+}
+body.pulse-sayfa .perkuno-kesif .kesif-urun-turu {
+  margin:0 0 11px;
+  color:#5f6d7c;
+  font-size:12px;
+  font-weight:500;
+  line-height:17px;
+}
+body.pulse-sayfa .perkuno-kesif #liste h3 {
+  order:0;
+  margin:0 0 13px;
+  color:#18232d;
+  font-size:20px;
+  font-weight:600;
+  line-height:1.4;
+}
+body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-fiyat {
+  margin:0 0 12px;
+  color:#18232d;
+  font-size:28px;
+  font-weight:600;
+  letter-spacing:-.025em;
+  line-height:1.25;
+}
+body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-fiyat.fiyatsiz {
+  font-size:15px;
+  font-weight:500;
+  line-height:1.5;
+  letter-spacing:0;
+}
+body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-fiyat.referans {
+  color:#34517a;
+}
+body.pulse-sayfa .perkuno-kesif .kesif-fiyat-turu {
+  margin:-4px 0 10px;
+  color:#34517a;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.45;
+}
+body.pulse-sayfa .perkuno-kesif .kesif-bolge {
+  margin:0 0 8px;
+  color:#627187;
+  font-size:12px;
+  line-height:1.4;
+}
+body.pulse-sayfa .perkuno-kesif .kesif-bolge.onayli { color:#157650; }
+body.pulse-sayfa .perkuno-kesif .kesif-kaynak {
+  margin-top:auto;
+  color:#627187;
+  font-size:12px;
+  line-height:1.45;
+}
+body.pulse-sayfa .perkuno-kesif .kesif-referans {
+  margin-top:10px;
+  padding-top:9px;
+  border-top:1px solid #edf0f5;
+  color:#34517a;
+  font-size:12px;
+  line-height:1.45;
+}
+body.pulse-sayfa .perkuno-kesif .kesif-alt-aksiyon {
+  margin-top:15px;
+  color:#5f6d7c;
+  font-size:12px;
+}
+body.pulse-sayfa .perkuno-kesif .kesif-sayfalama {
+  margin-top:12px;
+}
+body.pulse-sayfa .perkuno-kesif .kesif-sayfalama .btn {
+  min-height:44px;
+  padding:10px 20px;
+  border-radius:10px;
+  background:#fff;
+  color:#18232d;
+  font-size:13px;
+  font-weight:600;
+}
+body.pulse-sayfa .perkuno-kesif .kesif-sayfalama #dahaFazla { display:none; }
+@media(max-width:767px) {
+  body.pulse-sayfa .perkuno-kesif #liste .kesif-urun-baglanti { gap:12px; }
+  body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-gorsel { width:82px; height:106px; }
+  body.pulse-sayfa .perkuno-kesif .kesif-ust-satir,
+  body.pulse-sayfa .perkuno-kesif .perkuno-giris p,
+  body.pulse-sayfa .perkuno-kesif .perkuno-kategori-secimi,
+  body.pulse-sayfa .perkuno-kesif .kesif-siralama { display:none; }
+  body.pulse-sayfa .perkuno-kesif .perkuno-giris {
+    margin:0 0 20px;
+  }
+  body.pulse-sayfa .perkuno-kesif .perkuno-giris h1 {
+    margin:0;
+    max-width:350px;
+    font-size:30px;
+    line-height:1.18;
+  }
+  body.pulse-sayfa .perkuno-kesif .kesif-mobil-filtreler {
+    display:grid;
+    gap:20px;
+    margin:0 0 20px;
+  }
+  body.pulse-sayfa .perkuno-kesif .kesif-mobil-filtreler button {
+    min-height:46px;
+    padding:11px 20px;
+    border:1px solid #e3e8f0;
+    border-radius:10px;
+    background:#fff;
+    color:#18232d;
+    font-size:14px;
+    font-weight:600;
+  }
+  body.pulse-sayfa .perkuno-kesif .perkuno-kesif-govde {
+    display:block;
+  }
+  body.pulse-sayfa .perkuno-kesif .perkuno-filtre {
+    margin:0 0 20px;
+  }
+  body.pulse-sayfa .perkuno-kesif #liste.pulse-urun-izgara {
+    grid-template-columns:minmax(0,1fr);
+    gap:20px;
+  }
+  body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-kart,
+  body.pulse-sayfa .perkuno-kesif #liste .kesif-urun-baglanti {
+    min-height:211px;
+  }
+  body.pulse-sayfa .perkuno-kesif #liste h3 { font-size:20px; }
+  body.pulse-sayfa .perkuno-kesif #liste .pulse-urun-fiyat { font-size:30px; }
+  body.pulse-sayfa .perkuno-kesif .kesif-sayfalama #onceki,
+  body.pulse-sayfa .perkuno-kesif .kesif-sayfalama #sonraki,
+  body.pulse-sayfa .perkuno-kesif .kesif-sayfalama #sayfa { display:none; }
+  body.pulse-sayfa .perkuno-kesif .kesif-sayfalama #dahaFazla:not([hidden]) { display:block; width:100%; }
+  body.pulse-sayfa .perkuno-kesif .kesif-sonuc-baslik.basarili { display:none; }
+}
+body.pulse-sayfa .kesif-gorsel-atfi {
+  display:block;
+  padding:0 20px 14px;
+  color:#526271;
+  font-size:12px;
+  line-height:1.4;
+}
+body.pulse-sayfa .kesif-gorsel-atfi a { color:inherit; text-decoration:underline; }

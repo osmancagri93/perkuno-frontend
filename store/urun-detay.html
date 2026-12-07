@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perkuno | Mağaza Ürün Detayı</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background:#f8fafc; color:#111827; }
+    main { max-width:1100px; }
+    .kart { background:white; border:1px solid #e5e7eb; border-radius:18px; padding:24px; }
+  </style>
+  <link rel="stylesheet" href="../js/pulse-tasarim.css">
+</head>
+<body class="pulse-sayfa" data-pulse-rol="magaza">
+  <main class="pulse-icerik container py-4">
+    <nav class="pulse-hizli-baglantilar d-flex flex-wrap gap-3 mb-3">
+      <a href="products.html">Fiyat kayıtları</a>
+      <a href="urun-yonetimi.html">Ürün yönetimi</a>
+      <a href="piyasa.html">Piyasa</a>
+    </nav>
+    <section class="pulse-kart kart mb-4">
+      <h1 id="urunAdi" class="pulse-sayfa-baslik h3">Ürün fiyatları yükleniyor...</h1>
+      <p id="urunBilgisi" class="text-secondary mb-0"></p>
+    </section>
+    <div id="durum" role="status" class="mb-3"></div>
+    <section class="pulse-kart kart">
+      <h2 class="h5">Mağazanızın onaylı fiyat kayıtları</h2>
+      <p class="text-secondary">En yeni 500 kayıt gösterilir. Yalnızca mağazanıza ait onaylanan girişler listelenir.</p>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead><tr><th>Tarih</th><th>Bölge</th><th>Fiyat</th></tr></thead>
+          <tbody id="fiyatSatirlari"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="../js/api.js"></script>
+  <script>
+    requireAuth();
+    const urunKimligi = Number(new URLSearchParams(location.search).get('id'));
+    const durum = document.getElementById('durum');
+    function tarihBicimle(deger) {
+      if (!deger) return '-';
+      const tarih = new Date(deger);
+      return Number.isNaN(tarih.getTime()) ? '-' : tarih.toLocaleDateString('tr-TR');
+    }
+    async function urunDetayiniYukle() {
+      if (!Number.isInteger(urunKimligi) || urunKimligi < 1) {
+        document.getElementById('urunAdi').textContent = 'Ürün bulunamadı';
+        durum.textContent = 'Geçerli bir ürün seçin.';
+        return;
+      }
+      try {
+        const yanit = await api.storeProducts({ product_id: urunKimligi, limit: 500 });
+        const kayitlar = yanit.data || [];
+        const urun = kayitlar[0]?.products;
+        document.getElementById('urunAdi').textContent = urun?.name || `Ürün #${urunKimligi}`;
+        document.getElementById('urunBilgisi').textContent =
+          [urun?.brand, urun?.unit_size, urun?.product_categories?.name].filter(Boolean).join(' · ');
+        durum.textContent = kayitlar.length
+          ? `${yanit.total ?? kayitlar.length} onaylı fiyat kaydı. Son fiyat: ${Number(kayitlar[0].fiyat).toLocaleString('tr-TR', { style: 'currency', currency: 'TRY' })}.`
+          : 'Bu ürüne ait onaylı mağaza fiyatı bulunmuyor.';
+        const govde = document.getElementById('fiyatSatirlari');
+        govde.replaceChildren();
+        for (const kayit of kayitlar) {
+          const satir = govde.insertRow();
+          satir.insertCell().textContent = tarihBicimle(kayit.entry_date);
+          satir.insertCell().textContent = kayit.regions?.bolge_adi || '-';
+          satir.insertCell().textContent = Number(kayit.fiyat).toLocaleString('tr-TR', { style: 'currency', currency: 'TRY' });
+        }
+      } catch (hata) {
+        document.getElementById('urunAdi').textContent = 'Ürün fiyatları açılamadı';
+        durum.className = 'alert alert-danger';
+        durum.textContent = hata.message;
+      }
+    }
+    urunDetayiniYukle();
+  </script>
+  <script src="../js/pulse-kabuk.js"></script>
+</body>
+</html>

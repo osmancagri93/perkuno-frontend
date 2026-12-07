@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perkuno - Kullanıcı Kaydı</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --dark: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --success: #16a34a;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(37,99,235,.10), transparent 25%),
+        radial-gradient(circle at top right, rgba(245,158,11,.08), transparent 25%),
+        var(--bg);
+      color: var(--dark);
+    }
+
+    .brand-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 32px 0;
+    }
+
+    .auth-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(17,24,39,.08);
+    }
+
+    .auth-left {
+      padding: 42px;
+      background: linear-gradient(135deg, #eff6ff, #ffffff);
+      border-right: 1px solid var(--border);
+      height: 100%;
+    }
+
+    .auth-right {
+      padding: 42px;
+    }
+
+    .auth-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: .9rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .auth-title {
+      font-size: clamp(1.95rem, 3vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .auth-text {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .step-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .form-label {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-control, .form-select {
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 .2rem rgba(37,99,235,.12);
+    }
+
+    .form-check-input:checked {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .interest-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      height: 100%;
+      background: #fff;
+    }
+
+    .success-note {
+      border: 1px solid #d1fadf;
+      background: #ecfdf3;
+      color: #166534;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: .95rem;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-weight: 600;
+    }
+
+    .top-link {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .small-link, .small-link a {
+      color: var(--muted);
+      font-size: .95rem;
+      text-decoration: none;
+    }
+
+    .small-link a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    @media (max-width: 991px) {
+      .auth-left {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .auth-left, .auth-right {
+        padding: 28px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="js/pulse-tasarim.css">
+</head>
+<body class="pulse-ziyaretci">
+
+  <div class="container auth-wrapper">
+    <div class="row justify-content-center w-100">
+      <div class="col-12 col-xl-11">
+        <div class="auth-card">
+          <div class="row g-0">
+            <div class="col-lg-5">
+              <div class="auth-left">
+                <a href="index.html" class="top-link">
+                  <img class="perkuno-kayit-logosu" src="assets/perkuno-logosu.png" width="168" height="56" alt="Perkuno by 2BS">
+                </a>
+
+                <span class="auth-badge">
+                  <i class="bi bi-person-plus me-2"></i>Kullanıcı kayıt akışı
+                </span>
+
+                <h1 class="auth-title">Fiyat gir, görevleri tamamla, ödül kazan.</h1>
+                <p class="auth-text">
+                  Kullanıcı rolüyle sisteme katıldığında fiyat girişi yapabilir, doğrulama sonuçlarını izleyebilir ve ödül/kredi sistemiyle ilerleyebilirsin.
+                </p>
+
+                <div class="step-box">
+                  <div class="d-flex">
+                    <div class="step-number">1</div>
+                    <div>
+                      <h6 class="fw-bold mb-1">Hızlı hesap oluştur</h6>
+                      <p class="mb-0 text-secondary">Temel bilgilerinle sisteme giriş yap.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step-box">
+                  <div class="d-flex">
+                    <div class="step-number">2</div>
+                    <div>
+                      <h6 class="fw-bold mb-1">Mağaza ve ürün girişlerine başla</h6>
+                      <p class="mb-0 text-secondary">Fiyat giriş ekranıyla veri üretmeye başla.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step-box mb-0">
+                  <div class="d-flex">
+                    <div class="step-number">3</div>
+                    <div>
+                      <h6 class="fw-bold mb-1">Doğrulukla ödül kazan</h6>
+                      <p class="mb-0 text-secondary">Tutarlı girişlerle kredi, ödül veya avantaj elde et.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="auth-right">
+                <h2 class="fw-bold mb-2">Kullanıcı Kaydı</h2>
+                <p class="text-secondary mb-4">
+                  Fiyat giriş tarafında kullanılacak kullanıcı hesabını oluştur.
+                </p>
+
+                <div class="success-note">
+                  <i class="bi bi-info-circle me-2"></i>
+                  Bu form başlangıç kaydı içindir. Daha detaylı tercihler ve profil ayarları panel içinde tamamlanabilir.
+                </div>
+
+                <form id="registerForm">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Ad</label>
+                      <input type="text" id="regAd" class="form-control" placeholder="Adın" required />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Soyad</label>
+                      <input type="text" id="regSoyad" class="form-control" placeholder="Soyadın" required />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">E-posta</label>
+                      <input type="email" id="regEmail" class="form-control" placeholder="ornek@mail.com" required />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Telefon</label>
+                      <input type="tel" id="regTelefon" class="form-control" placeholder="05xx xxx xx xx" />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Şifre</label>
+                      <input type="password" id="regPassword" class="form-control" placeholder="Şifre oluştur (min 8 karakter)" required minlength="8" />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Şifre Tekrar</label>
+                      <input type="password" id="regPassword2" class="form-control" placeholder="Şifreyi tekrar gir" required />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Şehir</label>
+                      <select id="regSehir" class="form-select">
+                        <option value="" selected disabled>Seçiniz</option>
+                        <option value="İstanbul">İstanbul</option>
+                        <option value="Ankara">Ankara</option>
+                        <option value="İzmir">İzmir</option>
+                        <option value="Bursa">Bursa</option>
+                        <option value="Antalya">Antalya</option>
+                        <option value="Diğer">Diğer</option>
+                      </select>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Sık ziyaret edilen mağaza türü</label>
+                      <select id="regMagaza" class="form-select">
+                        <option value="" selected disabled>Seçiniz</option>
+                        <option value="zincir">Zincir market</option>
+                        <option value="yerel">Yerel market</option>
+                        <option value="hiper">Hipermarket</option>
+                        <option value="online">Online market</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="mt-4">
+                    <label class="form-label d-block">İlgi / giriş kategorileri</label>
+                    <div class="row g-3">
+                      <div class="col-sm-6 col-xl-4">
+                        <div class="interest-box">
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="c1" />
+                            <label class="form-check-label" for="c1">İçecek</label>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-xl-4">
+                        <div class="interest-box">
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="c2" />
+                            <label class="form-check-label" for="c2">Süt ürünleri</label>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-xl-4">
+                        <div class="interest-box">
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="c3" />
+                            <label class="form-check-label" for="c3">Temizlik</label>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-xl-4">
+                        <div class="interest-box">
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="c4" />
+                            <label class="form-check-label" for="c4">Atıştırmalık</label>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-xl-4">
+                        <div class="interest-box">
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="c5" />
+                            <label class="form-check-label" for="c5">Kişisel bakım</label>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-xl-4">
+                        <div class="interest-box">
+                          <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="c6" />
+                            <label class="form-check-label" for="c6">Ev ihtiyaçları</label>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-4" id="legacyLegal">
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" id="legalCheck" />
+                      <label class="form-check-label" for="legalCheck">
+                        <a href="terms.html" target="_blank" rel="noopener noreferrer" class="text-decoration-none">Kullanım Şartları</a>'nı kabul ediyor,
+                        <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="text-decoration-none">Gizlilik Politikası</a> ve
+                        <a href="privacy.html#kvkk" target="_blank" rel="noopener noreferrer" class="text-decoration-none">KVKK Aydınlatma Metni</a>'ni okuduğumu belirtiyorum.
+                      </label>
+                    </div>
+
+                  </div>
+
+                  <fieldset class="mt-4" id="consentFieldset" hidden>
+                    <legend class="form-label fs-6">Kayıt belgeleri</legend>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" id="agreementCheck" disabled />
+                      <label class="form-check-label" for="agreementCheck">
+                        <a href="terms.html" target="_blank" rel="noopener noreferrer">Kullanıcı Sözleşmesi</a>'ni okudum ve kabul ediyorum.
+                      </label>
+                    </div>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" id="privacyCheck" disabled />
+                      <label class="form-check-label" for="privacyCheck">
+                        <a href="privacy.html" target="_blank" rel="noopener noreferrer">Gizlilik Politikası</a>'nı okudum ve kabul ediyorum.
+                      </label>
+                    </div>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" id="kvkkCheck" disabled />
+                      <label class="form-check-label" for="kvkkCheck">
+                        <a href="privacy.html#kvkk" target="_blank" rel="noopener noreferrer">KVKK Aydınlatma Metni</a>'ni okudum.
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <div class="mt-2">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="notifCheck" />
+                      <label class="form-check-label" for="notifCheck">
+                        Görev, ödül ve giriş doğrulama bildirimlerini almak istiyorum.
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="d-grid mt-4">
+                    <button type="submit" id="registerBtn" class="btn btn-primary">Kullanıcı Hesabımı Oluştur</button>
+                  </div>
+                </form>
+
+                <p class="small-link mt-4 mb-0 text-center">
+                  Anket hesabın varsa yeniden kayıt olma; <a href="login.html">mevcut hesabınla giriş yap</a> ve Fiyat erişimini aç.
+                </p>
+                <p class="small-link mt-2 mb-0 text-center">
+                  Mağaza hesabı mı açmak istiyorsun? <a href="register-store.html">Mağaza Kaydına Git</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    requireGuest('user/user-dashboard.html');
+
+    let consentConfig = { enabled: false };
+    const consentConfigReady = api.consentConfig().then(config => {
+      consentConfig = config;
+      if (config.enabled && config.configured === false) {
+        document.getElementById('registerBtn').disabled = true;
+        showFormError(document.getElementById('registerForm'), 'Belge onayı geçici olarak kullanılamıyor. Lütfen daha sonra deneyin.');
+        return;
+      }
+      if (config.enabled) {
+        document.getElementById('legacyLegal').hidden = true;
+        document.getElementById('legalCheck').disabled = true;
+        document.getElementById('consentFieldset').hidden = false;
+        for (const id of ['agreementCheck', 'privacyCheck', 'kvkkCheck']) {
+          const kutu = document.getElementById(id);
+          kutu.disabled = false;
+          kutu.required = true;
+        }
+      }
+    }).catch(() => {
+      // Sunucu etkin bir onay istiyorsa eksik kayıt isteğini kendisi reddeder.
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      clearFormError(this);
+      await consentConfigReady;
+
+      const pass  = document.getElementById('regPassword').value;
+      const pass2 = document.getElementById('regPassword2').value;
+
+      if (pass !== pass2) {
+        showFormError(this, 'Şifreler eşleşmiyor.');
+        return;
+      }
+
+      const consent = { user_agreement: document.getElementById('agreementCheck').checked,
+        privacy_policy: document.getElementById('privacyCheck').checked,
+        kvkk_notice_read: document.getElementById('kvkkCheck').checked };
+      if (consentConfig.enabled && !Object.values(consent).every(Boolean)) {
+        showFormError(this, 'Devam etmek için üç belgeyi de işaretlemelisiniz.');
+        return;
+      }
+      if (!consentConfig.enabled && !document.getElementById('legalCheck').checked) {
+        showFormError(this, 'Devam etmek için kullanım şartlarını kabul edip bilgilendirme metinlerini okuduğunuzu belirtmelisiniz.');
+        return;
+      }
+
+      const btn = document.getElementById('registerBtn');
+      setButtonLoading(btn, true);
+
+      try {
+        await api.register({
+          email:    document.getElementById('regEmail').value.trim(),
+          password: pass,
+          ad:       document.getElementById('regAd').value.trim(),
+          soyad:    document.getElementById('regSoyad').value.trim(),
+          telefon:  document.getElementById('regTelefon').value.trim(),
+          sehir:    document.getElementById('regSehir').value,
+          panel:    'price',
+          ...(consentConfig.enabled ? { consent } : {}),
+        });
+        location.href = 'login.html?registered=1';
+      } catch (err) {
+        showFormError(this, err.message);
+        setButtonLoading(btn, false, 'Kullanıcı Hesabımı Oluştur');
+      }
+    });
+  </script>
+</body>
+</html>

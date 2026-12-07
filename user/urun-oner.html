@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Perkuno · Ürün öner</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../js/pulse-tasarim.css" rel="stylesheet">
+  <style>body{background:#f8fafc}.kart{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:24px}.basvuru{border-top:1px solid #e5e7eb;padding:14px 0}.basvuru:first-child{border-top:0}</style>
+  <link href="../js/urun-oneri-tasarimi.css" rel="stylesheet">
+</head>
+<body class="pulse-sayfa" data-pulse-rol="kullanici">
+  <main class="pulse-icerik container-fluid py-4 urun-oneri-sayfasi">
+    <header class="oneri-baslik"><span class="perkuno-sayfa-kimligi">PERKUNO / ÜRÜN KATALOĞU</span><h1>Eksik ürünü kataloğa önerin.</h1><p>Ürünün kimlik ve paket bilgisini paylaşın; yönetici incelemesinden sonra katalogda görünebilir.</p></header>
+    <div class="oneri-yerlesim">
+      <section class="pulse-kart oneri-form-karti" aria-labelledby="yeniBasvuruBaslik">
+        <h2 id="yeniBasvuruBaslik">Ürün bilgileri</h2>
+        <form id="basvuruFormu" class="row g-3">
+          <div class="col-12"><label class="form-label" for="ad">Ürün adı *</label><input id="ad" class="form-control" required minlength="2" maxlength="255" placeholder="Ürünün tam adını yazın"></div>
+          <div class="col-12"><label class="form-label" for="kategori">Kategori *</label><select id="kategori" class="form-select" required><option value="">Kategori seçin</option></select></div>
+          <div class="col-12"><label class="form-label" for="birim">Paket / ambalaj *</label><input id="birim" class="form-control" required maxlength="50" placeholder="500 g, 1 L, adet"></div>
+          <div class="col-12"><label class="form-label" for="marka">Marka (varsa)</label><input id="marka" class="form-control" maxlength="100" placeholder="Ürünün markası"></div>
+          <div class="col-12"><label class="form-label" for="barkod">Barkod (varsa)</label><input id="barkod" class="form-control" inputmode="numeric" pattern="[0-9]{8,14}" maxlength="14" placeholder="8–14 haneli barkod"></div>
+          <div class="col-12"><label class="form-label" for="fotograf">Ürün fotoğrafı (isteğe bağlı)</label><input id="fotograf" type="file" class="form-control" accept="image/jpeg,image/png,image/webp"><div class="form-text">Ürünün ön yüzünü yükleyin. En fazla 6 MB; fotoğraf yalnız inceleme için özel tutulur.</div></div>
+        </form>
+      </section>
+      <aside class="oneri-bilgi"><h2>Önce ürün incelenir.</h2><p>Ürün önerisi tek başına fiyat ödülü oluşturmaz. Ürün kataloğa eklendikten sonra mağaza, bölge ve güncel fiyatı ayrı bir fiyat girişiyle bildirebilirsiniz.</p><p>Fotoğraf ve başvuru bilgileri yönetici incelemesinde kullanılır; kişisel hesabınız herkese açık ürün kaydında paylaşılmaz.</p><button id="gonder" class="btn btn-primary" type="submit" form="basvuruFormu">İncelemeye gönder</button><a class="btn btn-light" href="urunler.html">Ürün kataloğuna dön</a><p id="formDurumu" class="mt-3 mb-0" role="status"></p></aside>
+    </div>
+    <section class="pulse-kart oneri-gecmis" aria-labelledby="basvurularBaslik"><div class="oneri-bolum-baslik"><h2 id="basvurularBaslik">Başvurularım</h2><span>İnceleme durumunu buradan izleyin</span></div><div id="basvurular" role="status">Yükleniyor...</div><div class="oneri-sayfalama"><button id="onceki" type="button" class="btn btn-outline-primary btn-sm">Önceki</button><span id="sayfaBilgisi" class="text-secondary small"></span><button id="sonraki" type="button" class="btn btn-outline-primary btn-sm">Sonraki</button></div></section>
+  </main>
+  <script src="../js/api.js"></script><script src="../js/pulse-kabuk.js"></script>
+  <script>
+    requireAuth();
+    const form = document.getElementById('basvuruFormu');
+    const durum = document.getElementById('formDurumu');
+    let istekId = crypto.randomUUID();
+    let basvuruId = null;
+    let gonderiliyor = false;
+    let sayfa = 1;
+    const ilkBarkod = new URLSearchParams(location.search).get('barcode');
+    if (/^[0-9]{8,14}$/.test(ilkBarkod || '')) document.getElementById('barkod').value = ilkBarkod;
+
+    function durumYaz(ileti, hata) {
+      durum.textContent = ileti;
+      durum.className = 'mt-3 mb-0 ' + (hata ? 'text-danger' : 'text-success');
+    }
+    async function basvurulariYukle() {
+      const alan = document.getElementById('basvurular');
+      try {
+        const sonuc = await api.urunBasvurularim(sayfa);
+        alan.replaceChildren();
+        for (const kayit of sonuc.data || []) {
+          const satir = document.createElement('div');
+          satir.className = 'basvuru';
+          const baslik = document.createElement('strong');
+          baslik.textContent = kayit.ad + (kayit.marka ? ' · ' + kayit.marka : '');
+          const bilgi = document.createElement('div');
+          bilgi.className = 'text-secondary small';
+          const durumAdi = { incelemede: 'İncelemede', onaylandi: 'Onaylandı', reddedildi: 'Reddedildi' };
+          bilgi.textContent = (kayit.barkod || 'Barkod yok') + ' · ' +
+            (durumAdi[kayit.durum] || kayit.durum) +
+            (kayit.inceleme_notu ? ' · ' + kayit.inceleme_notu : '');
+          satir.append(baslik, bilgi);
+          alan.append(satir);
+        }
+        if (!(sonuc.data || []).length) alan.textContent = 'Henüz ürün başvurunuz yok.';
+        document.getElementById('sayfaBilgisi').textContent = 'Sayfa ' + sayfa;
+        document.getElementById('onceki').disabled = sayfa <= 1;
+        document.getElementById('sonraki').disabled = sayfa * 20 >= (sonuc.total || 0);
+      } catch (hata) { alan.textContent = hata.message; }
+    }
+    form.addEventListener('submit', async olay => {
+      olay.preventDefault();
+      if (gonderiliyor) return;
+      const foto = document.getElementById('fotograf').files[0];
+      if (foto && foto.size > 6 * 1024 * 1024) {
+        durumYaz('Fotoğraf en fazla 6 MB olabilir.', true); return;
+      }
+      gonderiliyor = true;
+      document.getElementById('gonder').disabled = true;
+      durumYaz('Başvuru gönderiliyor...', false);
+      try {
+        if (!basvuruId) {
+          const sonuc = await api.urunBasvurusuOlustur({
+            istek_id: istekId, ad: document.getElementById('ad').value.trim(),
+            barkod: document.getElementById('barkod').value.trim() || null,
+            marka: document.getElementById('marka').value.trim() || null,
+            birim: document.getElementById('birim').value.trim() || null,
+            kategori_id: document.getElementById('kategori').value || null,
+          });
+          basvuruId = sonuc.id;
+          if (!basvuruId) throw new Error('Başvuru kimliği alınamadı. Başvurularım listesini kontrol edin.');
+          form.querySelectorAll('input:not([type="file"]),select').forEach(alan => { alan.disabled = true; });
+        }
+        if (foto) {
+          durumYaz('Başvuru kaydedildi, fotoğraf yükleniyor...', false);
+          await api.urunBasvuruFotografiYukle(basvuruId, foto);
+        }
+        durumYaz('Ürün başvurunuz incelemeye alındı. Bu işlem fiyat ödülü oluşturmaz.', false);
+        form.reset();
+        form.querySelectorAll('input,select').forEach(alan => { alan.disabled = false; });
+        basvuruId = null;
+        istekId = crypto.randomUUID();
+        sayfa = 1;
+        await basvurulariYukle();
+      } catch (hata) {
+        durumYaz(basvuruId
+          ? 'Başvuru kaydedildi. Fotoğraf yüklenemedi: ' + hata.message +
+            ' Aynı başvuruya yeniden denemek için tekrar gönderin.'
+          : hata.message, true);
+      } finally {
+        gonderiliyor = false;
+        document.getElementById('gonder').disabled = false;
+      }
+    });
+    document.getElementById('onceki').addEventListener('click', () => { if (sayfa > 1) { sayfa--; basvurulariYukle(); } });
+    document.getElementById('sonraki').addEventListener('click', () => { sayfa++; basvurulariYukle(); });
+    api.urunKategorileri().then(kategoriler => {
+      const alan = document.getElementById('kategori');
+      for (const kategori of kategoriler) {
+        const secenek = document.createElement('option');
+        secenek.value = kategori.id; secenek.textContent = kategori.name;
+        alan.append(secenek);
+      }
+    }).catch(hata => durumYaz(hata.message, true));
+    basvurulariYukle();
+  </script>
+</body>
+</html>

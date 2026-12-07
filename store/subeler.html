@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perkuno | Şubeler</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body{background:#f8fafc;color:#111827;font-family:Segoe UI,Tahoma,sans-serif}
+    .sidebar{background:white;min-height:100vh;padding:24px;border-right:1px solid #e5e7eb}
+    .sidebar .nav-link{color:#111827;border-radius:12px;padding:11px}
+    .sidebar .nav-link.active,.sidebar .nav-link:hover{background:#eff6ff;color:#2563eb}
+    main{max-width:1100px;padding:32px;margin:auto}.card{border:1px solid #e5e7eb;border-radius:18px}
+    @media(max-width:767px){.sidebar{min-height:auto;border-right:0;border-bottom:1px solid #e5e7eb}main{padding:16px}}
+  </style>
+  <link rel="stylesheet" href="../js/pulse-tasarim.css">
+</head>
+<body class="pulse-sayfa" data-pulse-rol="magaza"><div class="container-fluid"><div class="row">
+  <aside class="sidebar col-md-3 col-lg-2">
+    <a class="fw-bold text-decoration-none d-block mb-4" href="magaza-paneli.html">2BS Mağaza</a>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="magaza-paneli.html">Genel Bakış</a>
+      <a class="nav-link" href="urun-yonetimi.html">Ürün Yönetimi</a>
+      <a class="nav-link" href="products.html">Fiyat Kayıtları</a>
+      <a class="nav-link active" href="subeler.html">Şubeler</a>
+      <a class="nav-link" href="store-profile.html">Mağaza Profili</a>
+    </nav>
+  </aside>
+  <main class="pulse-icerik col-md-9 col-lg-10">
+    <h1 class="pulse-sayfa-baslik h2 fw-bold">Şubeler</h1>
+    <p class="text-secondary">Şubenin şehir ve ilçesi seçtiğiniz bölgeye göre kaydedilir. Fiyat geçmişi bulunan şubeleri silmeden düzenleyebilirsiniz.</p>
+    <div id="bildirim" role="alert" aria-live="polite"></div>
+    <section class="pulse-kart card p-4 mb-4">
+      <h2 class="h5" id="formBasligi">Yeni şube</h2>
+      <form id="subeFormu" class="row g-3">
+        <div class="col-md-4"><label for="subeAdi" class="form-label">Şube adı</label><input id="subeAdi" class="form-control" maxlength="200" required></div>
+        <div class="col-md-4"><label for="bolge" class="form-label">Bölge</label><select id="bolge" class="form-select" required></select></div>
+        <div class="col-md-4"><label for="adres" class="form-label">Adres</label><input id="adres" class="form-control" maxlength="1000"></div>
+        <div class="col-12"><button class="btn btn-primary" type="submit">Kaydet</button><button class="btn btn-outline-secondary ms-2" type="button" id="vazgec" hidden>Vazgeç</button></div>
+      </form>
+    </section>
+    <section class="pulse-kart card p-4"><h2 class="h5">Kayıtlı şubeler</h2>
+      <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Ad</th><th>Şehir / İlçe</th><th>Adres</th><th>İşlem</th></tr></thead><tbody id="subeSatirlari"><tr><td colspan="4">Yükleniyor...</td></tr></tbody></table></div>
+    </section>
+  </main>
+</div></div>
+<script src="../js/api.js"></script>
+<script>
+  requireAuth();
+  let duzenlenenSube = null;
+  const bildirim = document.getElementById('bildirim');
+  function mesajGoster(metin, hata = false) { bildirim.className = 'alert ' + (hata ? 'alert-danger' : 'alert-success'); bildirim.textContent = metin; }
+  function formuSifirla() {
+    duzenlenenSube = null;
+    document.getElementById('subeFormu').reset();
+    document.getElementById('formBasligi').textContent = 'Yeni şube';
+    document.getElementById('vazgec').hidden = true;
+  }
+  async function subeleriYukle() {
+    const govde = document.getElementById('subeSatirlari');
+    try {
+      const subeler = await api.magazaSubeleri();
+      govde.replaceChildren();
+      if (!subeler.length) { const satir = govde.insertRow(); satir.insertCell().colSpan = 4; satir.cells[0].textContent = 'Henüz şube yok.'; }
+      for (const sube of subeler) {
+        const satir = govde.insertRow();
+        satir.insertCell().textContent = sube.sube_adi || '-';
+        satir.insertCell().textContent = [sube.sehir, sube.ilce].filter(Boolean).join(' / ') || '-';
+        satir.insertCell().textContent = sube.adres || '-';
+        const dugme = document.createElement('button');
+        dugme.type = 'button'; dugme.className = 'btn btn-outline-primary btn-sm'; dugme.textContent = 'Düzenle';
+        dugme.onclick = () => {
+          duzenlenenSube = sube.id;
+          document.getElementById('subeAdi').value = sube.sube_adi || '';
+          document.getElementById('bolge').value = sube.region_id || '';
+          document.getElementById('adres').value = sube.adres || '';
+          document.getElementById('formBasligi').textContent = 'Şubeyi düzenle';
+          document.getElementById('vazgec').hidden = false;
+          document.getElementById('subeAdi').focus();
+        };
+        satir.insertCell().append(dugme);
+      }
+    } catch (hata) { govde.replaceChildren(); mesajGoster(hata.message, true); }
+  }
+  async function bolgeleriYukle() {
+    try {
+      const secim = document.getElementById('bolge');
+      secim.replaceChildren(new Option('Bölge seçin', ''));
+      for (const bolge of await api.bolgeler()) secim.add(new Option([bolge.sehir, bolge.ilce, bolge.bolge_adi].filter(Boolean).join(' · '), bolge.id));
+    } catch (hata) { mesajGoster(hata.message, true); }
+  }
+  document.getElementById('vazgec').onclick = formuSifirla;
+  document.getElementById('subeFormu').addEventListener('submit', async olay => {
+    olay.preventDefault();
+    const bilgiler = {
+      sube_adi: document.getElementById('subeAdi').value.trim(),
+      region_id: Number(document.getElementById('bolge').value),
+      adres: document.getElementById('adres').value.trim(),
+    };
+    try {
+      if (duzenlenenSube) await api.magazaSubesiGuncelle(duzenlenenSube, bilgiler);
+      else await api.magazaSubesiEkle(bilgiler);
+      mesajGoster('Şube kaydedildi.'); formuSifirla(); await subeleriYukle();
+    } catch (hata) { mesajGoster(hata.message, true); }
+  });
+  bolgeleriYukle(); subeleriYukle();
+</script>
+  <script src="../js/pulse-kabuk.js"></script>
+</body></html>

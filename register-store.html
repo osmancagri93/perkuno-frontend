@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perkuno - Mağaza Kaydı</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --dark: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --success: #16a34a;
+      --success-soft: #ecfdf3;
+      --warning: #c2410c;
+      --warning-soft: #fff7ed;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(37,99,235,.10), transparent 25%),
+        radial-gradient(circle at top right, rgba(245,158,11,.08), transparent 25%),
+        var(--bg);
+      color: var(--dark);
+    }
+
+    .brand-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 32px 0;
+    }
+
+    .auth-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(17,24,39,.08);
+    }
+
+    .auth-left {
+      padding: 42px;
+      background: linear-gradient(135deg, #eff6ff, #ffffff);
+      border-right: 1px solid var(--border);
+      height: 100%;
+    }
+
+    .auth-right {
+      padding: 42px;
+    }
+
+    .auth-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: .9rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .auth-title {
+      font-size: clamp(1.95rem, 3vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .auth-text {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .info-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .plan-mini {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      height: 100%;
+      background: #fff;
+    }
+
+    .plan-mini.featured {
+      border: 2px solid var(--primary);
+      box-shadow: 0 12px 24px rgba(37,99,235,.08);
+    }
+
+    .form-label {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-control, .form-select {
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 .2rem rgba(37,99,235,.12);
+    }
+
+    .form-check-input:checked {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-weight: 600;
+    }
+
+    .top-link {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .small-link, .small-link a {
+      color: var(--muted);
+      font-size: .95rem;
+      text-decoration: none;
+    }
+
+    .small-link a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .84rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .tag-success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .tag-warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    @media (max-width: 991px) {
+      .auth-left {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .auth-left, .auth-right {
+        padding: 28px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="js/pulse-tasarim.css">
+</head>
+<body class="pulse-ziyaretci">
+
+  <div class="container auth-wrapper">
+    <div class="row justify-content-center w-100">
+      <div class="col-12 col-xl-11">
+        <div class="auth-card">
+          <div class="row g-0">
+            <div class="col-lg-5">
+              <div class="auth-left">
+                <a href="index.html" class="top-link">
+                  <img class="perkuno-kayit-logosu" src="assets/perkuno-logosu.png" width="168" height="56" alt="Perkuno by 2BS">
+                </a>
+
+                <span class="auth-badge">
+                  <i class="bi bi-shop me-2"></i>Mağaza kayıt akışı
+                </span>
+
+                <h1 class="auth-title">Mağazan için görünürlük, izleme ve analiz alanı oluştur.</h1>
+                <p class="auth-text">
+                  Mağaza hesabı ile ürünlerini ve fiyat verilerini izleyebilir, üyelik planına göre temel veya gelişmiş analiz ekranlarına erişebilirsin.
+                </p>
+
+                <div class="row g-3">
+                  <div class="col-12">
+                    <div class="plan-mini">
+                      <span class="tag tag-warning">Basic</span>
+                      <h6 class="fw-bold">Temel görünüm</h6>
+                      <p class="mb-0 text-secondary">Ürün listesi, temel dashboard ve sınırlı piyasa görünümü.</p>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="plan-mini featured">
+                      <span class="tag tag-success">Premium</span>
+                      <h6 class="fw-bold">Gelişmiş analiz</h6>
+                      <p class="mb-0 text-secondary">Rakip analizi, karşılaştırma ekranları ve detaylı içgörüler.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="auth-right">
+                <h2 class="fw-bold mb-2">Mağaza Başvurusu</h2>
+                <p class="text-secondary mb-4">
+                  Hesabını oluştur. Mağaza erişimi yönetici incelemesinden sonra açılır.
+                </p>
+
+                <form id="magazaKayitFormu">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label">İşletme / Mağaza Adı</label>
+                      <input id="rsStoreName" type="text" class="form-control" placeholder="Mağaza adı" required minlength="2" maxlength="200" />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Yetkili Kişi</label>
+                      <input id="rsContact" type="text" class="form-control" placeholder="Yetkili adı soyadı" required />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">E-posta</label>
+                      <input id="rsEmail" type="email" class="form-control" placeholder="ornek@mail.com" required />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Telefon</label>
+                      <input id="rsPhone" type="tel" class="form-control" placeholder="05xx xxx xx xx" />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Şifre</label>
+                      <input id="rsPassword" type="password" class="form-control" placeholder="Şifre oluştur" required minlength="8" />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Şifre Tekrar</label>
+                      <input id="rsPassword2" type="password" class="form-control" placeholder="Şifreyi tekrar gir" required minlength="8" />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Sektör</label>
+                      <select id="rsSector" class="form-select">
+                        <option selected disabled>Seçiniz</option>
+                        <option>Market / Perakende</option>
+                        <option>Teknoloji</option>
+                        <option>Kozmetik</option>
+                        <option>Ev / Yaşam</option>
+                        <option>Diğer</option>
+                      </select>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Şehir</label>
+                      <select id="rsCity" class="form-select" required>
+                        <option selected disabled>Seçiniz</option>
+                        <option>İstanbul</option>
+                        <option>Ankara</option>
+                        <option>İzmir</option>
+                        <option>Bursa</option>
+                        <option>Antalya</option>
+                        <option>Diğer</option>
+                      </select>
+                    </div>
+
+                    <div class="col-12">
+                      <p class="text-secondary small mb-0">Başvuru onaylanınca Basic planla başlayabilirsiniz. Premium üyelik daha sonra açılacaktır.</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-4" id="legacyLegal">
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" id="legalCheck" required />
+                      <label class="form-check-label" for="legalCheck">
+                        <a href="terms.html" target="_blank" rel="noopener noreferrer" class="text-decoration-none">Kullanım Şartları</a>'nı kabul ediyor,
+                        <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="text-decoration-none">Gizlilik Politikası</a> ve
+                        <a href="privacy.html#kvkk" target="_blank" rel="noopener noreferrer" class="text-decoration-none">KVKK Aydınlatma Metni</a>'ni okuduğumu belirtiyorum.
+                      </label>
+                    </div>
+                  </div>
+
+                  <fieldset class="mt-4" id="consentFieldset" hidden>
+                    <legend class="form-label fs-6">Kayıt belgeleri</legend>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" id="agreementCheck" disabled />
+                      <label class="form-check-label" for="agreementCheck"><a href="terms.html" target="_blank" rel="noopener noreferrer">Kullanıcı Sözleşmesi</a>'ni okudum ve kabul ediyorum.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" id="privacyCheck" disabled />
+                      <label class="form-check-label" for="privacyCheck"><a href="privacy.html" target="_blank" rel="noopener noreferrer">Gizlilik Politikası</a>'nı okudum ve kabul ediyorum.</label>
+                    </div>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" id="kvkkCheck" disabled />
+                      <label class="form-check-label" for="kvkkCheck"><a href="privacy.html#kvkk" target="_blank" rel="noopener noreferrer">KVKK Aydınlatma Metni</a>'ni okudum.</label>
+                    </div>
+                  </fieldset>
+
+                  <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-primary" id="rsSubmitBtn">Başvuruyu Gönder</button>
+                  </div>
+                </form>
+
+                <p class="small-link mt-4 mb-0 text-center">
+                  Zaten 2BS hesabın var mı? <a href="login.html">Giriş yap</a> ve panel seçiminden mağaza başvurusu gönder.
+                </p>
+                <p class="small-link mt-2 mb-0 text-center">
+                  Normal kullanıcı hesabı mı açmak istiyorsun? <a href="register-user.html">Kullanıcı Kaydına Git</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    requireGuest('panel-select.html');
+
+    let consentConfig = { enabled: false };
+    const consentConfigReady = api.consentConfig().then(config => {
+      consentConfig = config;
+      if (config.enabled && config.configured === false) {
+        document.getElementById('rsSubmitBtn').disabled = true;
+        showFormError(document.getElementById('magazaKayitFormu'), 'Belge onayı geçici olarak kullanılamıyor. Lütfen daha sonra deneyin.');
+        return;
+      }
+      if (config.enabled) {
+        document.getElementById('legacyLegal').hidden = true;
+        document.getElementById('legalCheck').required = false;
+        document.getElementById('legalCheck').disabled = true;
+        document.getElementById('consentFieldset').hidden = false;
+        for (const id of ['agreementCheck', 'privacyCheck', 'kvkkCheck']) {
+          const kutu = document.getElementById(id);
+          kutu.disabled = false;
+          kutu.required = true;
+        }
+      }
+    }).catch(() => {
+      // Etkin bir onay zorunluluğu varsa eksik kayıt backend tarafından reddedilir.
+    });
+
+    document.getElementById('magazaKayitFormu').addEventListener('submit', async e => {
+      e.preventDefault();
+      await consentConfigReady;
+      const btn      = document.getElementById('rsSubmitBtn');
+      const email    = document.getElementById('rsEmail').value.trim();
+      const password = document.getElementById('rsPassword').value;
+      const pass2    = document.getElementById('rsPassword2').value;
+      const storeName = document.getElementById('rsStoreName').value.trim();
+      const contact  = document.getElementById('rsContact').value.trim();
+      const phone    = document.getElementById('rsPhone').value.trim();
+      const city     = document.getElementById('rsCity').value;
+      const sector   = document.getElementById('rsSector').value;
+      const legal    = document.getElementById('legalCheck').checked;
+      const consent = { user_agreement: document.getElementById('agreementCheck').checked,
+        privacy_policy: document.getElementById('privacyCheck').checked,
+        kvkk_notice_read: document.getElementById('kvkkCheck').checked };
+
+      if (consentConfig.enabled && !Object.values(consent).every(Boolean)) {
+        showFormError(e.currentTarget, 'Devam etmek için üç belgeyi de işaretlemelisiniz.'); return;
+      }
+      if (!consentConfig.enabled && !legal) { showFormError(e.currentTarget, 'Lütfen koşulları kabul edin.'); return; }
+      if (password !== pass2) { showFormError(e.currentTarget, 'Şifreler eşleşmiyor.'); return; }
+
+      setButtonLoading(btn, true);
+      try {
+        const nameParts = contact.split(' ');
+        await api.register({
+          email,
+          password,
+          ad:          nameParts[0] || contact,
+          soyad:       nameParts.slice(1).join(' ') || '-',
+          telefon:     phone,
+          sehir:       city,
+          sektor:      sector === 'Seçiniz' ? undefined : sector,
+          panel:       'store',
+          store_name:  storeName,
+          ...(consentConfig.enabled ? { consent } : {}),
+        });
+        // Kayıt başarılı, giriş yap
+        try {
+          const session = await api.login(email, password);
+          Auth.set(session.accessToken, session.refreshToken, session.user);
+          location.replace('panel-select.html');
+        } catch {
+          location.replace('login.html?registered=store');
+        }
+      } catch(err) {
+        showFormError(e.currentTarget, err.message);
+        setButtonLoading(btn, false, 'Başvuruyu Gönder');
+      }
+    });
+  </script>
+</body>
+</html>

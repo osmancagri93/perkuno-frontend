@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perkuno - Fiyat Geçmişi</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <style>
+    body { background:#f8fafc; font-family:Segoe UI, sans-serif; color:#111827; }
+    .page-card,.filter-card,.table-card{background:#fff;border:1px solid #e5e7eb;border-radius:22px;box-shadow:0 10px 24px rgba(17,24,39,.05);padding:22px}
+    .tag{display:inline-block;padding:6px 12px;border-radius:999px;font-size:.84rem;font-weight:700}
+    .tag-success{background:#ecfdf3;color:#15803d}
+    .tag-warning{background:#fff7ed;color:#c2410c}
+    .tag-danger{background:#fef2f2;color:#dc2626}
+    .form-control,.form-select{border-radius:14px;border:1px solid #e5e7eb;padding:12px 14px;box-shadow:none}
+    .btn-primary{background:#2563eb;border-color:#2563eb;border-radius:12px;font-weight:600}
+    .btn-light-custom{background:#fff;border:1px solid #e5e7eb;border-radius:12px;font-weight:600}
+    .table thead th{color:#6b7280;font-weight:700}
+  </style>
+  <link href="../js/pulse-tasarim.css" rel="stylesheet" />
+  <link href="../js/katki-gecmisi-tasarimi.css" rel="stylesheet" />
+</head>
+<body class="pulse-sayfa perkuno-katki-gecmisi" data-pulse-rol="kullanici">
+  <main class="pulse-icerik container-fluid py-4">
+    <header class="katki-sayfa-baslik">
+      <span class="perkuno-sayfa-kimligi">PERKUNO / KATKILARIM</span>
+      <h1>Bilginiz, gündelik ekonomide.</h1>
+      <p>Gönderdiğiniz fiyatları, inceleme kararlarını ve ödül durumunu tek yerden izleyin.</p>
+      <div class="katki-eylemler"><a href="price-entry.html" class="btn btn-primary">Yeni fiyat bildir</a><a href="#gecmis" class="btn btn-light">Gönderim geçmişim</a><a href="verification-status.html" class="btn btn-light">İnceleme durumu</a></div>
+    </header>
+
+    <div class="katki-ozet-kartlari" aria-label="Bu görünümdeki kayıtların özeti">
+      <section class="pulse-kart"><span>Onaylı fiyat girişi</span><strong id="ozetOnayli">—</strong><small>Bu görünümde</small></section>
+      <section class="pulse-kart"><span>Karar bekleyen</span><strong id="ozetIncelemede">—</strong><small>Bu görünümde</small></section>
+      <section class="pulse-kart"><span>Reddedilen</span><strong id="ozetReddedilen">—</strong><small>Bu görünümde</small></section>
+      <section class="pulse-kart"><span>Kayda geçen ödül</span><strong id="ozetOdul">—</strong><small>Görünen onaylı fiyatlardan</small></section>
+    </div>
+
+    <div class="katki-secenekleri">
+      <section class="pulse-kart"><span class="katki-kart-etiketi">FİYAT KATKISI / BUGÜN AÇIK</span><h2>Ürünün güncel fiyatını paylaşın.</h2><p>Ürün, mağaza ve bölgeyi seçip gözleminizi gönderin. Fotoğraf kanıtı ekleyebilir; inceleme sonucunu takip edebilirsiniz.</p><strong>Onaylı uygun fiyat girişi için geçerli ödül kuralı uygulanır.</strong><a href="price-entry.html" class="btn btn-primary">Fiyat girişini aç</a></section>
+      <section class="pulse-kart"><span class="katki-kart-etiketi mor">KATALOG / ÜRÜN ÖNERİSİ</span><h2>Eksik ürünü bildirin.</h2><p>Aradığınız ürün katalogda yoksa ürün adını ve bildiğiniz bilgileri gönderin. Öneri, yönetici incelemesinden sonra kataloğa eklenebilir.</p><a href="urun-oner.html" class="btn btn-light">Ürün öner</a></section>
+    </div>
+
+    <section class="filter-card pulse-kart katki-filtreler" aria-label="Geçmiş filtreleri">
+      <h2>Kayıtları filtrele</h2>
+      <div class="katki-filtre-izgara">
+        <label>Mağaza<select id="magazaFiltresi" class="form-select"><option value="">Tümü</option></select></label>
+        <label>Durum<select id="durumFiltresi" class="form-select"><option value="">Tümü</option><option value="approved">Onaylandı</option><option value="pending">Bekliyor</option><option value="needs_review">İncelemede</option><option value="rejected">Reddedildi</option></select></label>
+        <label>Bölge<select id="bolgeFiltresi" class="form-select"><option value="">Tümü</option></select></label>
+        <label>Bu sayfada ara<input id="urunArama" type="search" class="form-control" placeholder="Ürün adı ara" /></label>
+      </div>
+    </section>
+
+    <section id="gecmis" class="table-card pulse-kart katki-kayitlar" aria-label="Fiyat kayıtları">
+      <div class="katki-kayit-baslik"><h2>Bir gözlemin yaşam döngüsü</h2><a href="verification-status.html">İnceleme ayrıntısı <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Ürün</th>
+              <th>Mağaza</th>
+              <th>Bölge</th>
+              <th>Fiyat</th>
+              <th>Gözlem tarihi</th>
+              <th>Durum</th>
+              <th>Ödül</th>
+            </tr>
+          </thead>
+          <tbody id="historyTbody"><tr><td colspan="7" class="text-center py-3"><div class="spinner-border spinner-border-sm"></div></td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mt-3">
+        <small id="sayfaBilgisi" class="text-secondary"></small>
+        <div class="d-flex gap-2"><button type="button" id="onceki" class="btn btn-light-custom">Önceki</button><button type="button" id="sonraki" class="btn btn-light-custom">Sonraki</button></div>
+      </div>
+    </section>
+    <aside class="katki-guven"><h2>Bilginiz, insanlara yardımcı olur.</h2><p>Yalnız incelemeden geçen fiyatlar güncel piyasa görünümüne alınır. Kişisel kimliğiniz ve özel kanıt fotoğrafları herkese açık ürün sayfasında gösterilmez.</p><a href="canli-piyasa.html" class="btn btn-light">Güncel piyasayı aç</a></aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/pulse-kabuk.js"></script>
+  <script>
+    requireAuth();
+
+    let sayfa = 1;
+    let gorunenKayitlar = [];
+    let yuklemeSirasi = 0;
+    let kayitlarYukleniyor = false;
+    let gecmisHatasiVar = false;
+    function durumBilgisi(durum) {
+      return ({
+        approved: ['Onaylandı', 'tag-success'],
+        rejected: ['Reddedildi', 'tag-danger'],
+        pending: ['Bekliyor', 'tag-warning'],
+        needs_review: ['Ek incelemede', 'tag-warning'],
+      })[durum] || ['Durum bilinmiyor', 'tag-warning'];
+    }
+    function gorunenOzetiGuncelle(rows) {
+      const onayli = rows.filter(kayit => kayit.status === 'approved');
+      document.getElementById('ozetOnayli').textContent = String(onayli.length);
+      document.getElementById('ozetIncelemede').textContent = String(rows.filter(kayit =>
+        kayit.status === 'pending' || kayit.status === 'needs_review').length);
+      document.getElementById('ozetReddedilen').textContent = String(rows.filter(kayit => kayit.status === 'rejected').length);
+      document.getElementById('ozetOdul').textContent = onayli.reduce((toplam, kayit) =>
+        toplam + Number(kayit.reward_amount || 0), 0).toLocaleString('tr-TR', { style:'currency', currency:'TRY' });
+    }
+    function kayitlariGoster() {
+      if (kayitlarYukleniyor || gecmisHatasiVar) return;
+      const tbody = document.getElementById('historyTbody');
+      const arama = document.getElementById('urunArama').value.trim().toLocaleLowerCase('tr-TR');
+      const rows = gorunenKayitlar.filter(kayit =>
+        (kayit.products?.name || kayit.urun_adi_serbest || '').toLocaleLowerCase('tr-TR').includes(arama));
+      gorunenOzetiGuncelle(rows);
+      if (!rows.length) { tbody.innerHTML = '<tr><td colspan="7" class="text-center text-secondary">Bu sayfada eşleşen kayıt yok.</td></tr>'; return; }
+      tbody.innerHTML = '';
+      rows.forEach(e => {
+        const [label, tag] = durumBilgisi(e.status);
+        const tarih = e.entry_date || (e.created_at ? e.created_at.slice(0,10) : '-');
+        const odul = e.status === 'approved' && Number(e.reward_amount) > 0
+          ? Number(e.reward_amount).toLocaleString('tr-TR', { style:'currency', currency:'TRY' }) : '—';
+        const gerekce = e.status === 'rejected' && e.rejection_reason
+          ? `<small class="katki-red-gerekcesi">Gerekçe: ${guvenliMetin(e.rejection_reason)}</small>` : '';
+        tbody.innerHTML += `<tr>
+          <td data-label="Ürün">${guvenliMetin(e.products?.name||e.urun_adi_serbest||'-')}</td>
+          <td data-label="Mağaza">${guvenliMetin(e.stores?.store_name||'-')}</td>
+          <td data-label="Bölge">${guvenliMetin(e.regions?.bolge_adi||'-')}</td>
+          <td data-label="Fiyat">${e.fiyat ? Number(e.fiyat).toLocaleString('tr-TR',{minimumFractionDigits:2})+' TL' : '-'}</td>
+          <td data-label="Gözlem tarihi">${guvenliMetin(tarih)}</td>
+          <td data-label="Durum"><span class="tag ${tag}">${label}</span>${gerekce}</td>
+          <td data-label="Ödül">${guvenliMetin(odul)}</td>
+        </tr>`;
+      });
+    }
+    async function gecmisiYukle() {
+      const istekSirasi = ++yuklemeSirasi;
+      const tbody = document.getElementById('historyTbody');
+      tbody.innerHTML = '<tr><td colspan="7" class="text-center py-3">Yükleniyor...</td></tr>';
+      kayitlarYukleniyor = true;
+      gecmisHatasiVar = false;
+      gorunenKayitlar = [];
+      for (const id of ['ozetOnayli', 'ozetIncelemede', 'ozetReddedilen', 'ozetOdul']) {
+        document.getElementById(id).textContent = '—';
+      }
+      document.getElementById('sayfaBilgisi').textContent = 'Kayıtlar yükleniyor…';
+      document.getElementById('onceki').disabled = true;
+      document.getElementById('sonraki').disabled = true;
+      try {
+        const filtreler = { page: sayfa, limit: 20 };
+        for (const [alan, id] of [['status','durumFiltresi'], ['store_id','magazaFiltresi'], ['region_id','bolgeFiltresi']]) {
+          const deger = document.getElementById(id).value;
+          if (deger) filtreler[alan] = deger;
+        }
+        const sonuc = await api.prices(filtreler);
+        if (istekSirasi !== yuklemeSirasi) return;
+        if (!Array.isArray(sonuc.data) || !Number.isSafeInteger(sonuc.total)) throw new Error('Fiyat geçmişi eksiksiz alınamadı.');
+        gorunenKayitlar = sonuc.data;
+        kayitlarYukleniyor = false;
+        kayitlariGoster();
+        document.getElementById('sayfaBilgisi').textContent = `${sonuc.total} kayıt · Sayfa ${sayfa}`;
+        document.getElementById('onceki').disabled = sayfa <= 1;
+        document.getElementById('sonraki').disabled = sayfa * 20 >= sonuc.total;
+      } catch (err) {
+        if (istekSirasi !== yuklemeSirasi) return;
+        kayitlarYukleniyor = false;
+        gecmisHatasiVar = true;
+        tbody.innerHTML = `<tr><td colspan="7" class="text-danger">${guvenliMetin(err.message)} <button type="button" id="gecmisTekrarDene" class="btn btn-light-custom btn-sm ms-2">Yeniden dene</button></td></tr>`;
+        document.getElementById('gecmisTekrarDene').addEventListener('click', gecmisiYukle);
+        document.getElementById('sayfaBilgisi').textContent = 'Kayıtlar alınamadı.';
+        document.getElementById('onceki').disabled = sayfa <= 1;
+      }
+    }
+    for (const id of ['magazaFiltresi','durumFiltresi','bolgeFiltresi']) {
+      document.getElementById(id).addEventListener('change', () => { sayfa = 1; gecmisiYukle(); });
+    }
+    document.getElementById('urunArama').addEventListener('input', kayitlariGoster);
+    document.getElementById('onceki').addEventListener('click', () => { if (sayfa > 1) { sayfa--; gecmisiYukle(); } });
+    document.getElementById('sonraki').addEventListener('click', () => { sayfa++; gecmisiYukle(); });
+    Promise.all([api.magazalar(), api.bolgeler()]).then(([magazalar, bolgeler]) => {
+      for (const magaza of magazalar) document.getElementById('magazaFiltresi').add(new Option(magaza.store_name, magaza.id));
+      for (const bolge of bolgeler) document.getElementById('bolgeFiltresi').add(new Option(bolge.bolge_adi || [bolge.sehir, bolge.ilce].filter(Boolean).join(' / '), bolge.id));
+    }).catch(hata => {
+      const uyari = document.createElement('p');
+      uyari.className = 'text-danger small mt-2 mb-0';
+      uyari.setAttribute('role', 'status');
+      uyari.textContent = `Mağaza veya bölge filtreleri alınamadı: ${hata.message}`;
+      document.querySelector('.katki-filtreler').append(uyari);
+    });
+    gecmisiYukle();
+  </script>
+</body>
+</html>

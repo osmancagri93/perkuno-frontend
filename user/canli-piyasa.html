@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Perkuno · Güncel fiyatlar</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../js/pulse-tasarim.css" rel="stylesheet">
+  <style>
+    .piyasa-seridi{background:#edf2ff;border:1px solid #dce6ff;border-radius:9px;color:#2455e8;font-size:.79rem;font-weight:600;padding:11px 15px;margin-bottom:16px}
+    .piyasa-vitrin{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.9fr);gap:16px;margin-bottom:16px}
+    .piyasa-vitrin > *{min-width:0}
+    .piyasa-nabiz{min-height:265px;display:flex;flex-direction:column}
+    .piyasa-nabiz .fiyat{font-size:clamp(2rem,3.2vw,3rem);line-height:1.1;font-weight:800;letter-spacing:-.05em;margin:14px 0 4px}
+    .piyasa-nabiz .urun{font-weight:700;font-size:.95rem}
+    .piyasa-nabiz .kaynak{color:#5f6d7c;font-size:.82rem;margin-top:auto;padding-top:16px;border-top:1px solid #e3e8f0}
+    .piyasa-kapsam{display:grid;gap:12px;margin:18px 0 0}
+    .piyasa-kapsam div{display:flex;align-items:start;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #e3e8f0;font-size:.82rem}
+    .piyasa-kapsam strong{text-align:right}
+    .piyasa-kapsam dt{color:#5f6d7c;font-weight:500}
+    .piyasa-kapsam dd{margin:0;font-weight:700;text-align:right}
+    .piyasa-tablo th{font-size:.74rem;color:#5f6d7c;background:#f6f8fb;white-space:nowrap}
+    .piyasa-tablo td{font-size:.82rem;vertical-align:middle}
+    .piyasa-kapsam-notu{font-size:.74rem;color:#5f6d7c}
+    .piyasa-mobil-arama{display:none}
+    @media(max-width:780px){.piyasa-vitrin{grid-template-columns:1fr}.piyasa-nabiz{min-height:0}}
+    @media(max-width:767px){.piyasa-filtre{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}.piyasa-filtre .piyasa-ikincil{display:none}.piyasa-filtre.aramaya-acik .piyasa-ikincil{display:block}.piyasa-mobil-arama{display:inline-flex;margin-top:10px}.piyasa-filtre label{font-size:.8rem}}
+    @media(max-width:480px){.piyasa-vitrin .pulse-kart{padding:18px}.piyasa-tablo td,.piyasa-tablo th{font-size:.75rem}}
+  </style>
+  <link href="../js/canli-piyasa-tasarim.css" rel="stylesheet">
+</head>
+<body class="pulse-sayfa" data-pulse-rol="kullanici">
+  <main class="pulse-icerik container-fluid py-4">
+    <header class="piyasa-baslik">
+      <div class="piyasa-kimlik-satiri"><span class="perkuno-sayfa-kimligi">PERKUNO / CANLI PİYASA</span><span class="piyasa-guncellik">TRY · Yalnız onaylı gözlemler</span></div>
+      <h1><span class="piyasa-masaustu-baslik">Yerel ekonomi, net görünüm.</span><span class="piyasa-mobil-baslik">Yerel piyasanız.</span></h1>
+      <p>Bölgesel fiyat bilgisi. Tahmin yerine kaynağı belli gözlem.</p>
+    </header>
+    <form id="piyasaFiltreFormu" class="piyasa-filtreler" role="search">
+      <span class="piyasa-sabit-filtre" aria-label="Ülke: Türkiye">Türkiye</span>
+      <label class="visually-hidden" for="bolge">Bölge</label>
+      <select id="bolge" class="form-select" required><option value="">Bölge seçin</option></select>
+      <label class="visually-hidden" for="kategori">Kategori</label>
+      <select id="kategori" class="form-select piyasa-ikincil"><option value="">Tüm kategoriler</option></select>
+      <label class="visually-hidden" for="arama">Ürün adı</label>
+      <input id="arama" class="form-control piyasa-ikincil" type="search" maxlength="100" placeholder="Ürün ara">
+      <button class="btn btn-primary piyasa-ikincil" type="submit">Fiyatları göster</button>
+      <button id="piyasaAramayiAc" class="btn btn-outline-primary piyasa-mobil-arama" type="button" aria-expanded="false">Filtreleri aç</button>
+    </form>
+    <div class="piyasa-seridi" role="note"><strong>ONAYLI GÖZLEMLER</strong> Bu tutarlar anlık kasa akışı değildir. Mağaza fiyatı gözlem tarihinden sonra değişmiş olabilir.</div>
+    <div class="piyasa-metrikler">
+      <section class="pulse-kart"><span>Seçili bölge</span><strong id="bolgeOzeti">Bölge seçilmedi</strong><small>Görünüm için bölgenizi seçin</small></section>
+      <section class="pulse-kart"><span>Katalog ürünü</span><strong id="urunSayisi">—</strong><small>Aramayla eşleşen ürünler</small></section>
+      <section class="pulse-kart"><span>Onaylı fiyatı olan</span><strong id="onayliSayisi">—</strong><small>Bu katalog sayfasında</small></section>
+      <section class="pulse-kart"><span>Son gözlem</span><strong id="sonGozlem">—</strong><small>Bu katalog sayfasında</small></section>
+    </div>
+    <div class="piyasa-vitrin">
+      <section class="pulse-kart piyasa-nabiz" aria-labelledby="nabizBaslik">
+        <div class="piyasa-kart-ust"><h2 id="nabizBaslik">Fiyat odağı</h2><span>BU SAYFADAKİ SON ONAYLI GÖZLEM</span></div>
+        <div id="nabizFiyati" class="fiyat">Bölge seçin</div>
+        <div id="nabizUrunu" class="urun">Bu katalog sayfasındaki son onaylı ürün burada görünür.</div>
+        <div class="piyasa-grafik-bos"><div class="piyasa-grafik-cizgileri" aria-hidden="true"></div><p>Tarihsel fiyat grafiği için aynı ürüne ait geçmiş gözlemler henüz sunulmuyor.</p></div>
+        <div id="nabizKaynagi" class="kaynak">Gerçek fiyat, mağaza ve gözlem tarihi yalnız onaylı kayıt varsa gösterilir.</div>
+      </section>
+      <section class="pulse-kart piyasa-cevre" aria-labelledby="kapsamBaslik">
+        <div class="piyasa-kart-ust"><h2 id="kapsamBaslik">Bölgenizde</h2><span id="kapsamBolge">—</span></div>
+        <p>Seçtiğiniz katalog sayfasındaki onaylı fiyat durumunu inceleyin.</p>
+        <div class="piyasa-cevre-kartlari"><div><span>Onaylı fiyat</span><strong id="kapsamOnayli">—</strong></div><div><span>Fiyat bekleyen</span><strong id="kapsamEksik">—</strong></div></div>
+        <p class="piyasa-kapsam-notu">Bu değerler yalnız listelenen ürünlere aittir; piyasa endeksi veya indirim oranı değildir.</p>
+        <a href="urunler.html" class="btn btn-outline-primary btn-sm">Kataloğu incele</a>
+      </section>
+    </div>
+    <section class="pulse-kart piyasa-izleme" aria-labelledby="piyasaBaslik">
+      <div class="piyasa-bolum-baslik"><h2 id="piyasaBaslik">Piyasa izleme</h2><a href="urunler.html">Tüm ürünler <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+      <p class="piyasa-kapsam-notu">Listelenen ürünler için seçili bölgedeki son onaylı kayıt gösterilir.</p>
+      <div id="durum" role="status" aria-live="polite" class="small text-secondary mb-2">Önce bölge seçin.</div>
+      <div class="table-responsive"><table class="table align-middle piyasa-tablo"><thead><tr><th>Ürün</th><th>Mağaza</th><th>Güncel fiyat</th><th>Gözlem tarihi</th><th>Kaynak</th><th></th></tr></thead><tbody id="fiyatTablosu"></tbody></table></div>
+      <div class="piyasa-sayfalama"><button id="onceki" type="button" class="btn btn-outline-primary" disabled>Önceki</button><span id="sayfaDurumu" class="small text-secondary"></span><button id="sonraki" type="button" class="btn btn-outline-primary" disabled>Sonraki</button></div>
+    </section>
+    <div class="piyasa-yontem"><span>Onaylı: yönetici incelemesinden geçmiş fiyat</span><span>İncelemede: piyasa listesinde gösterilmez</span><a href="../help.html">Veri kaynakları ve yöntem</a></div>
+    <aside class="perkuno-veri-notu piyasa-kaynak"><h2>Kaynağı izlenebilir.</h2><p id="kaynakOzeti">Bir bölge seçin; onaylı son ürün, mağaza ve gözlem tarihini burada görün.</p><p>Bekleyen ve reddedilen girişler piyasa fiyatına karışmaz. Kullanıcı kimliği ile özel kanıt fotoğrafı paylaşılmaz.</p><a href="price-entry.html" class="btn btn-light">Yeni fiyat bildir</a></aside>
+  </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/pulse-kabuk.js"></script>
+  <script>
+    requireAuth();
+    let sayfa = 1;
+    let yuklemeSirasi = 0;
+    const bolgeAlani = document.getElementById('bolge');
+    const kategoriAlani = document.getElementById('kategori');
+    const aramaAlani = document.getElementById('arama');
+    const durum = document.getElementById('durum');
+    function bolgeTercihiniGuncelle() {
+      if (window.PerkunoBolge?.sec) window.PerkunoBolge.sec(
+        bolgeAlani.value, bolgeAlani.value ? bolgeAlani.selectedOptions[0]?.textContent || '' : '');
+    }
+    function tarihYaz(deger) {
+      if (!deger) return '—';
+      const tarih = new Date(deger);
+      return Number.isNaN(tarih.getTime()) ? '—' : tarih.toLocaleDateString('tr-TR');
+    }
+    function paraYaz(deger) {
+      const sayi = Number(deger);
+      return Number.isFinite(sayi) ? sayi.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL' : '—';
+    }
+    function hucreEkle(satir, metin) {
+      const hucre = document.createElement('td'); hucre.textContent = metin; satir.append(hucre); return hucre;
+    }
+    function urunSatiri(urun) {
+      const satir = document.createElement('tr');
+      const urunHucresi = hucreEkle(satir, urun.name || '—');
+      if (urun.unit_size) {
+        const paket = document.createElement('small');
+        paket.className = 'd-block text-secondary';
+        paket.textContent = urun.unit_size;
+        urunHucresi.append(paket);
+      }
+      hucreEkle(satir, urun.guncel_fiyat?.store_name || '—');
+      hucreEkle(satir, urun.guncel_fiyat ? paraYaz(urun.guncel_fiyat.fiyat) : 'Onaylı fiyat yok');
+      hucreEkle(satir, tarihYaz(urun.guncel_fiyat?.entry_date));
+      hucreEkle(satir, urun.guncel_fiyat ? 'Yönetici onaylı' : '—');
+      const baglantiHucresi = document.createElement('td');
+      const baglanti = document.createElement('a');
+      baglanti.className = 'btn btn-outline-primary btn-sm'; baglanti.textContent = 'İncele';
+      baglanti.href = 'urun-detay.html?' + new URLSearchParams({ id: urun.id, region_id: bolgeAlani.value });
+      baglantiHucresi.append(baglanti); satir.append(baglantiHucresi);
+      return satir;
+    }
+    async function fiyatlariYukle() {
+      const sira = ++yuklemeSirasi;
+      if (!bolgeAlani.value) { durum.textContent = 'Önce bölge seçin.'; return; }
+      durum.textContent = 'Fiyatlar yükleniyor...';
+      const tablo = document.getElementById('fiyatTablosu');
+      tablo.replaceChildren();
+      document.getElementById('bolgeOzeti').textContent = bolgeAlani.selectedOptions[0]?.textContent || '—';
+      for (const id of ['urunSayisi', 'onayliSayisi', 'sonGozlem', 'kapsamOnayli', 'kapsamEksik']) {
+        document.getElementById(id).textContent = '—';
+      }
+      document.getElementById('nabizFiyati').textContent = 'Yükleniyor…';
+      document.getElementById('nabizUrunu').textContent = 'Seçili bölgenin onaylı gözlemleri aranıyor.';
+      document.getElementById('nabizKaynagi').textContent = '';
+      document.getElementById('kaynakOzeti').textContent = 'Seçili bölgenin kaynak bilgisi yükleniyor.';
+      document.getElementById('kapsamBolge').textContent = bolgeAlani.selectedOptions[0]?.textContent || '—';
+      document.getElementById('sayfaDurumu').textContent = '';
+      document.getElementById('onceki').disabled = true;
+      document.getElementById('sonraki').disabled = true;
+      try {
+        const filtreler = { page: sayfa, region_id: bolgeAlani.value };
+        if (kategoriAlani.value) filtreler.category_id = kategoriAlani.value;
+        if (aramaAlani.value.trim()) filtreler.q = aramaAlani.value.trim();
+        const sonuc = await api.katalogUrunleri(filtreler);
+        if (sira !== yuklemeSirasi) return;
+        const veriler = Array.isArray(sonuc.data) ? sonuc.data : [];
+        tablo.replaceChildren(...veriler.map(urunSatiri));
+        if (!veriler.length) {
+          const satir = document.createElement('tr'); const hucre = document.createElement('td');
+          hucre.colSpan = 6; hucre.textContent = 'Bu aramada ürün bulunamadı.'; satir.append(hucre); tablo.append(satir);
+        }
+        document.getElementById('bolgeOzeti').textContent = bolgeAlani.selectedOptions[0]?.textContent || '—';
+        document.getElementById('urunSayisi').textContent = String(sonuc.total ?? veriler.length);
+        const fiyatliUrunler = veriler.filter(urun => urun.guncel_fiyat);
+        const sonFiyat = fiyatliUrunler.sort((ilk, son) => String(son.guncel_fiyat.entry_date || '').localeCompare(String(ilk.guncel_fiyat.entry_date || '')))[0];
+        document.getElementById('onayliSayisi').textContent = String(fiyatliUrunler.length);
+        document.getElementById('sonGozlem').textContent = sonFiyat ? tarihYaz(sonFiyat.guncel_fiyat.entry_date) : '—';
+        document.getElementById('nabizFiyati').textContent = sonFiyat ? paraYaz(sonFiyat.guncel_fiyat.fiyat) : 'Onaylı fiyat yok';
+        document.getElementById('nabizUrunu').textContent = sonFiyat ? sonFiyat.name : 'Bu katalog sayfasında onaylı fiyat bulunamadı.';
+        document.getElementById('nabizKaynagi').textContent = sonFiyat
+          ? `${sonFiyat.guncel_fiyat.store_name || 'Mağaza'} · ${bolgeAlani.selectedOptions[0]?.textContent || 'Bölge'} · ${tarihYaz(sonFiyat.guncel_fiyat.entry_date)} · Yönetici onaylı`
+          : 'Bölgedeki diğer katalog sayfalarını inceleyebilir veya yeni bir fiyat bildirebilirsiniz.';
+        document.getElementById('kaynakOzeti').textContent = sonFiyat
+          ? `${sonFiyat.name} · ${sonFiyat.guncel_fiyat.store_name || 'Mağaza'} · ${bolgeAlani.selectedOptions[0]?.textContent || 'Bölge'} · ${tarihYaz(sonFiyat.guncel_fiyat.entry_date)} · Yönetici onaylı`
+          : 'Bu katalog sayfasında onaylı gözlem bulunamadı. Diğer ürünleri inceleyebilir veya yeni fiyat bildirebilirsiniz.';
+        document.getElementById('kapsamBolge').textContent = bolgeAlani.selectedOptions[0]?.textContent || '—';
+        document.getElementById('kapsamOnayli').textContent = String(fiyatliUrunler.length);
+        document.getElementById('kapsamEksik').textContent = String(veriler.length - fiyatliUrunler.length);
+        document.getElementById('sayfaDurumu').textContent = `Sayfa ${sayfa}`;
+        document.getElementById('onceki').disabled = sayfa <= 1;
+        document.getElementById('sonraki').disabled = sayfa * sonuc.limit >= sonuc.total;
+        durum.textContent = veriler.length ? 'Katalog ve varsa onaylı fiyatlar listelendi.' : 'Bu aramada ürün bulunamadı.';
+      } catch (hata) {
+        if (sira === yuklemeSirasi) {
+          durum.textContent = hata.message;
+          document.getElementById('nabizFiyati').textContent = 'Fiyatlar alınamadı';
+          document.getElementById('nabizUrunu').textContent = 'Bu bölgenin fiyatlarını tekrar deneyin.';
+          document.getElementById('kaynakOzeti').textContent = 'Onaylı kaynak bilgisi alınamadı.';
+        }
+      }
+    }
+    document.getElementById('piyasaAramayiAc').addEventListener('click', () => {
+      const acik = document.getElementById('piyasaFiltreFormu').classList.toggle('aramaya-acik');
+      const dugme = document.getElementById('piyasaAramayiAc');
+      dugme.setAttribute('aria-expanded', String(acik));
+      dugme.textContent = acik ? 'Filtreleri kapat' : 'Filtreleri aç';
+    });
+    bolgeAlani.addEventListener('change', () => {
+      bolgeTercihiniGuncelle();
+      if (bolgeAlani.value) { sayfa = 1; fiyatlariYukle(); return; }
+      yuklemeSirasi++;
+      document.getElementById('fiyatTablosu').replaceChildren();
+      document.getElementById('bolgeOzeti').textContent = 'Bölge seçilmedi';
+      document.getElementById('urunSayisi').textContent = '—';
+      document.getElementById('onayliSayisi').textContent = '—';
+      document.getElementById('sonGozlem').textContent = '—';
+      document.getElementById('nabizFiyati').textContent = 'Bölge seçin';
+      document.getElementById('nabizUrunu').textContent = 'Bu katalog sayfasındaki son onaylı ürün burada görünür.';
+      document.getElementById('nabizKaynagi').textContent = 'Gerçek fiyat, mağaza ve gözlem tarihi yalnız onaylı kayıt varsa gösterilir.';
+      document.getElementById('kaynakOzeti').textContent = 'Bir bölge seçin; onaylı son ürün, mağaza ve gözlem tarihini burada görün.';
+      document.getElementById('kapsamBolge').textContent = '—';
+      document.getElementById('kapsamOnayli').textContent = '—';
+      document.getElementById('kapsamEksik').textContent = '—';
+      document.getElementById('sayfaDurumu').textContent = '';
+      document.getElementById('onceki').disabled = true;
+      document.getElementById('sonraki').disabled = true;
+      durum.textContent = 'Önce bölge seçin.';
+    });
+    document.getElementById('piyasaFiltreFormu').addEventListener('submit', olay => { olay.preventDefault(); sayfa = 1; fiyatlariYukle(); });
+    kategoriAlani.addEventListener('change', () => { if (bolgeAlani.value) { sayfa = 1; fiyatlariYukle(); } });
+    document.getElementById('onceki').addEventListener('click', () => { if (sayfa > 1) { sayfa--; fiyatlariYukle(); } });
+    document.getElementById('sonraki').addEventListener('click', () => { sayfa++; fiyatlariYukle(); });
+    api.bolgeler().then(bolgeler => {
+      for (const bolge of bolgeler) bolgeAlani.add(new Option(bolge.bolge_adi || [bolge.sehir, bolge.ilce].filter(Boolean).join(' / '), String(bolge.id)));
+      const urlBolge = new URLSearchParams(location.search).get('region_id');
+      const kayitliBolge = window.PerkunoBolge?.oku?.()?.id || '';
+      const secilecekBolge = [urlBolge, kayitliBolge].find(id => id && bolgeler.some(bolge => String(bolge.id) === id));
+      if (secilecekBolge) {
+        bolgeAlani.value = secilecekBolge;
+        bolgeTercihiniGuncelle();
+        fiyatlariYukle();
+      } else if (kayitliBolge) bolgeTercihiniGuncelle();
+    }).catch(hata => { durum.textContent = hata.message; });
+    api.urunKategorileri().then(kategoriler => {
+      for (const kategori of kategoriler) kategoriAlani.add(new Option(kategori.name, String(kategori.id)));
+    }).catch(() => { kategoriAlani.disabled = true; });
+  </script>
+</body>
+</html>

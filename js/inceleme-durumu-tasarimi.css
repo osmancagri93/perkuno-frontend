@@ -1,0 +1,41 @@
+/* Web/08 katkı yaşam döngüsünün gerçek inceleme durumlarına uyarlanmış ekranı. */
+body.perkuno-inceleme-durumu .inceleme-baslik { margin-bottom:20px; }
+body.perkuno-inceleme-durumu .inceleme-baslik h1 { margin:0 0 12px; color:#18232d; font-size:clamp(30px,2.7vw,36px); font-weight:800; letter-spacing:-.035em; }
+body.perkuno-inceleme-durumu .inceleme-baslik p { margin:0 0 16px; color:#66768a; font-size:14px; }
+body.perkuno-inceleme-durumu .inceleme-eylemler { display:flex; flex-wrap:wrap; gap:10px; }
+body.perkuno-inceleme-durumu .inceleme-eylemler .btn { min-height:42px; border:1px solid #dfe6ef; background:#fff; color:#18232d; font-size:12px; }
+body.perkuno-inceleme-durumu .inceleme-eylemler .btn-primary { border-color:#2455e8; background:#2455e8; color:#fff; }
+body.perkuno-inceleme-durumu .inceleme-kapsam { margin:0 0 10px; color:#66768a; font-size:11px; }
+body.perkuno-inceleme-durumu .inceleme-ozet { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-bottom:20px; }
+body.perkuno-inceleme-durumu .inceleme-ozet .pulse-kart { display:flex; flex-direction:column; min-height:126px; padding:20px; }
+body.perkuno-inceleme-durumu .inceleme-ozet span { color:#66768a; font-size:12px; }
+body.perkuno-inceleme-durumu .inceleme-ozet strong { margin:6px 0 2px; color:#18232d; font-size:30px; font-weight:800; }
+body.perkuno-inceleme-durumu .inceleme-ozet small { color:#748397; font-size:11px; }
+body.perkuno-inceleme-durumu .inceleme-kayitlar { padding:24px; }
+body.perkuno-inceleme-durumu .inceleme-kayitlar h2 { margin:0 0 14px; color:#18232d; font-size:19px; font-weight:800; }
+body.perkuno-inceleme-durumu .status-item { margin:0; padding:13px 0; border:0; border-bottom:1px solid #e3e8f0; border-radius:0; }
+body.perkuno-inceleme-durumu .status-item:last-child { border-bottom:0; }
+body.perkuno-inceleme-durumu .inceleme-satir { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(90px,.6fr) minmax(80px,.6fr) minmax(95px,.6fr); align-items:center; gap:12px; }
+body.perkuno-inceleme-durumu .inceleme-urun { display:flex; flex-direction:column; gap:3px; min-width:0; }
+body.perkuno-inceleme-durumu .inceleme-urun strong { overflow:hidden; color:#18232d; font-size:12px; font-weight:700; text-overflow:ellipsis; }
+body.perkuno-inceleme-durumu .inceleme-urun small,
+body.perkuno-inceleme-durumu .inceleme-satir time { color:#66768a; font-size:11px; }
+body.perkuno-inceleme-durumu .inceleme-red-gerekcesi { color:#a33434 !important; line-height:1.4; overflow-wrap:anywhere; }
+body.perkuno-inceleme-durumu .inceleme-satir .tag { width:max-content; font-size:11px; }
+body.perkuno-inceleme-durumu .inceleme-odul { color:#596b7f; font-size:11px; text-align:right; }
+body.perkuno-inceleme-durumu .inceleme-notu { margin-top:6px; color:#66768a; font-size:11px; }
+body.perkuno-inceleme-durumu .inceleme-guven { margin-top:20px; padding:24px; border:1px solid #dce6ff; border-radius:13px; background:#eaf0ff; }
+body.perkuno-inceleme-durumu .inceleme-guven h2 { margin:0 0 12px; color:#2455e8; font-size:20px; font-weight:800; }
+body.perkuno-inceleme-durumu .inceleme-guven p { margin:0 0 14px; color:#66768a; font-size:13px; line-height:1.5; }
+body.perkuno-inceleme-durumu .inceleme-guven .btn { border:1px solid #dfe6ef; background:#fff; color:#18232d; font-size:12px; }
+@media(max-width:767px) {
+  body.perkuno-inceleme-durumu .inceleme-baslik h1 { margin-top:26px; font-size:30px; }
+  body.perkuno-inceleme-durumu .inceleme-eylemler { display:grid; gap:12px; }
+  body.perkuno-inceleme-durumu .inceleme-eylemler .btn { justify-content:flex-start; }
+  body.perkuno-inceleme-durumu .inceleme-ozet { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  body.perkuno-inceleme-durumu .inceleme-ozet .pulse-kart { min-height:145px; padding:20px; }
+  body.perkuno-inceleme-durumu .inceleme-kayitlar { padding:20px; }
+  body.perkuno-inceleme-durumu .inceleme-satir { grid-template-columns:1fr auto; gap:8px; }
+  body.perkuno-inceleme-durumu .inceleme-satir time { grid-column:1; }
+  body.perkuno-inceleme-durumu .inceleme-odul { grid-column:2; grid-row:2; }
+}

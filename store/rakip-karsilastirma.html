@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Perkuno · Rakip karşılaştırması</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>body{background:#f8fafc;color:#111827}.kart{background:white;border:1px solid #e5e7eb;border-radius:18px;padding:24px}.bilgi{color:#6b7280}</style>
+  <link rel="stylesheet" href="../js/pulse-tasarim.css">
+</head>
+<body class="pulse-sayfa" data-pulse-rol="magaza">
+  <main class="pulse-icerik container py-4">
+    <nav class="pulse-hizli-baglantilar d-flex gap-3 mb-3"><a href="magaza-paneli.html">Mağaza paneli</a><a href="piyasa.html">Piyasa</a><a href="urun-yonetimi.html">İzlenen ürünler</a></nav>
+    <div class="pulse-kart kart mb-4"><h1 class="pulse-sayfa-baslik h3">Rakip fiyat karşılaştırması</h1><p class="bilgi">Premium hesaplar, izledikleri ürünün aynı bölgedeki son onaylanan mağaza fiyatlarını görebilir.</p>
+      <form id="filtreFormu" class="row g-3 align-items-end">
+        <div class="col-md-5"><label for="urun" class="form-label">Ürün</label><select id="urun" class="form-select" required><option value="">Ürün seçiniz</option></select></div>
+        <div class="col-md-4"><label for="bolge" class="form-label">Bölge</label><select id="bolge" class="form-select" required><option value="">Bölge seçiniz</option></select></div>
+        <div class="col-md-3"><button class="btn btn-primary w-100">Karşılaştır</button></div>
+      </form>
+    </div>
+    <div class="pulse-kart kart"><div id="durum" role="status" class="bilgi mb-3">Ürün ve bölge seçiniz.</div>
+      <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Mağaza</th><th>Fiyat</th><th>Mağazanıza göre fark</th><th>Son kayıt</th></tr></thead><tbody id="rakipTablosu"></tbody></table></div>
+    </div>
+  </main>
+  <script src="../js/api.js"></script>
+  <script>
+    requireAuth();
+    const durum = document.getElementById('durum');
+    function para(deger) { return Number(deger).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL'; }
+    async function secimleriYukle() {
+      try {
+        const [urunler, bolgeler] = await Promise.all([api.magazaUrunleri(), api.bolgeler()]);
+        for (const kayit of urunler.filter(urun => urun.is_active)) {
+          document.getElementById('urun').add(new Option(kayit.products?.name || `Ürün ${kayit.product_id}`, kayit.product_id));
+        }
+        for (const bolge of bolgeler) document.getElementById('bolge').add(new Option(bolge.bolge_adi || [bolge.sehir, bolge.ilce].filter(Boolean).join(' / '), bolge.id));
+        if (!urunler.some(urun => urun.is_active)) durum.textContent = 'Önce ürün yönetiminden izlenecek ürün ekleyin.';
+      } catch (hata) { durum.textContent = hata.message; }
+    }
+    async function rakipleriYukle() {
+      durum.textContent = 'Fiyatlar yükleniyor...';
+      try {
+        const kayitlar = await api.storeCompetitor({ product_id: document.getElementById('urun').value, region_id: document.getElementById('bolge').value });
+        const tablo = document.getElementById('rakipTablosu'); tablo.replaceChildren();
+        for (const kayit of kayitlar) {
+          const satir = document.createElement('tr');
+          if (kayit.is_self) satir.className = 'table-primary';
+          for (const deger of [kayit.store_name + (kayit.is_self ? ' (Mağazanız)' : ''), para(kayit.price),
+            kayit.price_diff == null ? 'Mağazanızın onaylı fiyatı yok' : (kayit.price_diff > 0 ? '+' : '') + para(kayit.price_diff), kayit.entry_date]) {
+            const hucre = document.createElement('td'); hucre.textContent = deger ?? '-'; satir.append(hucre);
+          }
+          tablo.append(satir);
+        }
+        durum.textContent = kayitlar.length ? `${kayitlar.length} mağaza fiyatı karşılaştırılıyor.` : 'Bu ürün ve bölgede onaylı fiyat bulunmuyor.';
+      } catch (hata) { durum.textContent = hata.message; }
+    }
+    document.getElementById('filtreFormu').addEventListener('submit', olay => { olay.preventDefault(); rakipleriYukle(); });
+    secimleriYukle();
+  </script>
+  <script src="../js/pulse-kabuk.js"></script>
+</body>
+</html>

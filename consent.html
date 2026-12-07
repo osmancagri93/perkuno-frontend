@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perkuno - Kayıt Belgeleri</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body { min-height:100vh; background:#f8fafc; font-family:Segoe UI,Tahoma,sans-serif; color:#18232d; }
+    .consent-wrap { max-width:720px; margin:auto; padding:48px 16px; }
+    .consent-card { background:#fff; border:1px solid #e5e7eb; border-radius:24px; padding:clamp(24px,5vw,44px); box-shadow:0 18px 45px rgba(17,24,39,.08); }
+    .consent-card h1 { font-size:clamp(1.7rem,4vw,2.3rem); font-weight:800; }
+    .consent-card .form-check { padding:16px 16px 16px 42px; border:1px solid #e5e7eb; border-radius:14px; margin:0 0 12px; }
+    .consent-card .form-check-input { margin-left:-24px; }
+    .consent-card a { color:#1d4ed8; }
+  </style>
+  <link rel="stylesheet" href="js/pulse-tasarim.css" />
+</head>
+<body class="pulse-ziyaretci">
+  <main class="consent-wrap">
+    <div class="consent-card">
+      <a href="index.html" aria-label="Perkuno ana sayfa"><img src="assets/perkuno-logosu.png" width="168" height="56" alt="Perkuno by 2BS" /></a>
+      <h1 class="mt-4">Devam etmeden önce belgeleri inceleyin</h1>
+      <p class="text-secondary mb-4">Perkuno hesabınızı ilk kez kullanırken aşağıdaki belgeleri ayrı ayrı işaretleyin. Belgeleri bağlantılardan açıp okuyabilirsiniz.</p>
+      <div id="consentError" class="alert alert-danger" role="alert" hidden></div>
+      <form id="consentForm" hidden>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="agreementCheck" required />
+          <label class="form-check-label" for="agreementCheck"><a href="terms.html" target="_blank" rel="noopener noreferrer">Kullanıcı Sözleşmesi</a>'ni okudum ve kabul ediyorum.</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="privacyCheck" required />
+          <label class="form-check-label" for="privacyCheck"><a href="privacy.html" target="_blank" rel="noopener noreferrer">Gizlilik Politikası</a>'nı okudum ve kabul ediyorum.</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="kvkkCheck" required />
+          <label class="form-check-label" for="kvkkCheck"><a href="privacy.html#kvkk" target="_blank" rel="noopener noreferrer">KVKK Aydınlatma Metni</a>'ni okudum.</label>
+        </div>
+        <p id="consentVersion" class="small text-secondary mt-3"></p>
+        <button id="consentSubmit" type="submit" class="btn btn-primary w-100 mt-3">Onayla ve devam et</button>
+      </form>
+      <button id="consentCancel" type="button" class="btn btn-link mt-3 p-0">Çıkış yap</button>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script>
+    const form = document.getElementById('consentForm');
+    const errorBox = document.getElementById('consentError');
+    const submitButton = document.getElementById('consentSubmit');
+
+    function hataGoster(mesaj) {
+      errorBox.textContent = mesaj;
+      errorBox.hidden = false;
+    }
+
+    async function paneleGec() {
+      const profil = await api.me();
+      Auth.set(Auth.getToken(), Auth.getRefreshToken(), {
+        ...Auth.getUser(), email: profil.email || Auth.getUser()?.email,
+        ad: profil.ad, soyad: profil.soyad, roles: profil.roles || [],
+      });
+      const hedef = guvenliDonusAdresi(sessionStorage.getItem('2bs_oauth_next')) || 'panel-select.html';
+      sessionStorage.removeItem('2bs_oauth_next');
+      location.replace(hedef);
+    }
+
+    async function baslat() {
+      if (!Auth.isLoggedIn()) { location.replace('login.html'); return; }
+      try {
+        const durum = await api.consentStatus();
+        if (!durum.enabled || !durum.required) { await paneleGec(); return; }
+        document.getElementById('consentVersion').textContent = durum.consent_version
+          ? `Belge sürümü: ${durum.consent_version}` : '';
+        form.hidden = false;
+      } catch (hata) {
+        hataGoster(hata.message || 'Belgeler yüklenemedi. Sayfayı yenileyin.');
+      }
+    }
+
+    form.addEventListener('submit', async olay => {
+      olay.preventDefault();
+      errorBox.hidden = true;
+      const consent = {
+        user_agreement: document.getElementById('agreementCheck').checked,
+        privacy_policy: document.getElementById('privacyCheck').checked,
+        kvkk_notice_read: document.getElementById('kvkkCheck').checked,
+      };
+      if (!Object.values(consent).every(Boolean)) {
+        hataGoster('Devam etmek için üç belgeyi de işaretlemelisiniz.');
+        return;
+      }
+      submitButton.disabled = true;
+      submitButton.textContent = 'Kaydediliyor…';
+      try {
+        await api.acceptConsent(consent);
+        await paneleGec();
+      } catch (hata) {
+        hataGoster(hata.message || 'Onay kaydedilemedi. Tekrar deneyin.');
+        submitButton.disabled = false;
+        submitButton.textContent = 'Onayla ve devam et';
+      }
+    });
+
+    document.getElementById('consentCancel').addEventListener('click', () => {
+      Auth.clear();
+      location.replace('login.html');
+    });
+    baslat();
+  </script>
+</body>
+</html>

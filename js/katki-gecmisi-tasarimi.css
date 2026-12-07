@@ -1,0 +1,67 @@
+/* Web/08 Contributor dashboard: gerçek fiyat kayıtlarıyla çalışan katkı görünümü. */
+body.perkuno-katki-gecmisi .katki-sayfa-baslik { margin:0 0 22px; }
+body.perkuno-katki-gecmisi .katki-sayfa-baslik h1 { margin:0 0 14px; color:#18232d; font-size:clamp(30px,2.7vw,36px); font-weight:800; letter-spacing:-.035em; line-height:1.18; }
+body.perkuno-katki-gecmisi .katki-sayfa-baslik p { margin:0 0 16px; color:#66768a; font-size:14px; }
+body.perkuno-katki-gecmisi .katki-eylemler { display:flex; flex-wrap:wrap; gap:10px; }
+body.perkuno-katki-gecmisi .katki-eylemler .btn { min-height:42px; padding:9px 18px; border:1px solid #dfe6ef; background:#fff; color:#18232d; font-size:12px; }
+body.perkuno-katki-gecmisi .katki-eylemler .btn-primary { background:#2455e8; border-color:#2455e8; color:#fff; }
+body.perkuno-katki-gecmisi .katki-ozet-kartlari { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin-bottom:20px; }
+body.perkuno-katki-gecmisi .katki-ozet-kartlari .pulse-kart { display:flex; flex-direction:column; min-height:130px; padding:20px; }
+body.perkuno-katki-gecmisi .katki-ozet-kartlari span { color:#66768a; font-size:12px; }
+body.perkuno-katki-gecmisi .katki-ozet-kartlari strong { margin:7px 0 3px; color:#18232d; font-size:clamp(24px,2.2vw,31px); font-weight:800; white-space:nowrap; }
+body.perkuno-katki-gecmisi .katki-ozet-kartlari small { color:#748397; font-size:11px; }
+body.perkuno-katki-gecmisi .katki-secenekleri { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:18px; margin-bottom:20px; }
+body.perkuno-katki-gecmisi .katki-secenekleri .pulse-kart { display:flex; flex-direction:column; align-items:flex-start; min-height:260px; padding:24px; }
+body.perkuno-katki-gecmisi .katki-kart-etiketi { color:#2455e8; font-size:10px; font-weight:800; }
+body.perkuno-katki-gecmisi .katki-kart-etiketi.mor { color:#7549db; }
+body.perkuno-katki-gecmisi .katki-secenekleri h2 { margin:18px 0 10px; color:#18232d; font-size:22px; font-weight:800; letter-spacing:-.025em; }
+body.perkuno-katki-gecmisi .katki-secenekleri p { margin:0 0 12px; color:#66768a; font-size:13px; line-height:1.55; }
+body.perkuno-katki-gecmisi .katki-secenekleri strong { color:#157650; font-size:11px; font-weight:700; }
+body.perkuno-katki-gecmisi .katki-secenekleri .btn { margin-top:auto; border:1px solid #dfe6ef; background:#fff; color:#18232d; font-size:12px; }
+body.perkuno-katki-gecmisi .katki-secenekleri .btn-primary { background:#2455e8; border-color:#2455e8; color:#fff; }
+body.perkuno-katki-gecmisi .katki-filtreler { margin-bottom:20px; padding:22px; }
+body.perkuno-katki-gecmisi .katki-filtreler h2 { margin:0 0 14px; font-size:16px; font-weight:800; }
+body.perkuno-katki-gecmisi .katki-filtre-izgara { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+body.perkuno-katki-gecmisi .katki-filtre-izgara label { display:block; color:#5f6d7c; font-size:11px; font-weight:700; }
+body.perkuno-katki-gecmisi .katki-filtre-izgara .form-select,
+body.perkuno-katki-gecmisi .katki-filtre-izgara .form-control { width:100%; min-height:42px; margin-top:6px; border:1px solid #dfe6ef; border-radius:8px; background:#fff; font-size:12px; }
+body.perkuno-katki-gecmisi .katki-kayitlar { padding:24px; }
+body.perkuno-katki-gecmisi .katki-kayit-baslik { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:14px; }
+body.perkuno-katki-gecmisi .katki-kayit-baslik h2 { margin:0; color:#18232d; font-size:19px; font-weight:800; }
+body.perkuno-katki-gecmisi .katki-kayit-baslik a { font-size:11px; text-decoration:none; }
+body.perkuno-katki-gecmisi .katki-kayitlar th { white-space:nowrap; background:#f4f6fa; }
+body.perkuno-katki-gecmisi .katki-kayitlar td { font-size:12px; }
+body.perkuno-katki-gecmisi .katki-red-gerekcesi { display:block; max-width:260px; margin-top:5px; color:#a33434; font-size:11px; line-height:1.4; overflow-wrap:anywhere; }
+body.perkuno-katki-gecmisi .katki-guven { margin-top:20px; padding:24px; border:1px solid #dce6ff; border-radius:13px; background:#eaf0ff; }
+body.perkuno-katki-gecmisi .katki-guven h2 { margin:0 0 12px; color:#18232d; font-size:21px; font-weight:800; }
+body.perkuno-katki-gecmisi .katki-guven p { margin:0 0 14px; color:#66768a; font-size:13px; line-height:1.5; }
+body.perkuno-katki-gecmisi .katki-guven .btn { border:1px solid #dfe6ef; background:#fff; color:#18232d; font-size:12px; }
+@media(max-width:1100px) {
+  body.perkuno-katki-gecmisi .katki-ozet-kartlari { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  body.perkuno-katki-gecmisi .katki-filtre-izgara { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:767px) {
+  body.perkuno-katki-gecmisi .katki-sayfa-baslik h1 { margin-top:26px; font-size:30px; }
+  body.perkuno-katki-gecmisi .katki-eylemler { display:grid; gap:16px; }
+  body.perkuno-katki-gecmisi .katki-eylemler .btn { justify-content:flex-start; min-height:44px; padding-inline:20px; }
+  body.perkuno-katki-gecmisi .katki-ozet-kartlari { gap:18px; }
+  body.perkuno-katki-gecmisi .katki-ozet-kartlari .pulse-kart { min-height:160px; padding:20px; }
+  body.perkuno-katki-gecmisi .katki-ozet-kartlari strong { font-size:26px; }
+  body.perkuno-katki-gecmisi .katki-secenekleri { grid-template-columns:1fr; }
+  body.perkuno-katki-gecmisi .katki-secenekleri .pulse-kart { min-height:0; padding:20px; }
+  body.perkuno-katki-gecmisi .katki-secenekleri .btn { margin-top:15px; }
+  body.perkuno-katki-gecmisi .katki-filtreler,
+  body.perkuno-katki-gecmisi .katki-kayitlar { padding:20px; }
+  body.perkuno-katki-gecmisi .katki-filtre-izgara { grid-template-columns:1fr; }
+  body.perkuno-katki-gecmisi .katki-kayit-baslik { align-items:flex-start; flex-direction:column; }
+  body.perkuno-katki-gecmisi .katki-kayitlar table,
+  body.perkuno-katki-gecmisi .katki-kayitlar tbody,
+  body.perkuno-katki-gecmisi .katki-kayitlar tr,
+  body.perkuno-katki-gecmisi .katki-kayitlar td { display:block; width:100%; }
+  body.perkuno-katki-gecmisi .katki-kayitlar thead { display:none; }
+  body.perkuno-katki-gecmisi .katki-kayitlar tbody tr { margin:0 0 12px; border:1px solid #dfe6ef; border-radius:10px; overflow:hidden; }
+  body.perkuno-katki-gecmisi .katki-kayitlar td { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:9px 12px; text-align:right; }
+  body.perkuno-katki-gecmisi .katki-kayitlar td::before { content:attr(data-label); color:#66768a; font-size:11px; font-weight:700; text-align:left; }
+  body.perkuno-katki-gecmisi .katki-kayitlar td[colspan] { display:block; text-align:center; }
+  body.perkuno-katki-gecmisi .katki-kayitlar td[colspan]::before { display:none; }
+}

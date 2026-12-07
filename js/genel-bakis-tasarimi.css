@@ -1,0 +1,154 @@
+/* Kaynak: Perkunı UI Code / Web / 02 Dashboard / 1440, 1024, 390.svg.
+   Örnek ekranlardaki tutarlar ve fiyat eğrisi canlı veriye dönüştürülmeden gösterilmez. */
+body.pulse-sayfa .perkuno-genel { max-width:1440px; }
+body.pulse-sayfa .genel-baslik { margin:0 0 18px; }
+body.pulse-sayfa .genel-ust-satir { margin:0 0 9px; }
+body.pulse-sayfa .genel-kimlik { color:#2455e8; font-size:11px; font-weight:600; letter-spacing:0; }
+body.pulse-sayfa .genel-veri-etiketi { color:#5f6d7c; font-size:11px; }
+body.pulse-sayfa .genel-baslik h1 {
+  margin:0 0 10px;
+  color:#18232d;
+  font-size:32px;
+  font-weight:600;
+  line-height:1.4;
+  letter-spacing:-.025em;
+}
+body.pulse-sayfa .genel-baslik p { color:#5f6d7c; font-size:14px; line-height:1.4; }
+
+body.pulse-sayfa .genel-ozet {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+  margin:0 0 20px;
+}
+body.pulse-sayfa .genel-ozet-kart {
+  min-height:120px;
+  padding:18px 20px;
+  border:1px solid #e3e8f0;
+  border-radius:14px;
+  box-shadow:none;
+}
+body.pulse-sayfa .genel-ozet-kart span { min-height:0; color:#5f6d7c; font-size:13px; font-weight:500; line-height:1.4; }
+body.pulse-sayfa .genel-ozet-kart strong {
+  margin:4px 0 5px;
+  color:#18232d;
+  font-size:30px;
+  font-weight:600;
+  line-height:1.25;
+  letter-spacing:-.03em;
+}
+body.pulse-sayfa .genel-ozet-kart small { color:#5f6d7c; font-size:12px; line-height:1.4; }
+
+body.pulse-sayfa .genel-katki {
+  min-height:228px;
+  margin:0 0 20px;
+  padding:24px;
+  border:1px solid #dfe6f4;
+  border-radius:14px;
+  background:#edf2ff;
+}
+body.pulse-sayfa .genel-katki h2 { margin:0 0 9px; color:#2455e8; font-size:22px; font-weight:600; line-height:1.4; }
+body.pulse-sayfa .genel-katki p { max-width:900px; margin:0 0 13px; color:#5f6d7c; font-size:14px; line-height:1.4; }
+body.pulse-sayfa .genel-eylemler { flex-direction:column; align-items:flex-start; gap:9px; }
+body.pulse-sayfa .genel-eylemler .btn { min-height:43px; padding:10px 16px; font-size:13px; font-weight:600; }
+
+body.pulse-sayfa .genel-orta {
+  grid-template-columns:minmax(0,1.8fr) minmax(260px,.9fr);
+  gap:20px;
+  align-items:start;
+  margin:0 0 20px;
+}
+body.pulse-sayfa .genel-piyasa,
+body.pulse-sayfa .genel-roller,
+body.pulse-sayfa .genel-urun-kart,
+body.pulse-sayfa .genel-ek-kart { border:1px solid #e3e8f0; border-radius:14px; box-shadow:none; }
+body.pulse-sayfa .genel-piyasa { min-height:450px; padding:24px; }
+body.pulse-sayfa .genel-yesil-etiket { padding:5px 9px; border-radius:6px; background:#eaf7f0; color:#157650; font-size:11px; font-weight:600; letter-spacing:0; }
+body.pulse-sayfa .genel-piyasa h2 { margin:11px 0 8px; color:#18232d; font-size:32px; font-weight:600; line-height:1.35; letter-spacing:-.025em; }
+body.pulse-sayfa .genel-piyasa p { margin:0 0 13px; color:#5f6d7c; font-size:14px; line-height:1.4; }
+body.pulse-sayfa .genel-mobil-piyasa-aciklama { display:none; }
+body.pulse-sayfa .genel-piyasa-satir { justify-content:flex-start; align-items:flex-end; gap:12px; margin:0 0 14px; }
+body.pulse-sayfa .genel-bolge-alani { min-width:185px; }
+body.pulse-sayfa .genel-bolge-alani label { color:#5f6d7c; font-size:11px; }
+body.pulse-sayfa .genel-bolge-alani select { min-height:40px; font-size:12px; }
+body.pulse-sayfa .genel-piyasa .btn { min-height:40px; padding:9px 16px; font-size:13px; font-weight:600; }
+body.pulse-sayfa .genel-piyasa-ornek { min-height:0; padding:11px 0; border-top:1px solid #e3e8f0; }
+body.pulse-sayfa .genel-piyasa-ornek > span { color:#5f6d7c; font-size:10px; }
+body.pulse-sayfa .genel-piyasa-ornek #piyasaDurumu { margin:0; color:#5f6d7c; }
+body.pulse-sayfa .genel-grafik-yeri {
+  display:grid;
+  min-height:120px;
+  place-items:center;
+  padding:15px;
+  border-top:1px solid #e3e8f0;
+  color:#718095;
+  font-size:12px;
+  line-height:1.5;
+  text-align:center;
+  background:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#e9eef5 28px,#e9eef5 29px);
+}
+body.pulse-sayfa .genel-grafik-yeri span { max-width:280px; padding:4px 8px; background:#fff; }
+body.pulse-sayfa .genel-roller { padding:24px; }
+body.pulse-sayfa .genel-roller h2 { margin:0 0 15px; color:#18232d; font-size:18px; font-weight:600; line-height:1.4; }
+body.pulse-sayfa .genel-roller li { color:#18232d; font-size:13px; }
+body.pulse-sayfa .genel-roller p { color:#5f6d7c; font-size:12px; }
+body.pulse-sayfa .genel-roller .btn { min-height:42px; padding:9px 14px; color:#18232d; border:1px solid #e3e8f0; background:#fff; font-size:13px; font-weight:600; }
+
+body.pulse-sayfa .genel-bolum-baslik { margin:0 0 15px; }
+body.pulse-sayfa .genel-bolum-baslik h2 { color:#18232d; font-size:18px; font-weight:600; }
+body.pulse-sayfa .genel-bolum-baslik a { font-size:12px; }
+body.pulse-sayfa .genel-urunler { margin:0 0 20px; }
+body.pulse-sayfa .genel-urun-izgara { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+body.pulse-sayfa .genel-urun-kart { min-height:220px; gap:8px; padding:20px; }
+body.pulse-sayfa .genel-urun-kart span { color:#5f6d7c; font-size:12px; font-weight:500; }
+body.pulse-sayfa .genel-urun-kart strong { color:#18232d; font-size:18px; font-weight:600; }
+body.pulse-sayfa .genel-urun-kart b { margin:3px 0; color:#18232d; font-size:30px; font-weight:600; }
+body.pulse-sayfa .genel-urun-kart .genel-urun-fiyatsiz { font-size:16px; line-height:1.35; letter-spacing:0; }
+body.pulse-sayfa .genel-urun-kart small { margin-top:auto; color:#5f6d7c; font-size:12px; }
+body.pulse-sayfa .genel-ekler { gap:20px; }
+body.pulse-sayfa .genel-ek-kart { min-height:160px; padding:20px; }
+body.pulse-sayfa .genel-ek-kart h2 { color:#18232d; font-size:16px; font-weight:600; }
+body.pulse-sayfa .genel-ek-kart p,
+body.pulse-sayfa .genel-ek-kart small,
+body.pulse-sayfa .genel-ek-kart > a { font-size:12px; }
+
+@media (min-width:768px) and (max-width:1199px) {
+  body.pulse-sayfa .genel-ozet { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  body.pulse-sayfa .genel-urun-izgara { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:767px) {
+  body.pulse-sayfa .perkuno-genel { display:flex; flex-direction:column; }
+  body.pulse-sayfa .perkuno-genel > * { min-width:0; width:100%; }
+  body.pulse-sayfa .genel-baslik { order:1; margin:0 0 17px; }
+  body.pulse-sayfa .genel-selam { margin:0 0 18px; color:#2455e8; font-size:11px; font-weight:600; letter-spacing:0; }
+  body.pulse-sayfa .genel-baslik h1 { margin:0; font-size:30px; font-weight:600; line-height:1.35; }
+  body.pulse-sayfa .genel-ozet { order:2; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 12px; margin:0 0 18px; padding:18px 20px; border:1px solid #dfe6f4; border-radius:14px; background:#edf2ff; }
+  body.pulse-sayfa .genel-ozet-kart { min-height:104px; padding:0; border:0; border-radius:0; background:transparent; }
+  body.pulse-sayfa .genel-ozet-kart span { min-height:0; color:#5f6d7c; font-size:12px; font-weight:500; }
+  body.pulse-sayfa .genel-ozet-kart strong { margin:9px 0 7px; font-size:30px; font-weight:600; }
+  body.pulse-sayfa .genel-ozet-kart small { font-size:11px; }
+  body.pulse-sayfa .genel-ozet-kart { overflow-wrap:anywhere; }
+  body.pulse-sayfa .genel-ozet-ikincil { display:none; }
+  body.pulse-sayfa .genel-ozet-eylem { display:block; grid-column:1/-1; min-height:44px; padding:10px 14px; border:1px solid #e3e8f0; border-radius:10px; background:#fff; color:#18232d; font-size:13px; font-weight:600; }
+  body.pulse-sayfa .genel-orta { display:contents; }
+  body.pulse-sayfa .genel-piyasa { display:flex; flex-direction:column; order:3; min-height:92px; margin:0 0 18px; padding:17px 20px; }
+  body.pulse-sayfa .genel-piyasa > .genel-yesil-etiket,
+  body.pulse-sayfa .genel-piyasa > h2,
+  body.pulse-sayfa .genel-piyasa-satir,
+  body.pulse-sayfa .genel-piyasa-ornek,
+  body.pulse-sayfa .genel-grafik-yeri { display:none; }
+  body.pulse-sayfa .genel-mobil-piyasa { display:block; order:0; color:#18232d; font-size:16px; font-weight:600; }
+  body.pulse-sayfa .genel-piyasa > .genel-masaustu-piyasa { display:none; }
+  body.pulse-sayfa .genel-piyasa > .genel-mobil-piyasa-aciklama { display:block; order:1; margin:6px 0 0; color:#5f6d7c; font-size:12px; line-height:1.4; }
+  body.pulse-sayfa .genel-katki { order:4; min-height:0; margin:0 0 20px; padding:20px; }
+  body.pulse-sayfa .genel-katki h2 { font-size:22px; }
+  body.pulse-sayfa .genel-katki p { font-size:14px; }
+  body.pulse-sayfa .genel-eylemler .btn { width:100%; min-height:46px; font-size:13px; }
+  body.pulse-sayfa .genel-eylemler .btn-light { display:none; }
+  body.pulse-sayfa .genel-urunler { order:5; }
+  body.pulse-sayfa .genel-bolum-baslik h2 { font-size:18px; }
+  body.pulse-sayfa .genel-urun-izgara { grid-template-columns:1fr; gap:12px; }
+  body.pulse-sayfa .genel-urun-kart { min-height:160px; }
+  body.pulse-sayfa .genel-ekler { order:6; grid-template-columns:1fr; gap:12px; }
+  body.pulse-sayfa .genel-roller { order:7; }
+  body.pulse-sayfa .genel-veri-notu { order:8; }
+}

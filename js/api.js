@@ -138,7 +138,7 @@ function guvenliDonusAdresi(adres) {
   try {
     const hedef = new URL(adres, location.href);
     if (hedef.origin !== location.origin) return null;
-    const kok = location.port === '3003' ? '' : '/fiyat';
+    const kok = location.pathname.startsWith('/fiyat/') ? '/fiyat' : '';
     if (!new RegExp(`^${kok}/(?:user/|store/|panel-select\\.html$)`).test(hedef.pathname)) return null;
     return hedef.href;
   } catch { return null; }

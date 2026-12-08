@@ -115,7 +115,7 @@
                   Fiyat girişi, görevler, doğrulama sonuçları, kredi ve ödül ekranları.
                 </p>
                 <div class="d-grid mt-4">
-                  <a href="user/user-dashboard.html" id="fiyatPanelDugme" class="btn btn-primary disabled" aria-disabled="true">Panel bilgileri yükleniyor</a>
+                  <a href="user/user-dashboard.html" id="fiyatPanelDugme" class="btn btn-primary">Kullanıcı Paneline Git</a>
                 </div>
               </div>
             </div>
@@ -135,6 +135,10 @@
           </div>
 
           <div id="magazaBasvuruDurumu" class="alert alert-info mt-4" hidden></div>
+          <div id="panelBilgiDurumu" class="alert alert-warning mt-4" role="status" hidden>
+            <span id="panelBilgiMetni"></span>
+            <button id="panelYenileDugme" type="button" class="btn btn-outline-primary btn-sm ms-2">Yeniden dene</button>
+          </div>
 
           <div class="text-center mt-4">
             <a id="anketGecis" class="text-decoration-none me-3" hidden>Anket Paneline Geç</a>
@@ -147,62 +151,6 @@
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/api.js"></script>
-  <script>
-    // Giriş yoksa login'e gönder
-    requireAuth();
-
-    async function panelleriYukle() {
-      const fiyatDugmesi = document.getElementById('fiyatPanelDugme');
-      try {
-        const profil = await api.me();
-        const roller = profil.roles || [];
-        Auth.set(Auth.getToken(), Auth.getRefreshToken(), { ...Auth.getUser(),
-          ad: profil.ad, soyad: profil.soyad, email: profil.email || Auth.getUser()?.email, roles: roller });
-        document.getElementById('magazaPanelKart').hidden = !roller.includes('store_owner') && !roller.includes('admin');
-        const basvuru = profil.magaza_basvurusu;
-        const basvuruDurumu = document.getElementById('magazaBasvuruDurumu');
-        const basvuruBaglantisi = document.getElementById('magazaBasvuruBaglantisi');
-        basvuruBaglantisi.hidden = !!basvuru || roller.includes('store_owner');
-        if (basvuru && !roller.includes('store_owner')) {
-          basvuruDurumu.hidden = false;
-          basvuruDurumu.textContent = basvuru.status === 'pending'
-            ? `${basvuru.store_name} mağaza başvurunuz incelemede.`
-            : basvuru.status === 'rejected'
-              ? `${basvuru.store_name} mağaza başvurunuz reddedildi.`
-              : 'Mağaza yetkisi güncelleniyor. Lütfen tekrar giriş yapın.';
-        }
-        const anketGecis = document.getElementById('anketGecis');
-        anketGecis.hidden = !roller.includes('survey_user');
-        anketGecis.href = anketPaneliAdresi();
-        fiyatDugmesi.classList.remove('disabled');
-        fiyatDugmesi.removeAttribute('aria-disabled');
-        if (!roller.includes('price_user') && !roller.includes('admin')) {
-          fiyatDugmesi.href = '#';
-          fiyatDugmesi.textContent = 'Fiyat erişimini aç';
-          fiyatDugmesi.addEventListener('click', async olay => {
-            olay.preventDefault();
-            fiyatDugmesi.classList.add('disabled');
-            try {
-              const sonuc = await api.fiyatErisiminiAc();
-              Auth.set(Auth.getToken(), Auth.getRefreshToken(), { ...Auth.getUser(), roles: sonuc.roles });
-              location.href = 'user/user-dashboard.html';
-            } catch (hata) {
-              fiyatDugmesi.classList.remove('disabled');
-              alert(hata.message);
-            }
-          });
-        }
-      } catch (hata) {
-        if (hata.status === 428 && hata.data?.code === 'CONSENT_REQUIRED') {
-          location.replace('consent.html');
-          return;
-        }
-        fiyatDugmesi.classList.add('disabled');
-        fiyatDugmesi.setAttribute('aria-disabled', 'true');
-        fiyatDugmesi.textContent = 'Panel bilgileri alınamadı';
-      }
-    }
-    panelleriYukle();
-  </script>
+  <script src="js/panel-select.js"></script>
 </body>
 </html>

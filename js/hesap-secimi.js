@@ -20,6 +20,15 @@ const HesapSecimi = (() => {
     durum.hidden = !metin;
   }
 
+  function oturumBittiyseGirisGoster() {
+    if (Auth.isLoggedIn()) return false;
+    alan.hidden = true;
+    giris.hidden = false;
+    showFormError(document.getElementById('loginForm'),
+      'Oturumunuz sona erdi. Yeniden giriş yapın.');
+    return true;
+  }
+
   function ciz() {
     const roller = rolleriOku();
     const magazaYetkisi = roller.includes('store_owner') || roller.includes('admin');
@@ -81,6 +90,7 @@ const HesapSecimi = (() => {
       }
       location.assign(secilenAdres('user', 'user/user-dashboard.html'));
     } catch (hata) {
+      if (oturumBittiyseGirisGoster()) return;
       if (hata.status === 428 && hata.data?.code === 'CONSENT_REQUIRED') {
         location.replace('consent.html');
         return;
@@ -95,7 +105,7 @@ const HesapSecimi = (() => {
   async function magazaPanelineGit() {
     if (islemSuruyor) return;
     durumGoster('');
-    if (!Auth.isLoggedIn()) { durumGoster('Oturumunuz sona erdi. Yeniden giriş yapın.'); return; }
+    if (oturumBittiyseGirisGoster()) return;
     const roller = rolleriOku();
     if (roller.includes('store_owner') || roller.includes('admin')) {
       location.assign(secilenAdres('store', 'store/magaza-paneli.html'));
@@ -120,6 +130,7 @@ const HesapSecimi = (() => {
         location.assign('magaza-basvurusu.html');
       }
     } catch (hata) {
+      if (oturumBittiyseGirisGoster()) return;
       if (hata.status === 428 && hata.data?.code === 'CONSENT_REQUIRED') {
         location.replace('consent.html');
         return;

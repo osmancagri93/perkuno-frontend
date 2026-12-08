@@ -136,6 +136,20 @@ test('parola girişinde mağaza başvurusu ilk tıklamada sunucudan doğrulanır
   assert.match(state.elements.hesapSecimDurumu.textContent, /inceleniyor/);
 });
 
+test('oturum seçim sırasında biterse giriş formuna döner', async () => {
+  let state;
+  state = ortam({ user: { id: '1', roles: ['price_user'] },
+    me: async () => {
+      state.auth.clear();
+      throw Object.assign(new Error('Oturum süresi doldu.'), { status: 401 });
+    } });
+  vm.runInContext('HesapSecimi.goster(Auth.getUser())', state.context);
+  await state.elements.magazaPanelDugme.handlers.click();
+  assert.equal(state.elements.girisAlani.hidden, false);
+  assert.equal(state.elements.hesapSecimAlani.hidden, true);
+  assert.match(state.elements.loginForm.error, /Yeniden giriş/);
+});
+
 test('eski panel seçimi adresi yalnız girişe yönlenir', () => {
   const oldPage = fs.readFileSync(path.join(root, 'panel-select.html'), 'utf8');
   assert.match(oldPage, /login\.html\?choose=1/);

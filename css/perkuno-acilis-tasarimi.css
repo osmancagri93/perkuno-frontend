@@ -20,6 +20,8 @@ p { color: var(--perkuno-ikincil); }
 .ust nav a { color: var(--perkuno-metin); font-size: 14px; font-weight: 500; text-decoration: none; }
 .ust nav a:hover { color: var(--perkuno-mavi); }
 .ust-aksiyon { display: flex; gap: 10px; white-space: nowrap; }
+.ust-aksiyon .btn-outline-secondary { width: 124px; flex: 0 0 124px; }
+.ust-aksiyon .btn-primary { width: 188px; flex: 0 0 188px; }
 .btn { border-radius: 10px; padding: 12px 20px; min-height: 44px; font-size: 14px; line-height: 1.4; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .btn-primary, .btn-primary:hover, .btn-primary:focus { background: var(--perkuno-mavi); border-color: var(--perkuno-mavi); color: #fff; }
 .btn-outline-secondary { background: #fff; border: 1px solid var(--perkuno-cizgi); color: var(--perkuno-metin); }
@@ -110,7 +112,7 @@ footer a:hover { color: var(--perkuno-mavi); }
   .marka img { width: 154px; height: auto; }
   .ust nav, .ust-aksiyon .btn-primary { display: none; }
   .ust-aksiyon { margin-left: auto; }
-  .ust-aksiyon .btn-outline-secondary { min-height: 36px; padding: 8px 11px; border: 0; background: transparent; color: var(--perkuno-ikincil); font-size: 13px; }
+  .ust-aksiyon .btn-outline-secondary { width: auto; flex-basis: auto; min-height: 36px; padding: 8px 11px; border: 0; background: transparent; color: var(--perkuno-ikincil); font-size: 13px; }
   .kabuk { padding-right: 20px; padding-left: 20px; }
   .kahraman { grid-template-columns: 1fr; gap: 24px; padding: 16px 0 40px; }
   .kahraman-metin { align-items: stretch; gap: 24px; }

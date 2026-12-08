@@ -9,7 +9,7 @@
 </head>
 <body class="bg-light pulse-ziyaretci">
   <main class="container py-5" style="max-width:760px">
-    <a href="panel-select.html" class="text-decoration-none">← Panellere dön</a>
+    <a href="login.html?choose=1" class="text-decoration-none">← Hesap seçimine dön</a>
     <div class="card shadow-sm mt-4">
       <div class="card-body p-4">
         <h1 class="h3 mb-2">Mağaza başvurusu</h1>
@@ -54,7 +54,7 @@
           sehir: document.getElementById('magazaSehri').value.trim(),
           telefon: document.getElementById('magazaTelefonu').value.trim(),
         });
-        location.href = 'panel-select.html';
+        location.href = 'login.html?choose=1';
       } catch (hata) {
         showFormError(basvuruFormu, hata.message);
         setButtonLoading(dugme, false, 'Başvuruyu Gönder');
@@ -62,7 +62,7 @@
     }
     basvuruFormu.addEventListener('submit', basvuruyuGonder);
     api.me().then(profil => {
-      if (profil.magaza_basvurusu) location.replace('panel-select.html');
+      if (profil.magaza_basvurusu) location.replace('login.html?choose=1');
     }).catch(() => {});
   </script>
 </body>

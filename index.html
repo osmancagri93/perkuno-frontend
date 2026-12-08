@@ -12,7 +12,7 @@
   <header class="ust"><div class="ust-ic">
     <a class="marka" href="index.html" aria-label="Perkuno ana sayfa"><img src="assets/perkuno-logosu.png" alt="Perkuno by 2BS" width="216" height="72"></a>
     <nav aria-label="Ana gezinme"><a href="login.html?next=user/urunler.html">Keşfet</a><a href="login.html?next=user/canli-piyasa.html">Canlı piyasa</a><a href="#nasil-calisir">Nasıl çalışır?</a><a href="#yol-haritasi">Yol haritası</a></nav>
-    <div class="ust-aksiyon"><a href="login.html" class="btn btn-outline-secondary">Giriş yap</a><a href="login.html?next=user/urunler.html" class="btn btn-primary">Perkuno'yu keşfet</a></div>
+    <div class="ust-aksiyon"><a id="ustHesapDugme" href="login.html" class="btn btn-outline-secondary">Giriş yap</a><a id="ustKesfetDugme" href="login.html?next=user/urunler.html" class="btn btn-primary">Perkuno'yu keşfet</a></div>
   </div></header>
   <main class="kabuk">
     <section class="kahraman" aria-labelledby="baslik">
@@ -46,26 +46,30 @@
   <script>
     (function () {
       if (!Auth.isLoggedIn()) return;
+      const hesapDugme = document.getElementById('ustHesapDugme');
+      const kesfetDugme = document.getElementById('ustKesfetDugme');
+      if (hesapDugme && kesfetDugme) {
+        hesapDugme.href = 'login.html?choose=1';
+        hesapDugme.textContent = 'Panele Git';
+        kesfetDugme.href = 'index.html';
+        kesfetDugme.textContent = 'Çıkış Yap';
+        kesfetDugme.addEventListener('click', (event) => {
+          event.preventDefault();
+          Auth.clear();
+          location.reload();
+        });
+      }
       api.me().then(kullanici => {
         if (!kullanici?.id && !kullanici?.email) return;
-        const ustAksiyon = document.querySelector('.ust-aksiyon');
-        if (ustAksiyon) {
-          ustAksiyon.innerHTML = `
-            <a href="panel-select.html" class="btn btn-primary"><i class="bi bi-grid me-1"></i>Panele Git</a>
-            <button id="cikisDugme" class="btn btn-outline-secondary">Çıkış Yap</button>
-          `;
-          document.getElementById('cikisDugme')?.addEventListener('click', () => {
-            Auth.clear();
-            location.reload();
-          });
-        }
         document.querySelectorAll('a[href*="login.html?next="]').forEach(a => {
           const match = a.getAttribute('href').match(/next=([^&]+)/);
           if (match) a.setAttribute('href', decodeURIComponent(match[1]));
         });
         const kahramanGiris = document.querySelector('.kahraman-eylem a[href="login.html?next=user/urunler.html"]');
         if (kahramanGiris) kahramanGiris.setAttribute('href', 'user/urunler.html');
-      }).catch(() => {});
+      }).catch(() => {
+        if (!Auth.isLoggedIn()) location.reload();
+      });
     })();
   </script>
 </body>

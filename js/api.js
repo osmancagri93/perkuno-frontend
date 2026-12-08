@@ -88,6 +88,12 @@ async function apiFetch(path, options = {}) {
       { status: res.status });
   }
   const data = await res.json().catch(() => ({}));
+  if (res.status === 428 && data.code === 'CONSENT_REQUIRED' &&
+      !/(^|\/)consent\.html$/.test(location.pathname)) {
+    const hedef = location.pathname.includes('/user/') || location.pathname.includes('/store/')
+      ? '../consent.html' : 'consent.html';
+    location.replace(hedef);
+  }
   if (!res.ok) throw Object.assign(new Error(data.error || data.message || 'Bir hata oluştu.'), { status: res.status, data });
   return data;
 }
@@ -127,6 +133,7 @@ async function tryRefreshToken(eskiToken = Auth.getToken()) {
 }
 
 function redirectToLogin() {
+  if (/(^|\/)login\.html$/.test(location.pathname)) return;
   const here = encodeURIComponent(location.href);
   const yol = location.pathname.includes('/user/') || location.pathname.includes('/store/')
     ? '../login.html' : 'login.html';
@@ -139,7 +146,7 @@ function guvenliDonusAdresi(adres) {
     const hedef = new URL(adres, location.href);
     if (hedef.origin !== location.origin) return null;
     const kok = location.pathname.startsWith('/fiyat/') ? '/fiyat' : '';
-    if (!new RegExp(`^${kok}/(?:user/|store/|panel-select\\.html$)`).test(hedef.pathname)) return null;
+    if (!new RegExp(`^${kok}/(?:user/|store/)`).test(hedef.pathname)) return null;
     return hedef.href;
   } catch { return null; }
 }
@@ -159,7 +166,7 @@ function requireAuth() {
         ad: profil.ad, soyad: profil.soyad,
         email: profil.email || Auth.getUser()?.email, roles: guncelRoller });
       if (!guncelRoller.includes(gerekliRol) && !guncelRoller.includes('admin')) {
-        location.replace('../panel-select.html');
+        location.replace('../login.html?choose=1');
       } else panelGecisleriniEkle(guncelRoller);
     }).catch(hata => {
       if (hata.status === 428 && hata.data?.code === 'CONSENT_REQUIRED') {
@@ -186,7 +193,7 @@ function panelGecisleriniEkle(roller) {
   baslik.className = 'sidebar-section-title';
   baslik.textContent = 'Paneller';
   kenarCubuk.appendChild(baslik);
-  const baglantilar = [{ adres: '../panel-select.html', metin: 'Panel seçimi' }];
+  const baglantilar = [{ adres: '../login.html?choose=1', metin: 'Hesap türü seçimi' }];
   if (roller.includes('survey_user')) baglantilar.push({ adres: anketPaneliAdresi(), metin: 'Anket Paneli' });
   for (const baglanti of baglantilar) {
     const dugme = document.createElement('a');
@@ -227,8 +234,8 @@ function panelGecisleriniEkle(roller) {
     const mobilBaglanti = document.createElement('a');
     mobilBaglanti.id = 'mobilPanelGecisi';
     mobilBaglanti.className = 'btn btn-light-custom btn-sm';
-    mobilBaglanti.href = '../panel-select.html';
-    mobilBaglanti.textContent = 'Paneller';
+    mobilBaglanti.href = '../login.html?choose=1';
+    mobilBaglanti.textContent = 'Hesap seç';
     mobilBaslik.appendChild(mobilBaglanti);
   }
 }

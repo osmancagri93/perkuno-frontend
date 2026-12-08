@@ -59,7 +59,7 @@
         ...Auth.getUser(), email: profil.email || Auth.getUser()?.email,
         ad: profil.ad, soyad: profil.soyad, roles: profil.roles || [],
       });
-      const hedef = guvenliDonusAdresi(sessionStorage.getItem('2bs_oauth_next')) || 'panel-select.html';
+      const hedef = 'login.html?choose=1';
       sessionStorage.removeItem('2bs_oauth_next');
       location.replace(hedef);
     }

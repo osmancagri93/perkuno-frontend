@@ -349,7 +349,7 @@
                 </form>
 
                 <p class="small-link mt-4 mb-0 text-center">
-                  Zaten 2BS hesabın var mı? <a href="login.html">Giriş yap</a> ve panel seçiminden mağaza başvurusu gönder.
+                  Zaten Perkuno hesabın var mı? <a href="login.html">Giriş yap</a> ve mağaza başvurusu gönder.
                 </p>
                 <p class="small-link mt-2 mb-0 text-center">
                   Normal kullanıcı hesabı mı açmak istiyorsun? <a href="register-user.html">Kullanıcı Kaydına Git</a>
@@ -366,7 +366,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/api.js"></script>
   <script>
-    requireGuest('panel-select.html');
+    requireGuest('login.html?choose=1');
 
     let consentConfig = { enabled: false };
     const consentConfigReady = api.consentConfig().then(config => {
@@ -433,7 +433,7 @@
         try {
           const session = await api.login(email, password);
           Auth.set(session.accessToken, session.refreshToken, session.user);
-          location.replace('panel-select.html');
+          location.replace('login.html?choose=1');
         } catch {
           location.replace('login.html?registered=store');
         }

@@ -292,11 +292,12 @@
 
                 <div class="divider">veya</div>
 
-                <div class="d-grid mb-3">
+                <div id="googleEskiDugmeAlani" class="d-grid mb-3">
                   <button type="button" id="googleLoginBtn" class="btn btn-outline-secondary" disabled>
                     Google ile devam et
                   </button>
                 </div>
+                <div id="googleGISAlani" class="mb-3" hidden></div>
                 <p id="googleLegalNotice" class="small text-secondary mb-3" hidden>
                   Google ile ilk kez giriş yaptığınızda devam etmeden önce
                   <a href="terms.html" target="_blank" rel="noopener noreferrer">Kullanıcı Sözleşmesi</a>,
@@ -371,11 +372,19 @@
       new URLSearchParams(location.hash.slice(1)).has('error');
     const SUPABASE_URL = 'https://pgnfrmngmjbxyjwicdxk.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBnbmZybW5nbWpieHlqd2ljZHhrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0NjY4MzgsImV4cCI6MjA5MzA0MjgzOH0._HmBzl07dZt_iOp0-bEcOc6kT87kn_wIMxfr31lkEIs';
+    const PERKUNO_GOOGLE_CLIENT_ID = '91115097437-s1or217rl4161u5p61v5f46dgqd58bj1.apps.googleusercontent.com';
+    const perkunoGoogleModu = ['www.perkuno.com', 'perkuno.com'].includes(location.hostname);
     const supabaseClient = window.supabase?.createClient
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
         auth: { autoRefreshToken: false },
       }) : null;
     const googleButton = document.getElementById('googleLoginBtn');
+    const googleGISAlani = document.getElementById('googleGISAlani');
+    if (perkunoGoogleModu) {
+      document.getElementById('googleEskiDugmeAlani').hidden = true;
+      googleGISAlani.hidden = false;
+      googleGISAlani.textContent = 'Google girişi hazırlanıyor...';
+    }
     const consentConfigReady = (typeof api.consentConfig === 'function'
       ? api.consentConfig() : Promise.resolve({ enabled: false, configured: true }))
       .then(config => {
@@ -387,6 +396,33 @@
         showFormError(document.getElementById('loginForm'), hata.message || 'Giriş koşulları yüklenemedi. Lütfen yeniden deneyin.');
         return null;
       });
+
+    async function googleOturumunuKaydet(oturum, donus, callbackTemizlensin = false) {
+      Auth.set(oturum.access_token, oturum.refresh_token, {
+        id: oturum.user.id, email: oturum.user.email, roles: [],
+      });
+      try {
+        const profil = await api.me();
+        Auth.set(oturum.access_token, oturum.refresh_token, {
+          id: oturum.user.id, email: profil.email || oturum.user.email,
+          ad: profil.ad, soyad: profil.soyad, roles: profil.roles || [],
+        });
+        if (callbackTemizlensin) {
+          const temizAdres = new URL(location.href);
+          ['code', 'state', 'error', 'error_description'].forEach(alan => temizAdres.searchParams.delete(alan));
+          temizAdres.hash = '';
+          history.replaceState(null, '', temizAdres);
+        }
+        HesapSecimi.goster(profil, donus);
+      } catch (hata) {
+        if (hata.status === 428 && hata.data?.code === 'CONSENT_REQUIRED') {
+          location.replace('consent.html');
+          return;
+        }
+        Auth.clear();
+        showFormError(document.getElementById('loginForm'), hata.message || 'Panel bilgileri alınamadı.');
+      }
+    }
 
     async function googleDonusunuIsle() {
       if (!oauthDonusu) return false;
@@ -414,34 +450,68 @@
           'Google oturumu tamamlanamadı. Lütfen yeniden deneyin.');
         return true;
       }
-      Auth.set(oturum.access_token, oturum.refresh_token, {
-        id: oturum.user.id, email: oturum.user.email, roles: [],
-      });
-      try {
-        const profil = await api.me();
-        Auth.set(oturum.access_token, oturum.refresh_token, {
-          id: oturum.user.id, email: profil.email || oturum.user.email,
-          ad: profil.ad, soyad: profil.soyad, roles: profil.roles || [],
-        });
-        const donus = sessionStorage.getItem('2bs_oauth_next');
-        sessionStorage.removeItem('2bs_oauth_next');
-        const temizAdres = new URL(location.href);
-        ['code', 'state', 'error', 'error_description'].forEach(alan => temizAdres.searchParams.delete(alan));
-        temizAdres.hash = '';
-        history.replaceState(null, '', temizAdres);
-        HesapSecimi.goster(profil, donus);
-      } catch (hata) {
-        if (hata.status === 428 && hata.data?.code === 'CONSENT_REQUIRED') {
-          location.replace('consent.html');
-          return true;
-        }
-        Auth.clear();
-        showFormError(document.getElementById('loginForm'), hata.message || 'Panel bilgileri alınamadı.');
-      }
+      const donus = sessionStorage.getItem('2bs_oauth_next');
+      sessionStorage.removeItem('2bs_oauth_next');
+      await googleOturumunuKaydet(oturum, donus, true);
       return true;
     }
 
     let elleGirisBasladi = false;
+
+    async function perkunoGoogleDugmesiniBaslat() {
+      try {
+        if (!await consentConfigReady) throw new Error('Giriş koşulları yüklenemedi.');
+        if (!supabaseClient) throw new Error('Google girişi yüklenemedi.');
+        if (!window.google?.accounts?.id) {
+          await new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://accounts.google.com/gsi/client';
+            script.async = true;
+            script.onload = resolve;
+            script.onerror = () => reject(new Error('Google giriş aracı yüklenemedi.'));
+            document.head.appendChild(script);
+          });
+        }
+        if (!window.google?.accounts?.id) throw new Error('Google giriş aracı kullanılamıyor.');
+        const nonceBytes = crypto.getRandomValues(new Uint8Array(32));
+        const nonce = btoa(String.fromCharCode(...nonceBytes));
+        const nonceHash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(nonce));
+        const googleNonce = Array.from(new Uint8Array(nonceHash),
+          byte => byte.toString(16).padStart(2, '0')).join('');
+        window.google.accounts.id.initialize({
+          client_id: PERKUNO_GOOGLE_CLIENT_ID,
+          nonce: googleNonce,
+          auto_select: false,
+          callback: async yanit => {
+            elleGirisBasladi = true;
+            clearFormError(document.getElementById('loginForm'));
+            try {
+              if (!yanit?.credential) throw new Error('Google kimliği alınamadı.');
+              const { data, error } = await supabaseClient.auth.signInWithIdToken({
+                provider: 'google', token: yanit.credential, nonce,
+              });
+              if (error) throw error;
+              if (!data?.session) throw new Error('Google oturumu tamamlanamadı.');
+              await googleOturumunuKaydet(data.session,
+                new URLSearchParams(location.search).get('next'));
+            } catch (hata) {
+              showFormError(document.getElementById('loginForm'),
+                hata.message || 'Google girişi tamamlanamadı.');
+            }
+          },
+        });
+        googleGISAlani.textContent = '';
+        window.google.accounts.id.renderButton(googleGISAlani, {
+          theme: 'outline', size: 'large', text: 'continue_with',
+          shape: 'rectangular', locale: 'tr',
+          width: Math.min(googleGISAlani.clientWidth || 320, 400),
+        });
+      } catch (hata) {
+        googleGISAlani.textContent = 'Google girişi kullanılamıyor. Sayfayı yenileyin.';
+        showFormError(document.getElementById('loginForm'), hata.message || 'Google girişi yüklenemedi.');
+      }
+    }
+    if (perkunoGoogleModu && !oauthDonusu) perkunoGoogleDugmesiniBaslat();
 
     async function girisSayfasiniBaslat() {
       if (await googleDonusunuIsle()) return;

@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
+const { webcrypto } = require('node:crypto');
 
 const root = path.join(__dirname, '..');
 const chooserScript = fs.readFileSync(path.join(root, 'js/hesap-secimi.js'), 'utf8');
@@ -21,10 +22,11 @@ function ortam({ user = null, me = async () => ({ id: '1', roles: ['price_user']
   fiyatErisiminiAc = async () => ({ roles: ['price_user'] }),
   login = async () => ({ accessToken: 'token', refreshToken: 'refresh',
     user: { id: '1', roles: ['price_user'] } }),
-  oauthSession = null, search = '', next = null } = {}) {
+  oauthSession = null, search = '', next = null, gis = false } = {}) {
   const ids = ['girisAlani', 'hesapSecimAlani', 'fiyatPanelDugme', 'magazaPanelDugme',
     'magazaSecimAciklamasi', 'hesapSecimDurumu', 'anketGecis', 'hesapSecimCikis',
-    'loginForm', 'loginEmail', 'loginPassword', 'loginBtn', 'googleLoginBtn', 'googleLegalNotice'];
+    'loginForm', 'loginEmail', 'loginPassword', 'loginBtn', 'googleLoginBtn', 'googleLegalNotice',
+    'googleGISAlani', 'googleEskiDugmeAlani'];
   const elements = Object.fromEntries(ids.map(id => [id, element()]));
   elements.hesapSecimAlani.hidden = true;
   elements.loginEmail.value = 'ornek@mail.com';
@@ -40,6 +42,7 @@ function ortam({ user = null, me = async () => ({ id: '1', roles: ['price_user']
   };
   const location = {
     protocol: 'https:', port: '', origin: 'https://www.perkuno.com',
+    hostname: gis ? 'www.perkuno.com' : 'localhost',
     pathname: '/login.html', href: `https://www.perkuno.com/login.html${search}`,
     search, hash: '',
     assign(address) { this.assigned = address; },
@@ -48,14 +51,24 @@ function ortam({ user = null, me = async () => ({ id: '1', roles: ['price_user']
   const session = new Map();
   if (next) session.set('2bs_oauth_next', next);
   const history = { replaceState(_state, _title, address) { this.address = String(address); } };
+  const google = { accounts: { id: {
+    initialize(options) { this.options = options; },
+    renderButton(_container, options) { this.buttonOptions = options; },
+  } } };
+  let idTokenRequest;
   const context = vm.createContext({
     Auth: auth, location, history, URL, URLSearchParams,
+    crypto: webcrypto, btoa, TextEncoder,
     document: { getElementById: id => elements[id], createElement: element },
     api: { me, fiyatErisiminiAc, login, consentConfig: async () => ({ enabled: false }) },
     window: { supabase: { createClient: () => ({ auth: {
       getSession: async () => ({ data: { session: oauthSession } }),
       exchangeCodeForSession: async () => ({ data: { session: oauthSession } }),
-    } }) } },
+      signInWithIdToken: async request => {
+        idTokenRequest = request;
+        return { data: { session: oauthSession }, error: null };
+      },
+    } }) }, google: gis ? google : undefined },
     sessionStorage: {
       getItem: key => session.get(key) || null,
       setItem: (key, value) => session.set(key, value),
@@ -69,7 +82,8 @@ function ortam({ user = null, me = async () => ({ id: '1', roles: ['price_user']
     setButtonLoading: (button, loading) => { button.disabled = loading; },
   });
   vm.runInContext(chooserScript, context);
-  return { context, elements, auth, location, history, session };
+  return { context, elements, auth, location, history, session, google,
+    get idTokenRequest() { return idTokenRequest; } };
 }
 
 const flush = () => new Promise(resolve => setImmediate(resolve));
@@ -100,6 +114,26 @@ test('ilk Google girişinde profil yüklenir, seçim açılır ve callback temiz
   await state.elements.fiyatPanelDugme.handlers.click();
   assert.deepEqual(state.auth.getUser().roles, ['price_user']);
   assert.equal(state.location.assigned, 'user/user-dashboard.html');
+});
+
+test('Perkuno Google düğmesi ayrı Client ID ile kimliği sayfada tamamlar', async () => {
+  const state = ortam({ gis: true, oauthSession: {
+    access_token: 'google-token', refresh_token: 'google-refresh',
+    user: { id: '1', email: 'ornek@mail.com' },
+  }, me: async () => ({ id: '1', email: 'ornek@mail.com', roles: ['price_user'] }) });
+  vm.runInContext(loginScript, state.context);
+  await new Promise(resolve => setTimeout(resolve, 20));
+  assert.equal(state.elements.googleEskiDugmeAlani.hidden, true);
+  assert.equal(state.elements.googleGISAlani.hidden, false);
+  assert.equal(state.google.accounts.id.options.client_id,
+    '91115097437-s1or217rl4161u5p61v5f46dgqd58bj1.apps.googleusercontent.com');
+  assert.equal(state.google.accounts.id.buttonOptions.locale, 'tr');
+  await state.google.accounts.id.options.callback({ credential: 'id-token' });
+  assert.equal(state.idTokenRequest.provider, 'google');
+  assert.equal(state.idTokenRequest.token, 'id-token');
+  assert.ok(state.idTokenRequest.nonce);
+  assert.equal(state.elements.hesapSecimAlani.hidden, false);
+  assert.equal(state.location.replaced, undefined);
 });
 
 test('geçerli oturum giriş sayfasını yeniden yönlendirmeden seçimi açar', async () => {

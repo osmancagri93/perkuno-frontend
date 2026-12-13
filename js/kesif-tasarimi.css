@@ -95,12 +95,11 @@ body.pulse-sayfa .perkuno-kesif .perkuno-filtre .btn-primary {
   border-color:#2455e8;
 }
 body.pulse-sayfa .perkuno-kesif .perkuno-barkod {
-  margin:24px 0 0;
-  padding:21px 0 0;
-  border:0;
-  border-top:1px solid #e3e8f0;
-  border-radius:0;
-  background:transparent;
+  margin:0 0 20px;
+  padding:18px;
+  border:1px solid #e3e8f0;
+  border-radius:14px;
+  background:#fff;
   box-shadow:none;
 }
 body.pulse-sayfa .perkuno-kesif .perkuno-barkod h3 {
@@ -116,12 +115,16 @@ body.pulse-sayfa .perkuno-kesif .perkuno-barkod p {
 }
 body.pulse-sayfa .perkuno-kesif .perkuno-barkod form {
   display:grid;
+  grid-template-columns:minmax(0,1fr) repeat(3,auto);
+  align-items:center;
   gap:8px;
 }
+body.pulse-sayfa .perkuno-kesif .perkuno-barkod form label { grid-column:1/-1; }
 body.pulse-sayfa .perkuno-kesif .perkuno-barkod .btn {
-  width:100% !important;
+  width:auto !important;
   margin:0;
 }
+body.pulse-sayfa .perkuno-kesif #barkodDurdur[hidden] { display:none !important; }
 body.pulse-sayfa .perkuno-kesif .perkuno-barkod .barkod-video {
   margin:12px 0 0;
 }
@@ -312,6 +315,13 @@ body.pulse-sayfa .perkuno-kesif .kesif-sayfalama #dahaFazla { display:none; }
   body.pulse-sayfa .perkuno-kesif .perkuno-filtre {
     margin:0 0 20px;
   }
+  body.pulse-sayfa .perkuno-kesif .perkuno-barkod form {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  body.pulse-sayfa .perkuno-kesif .perkuno-barkod form label,
+  body.pulse-sayfa .perkuno-kesif .perkuno-barkod form input,
+  body.pulse-sayfa .perkuno-kesif #barkodDurdur:not([hidden]) { grid-column:1/-1; }
+  body.pulse-sayfa .perkuno-kesif .perkuno-barkod .btn { width:100% !important; }
   body.pulse-sayfa .perkuno-kesif #liste.pulse-urun-izgara {
     grid-template-columns:minmax(0,1fr);
     gap:20px;

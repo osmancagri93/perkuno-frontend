@@ -95,6 +95,8 @@
           <button id="filtreSifirla" class="btn btn-outline-secondary mt-2" type="button">Sıfırla</button>
           <p id="filtreDurumu" class="small text-secondary mt-2 mb-0" role="status"></p>
         </form>
+      </aside>
+      <div>
         <section class="perkuno-barkod" aria-label="Barkodla ürün arama">
           <h3>Barkodla ürün bul</h3>
           <p>8–14 haneli barkodu yazın veya kamerayla okutun.</p>
@@ -108,8 +110,6 @@
           <video id="barkodVideo" class="barkod-video" aria-label="Barkod kamerası" playsinline muted hidden></video>
           <p id="barkodDurum" role="status">Katalogda kayıtlı bir barkodu arayabilirsiniz.</p>
         </section>
-      </aside>
-      <div>
         <section aria-label="Ürün listesi">
           <div class="kesif-sonuc-baslik"><div id="durum" role="status">Ürünler yükleniyor...</div><span class="kesif-siralama">Ürün adına göre sıralı</span></div>
           <div id="liste" class="pulse-urun-izgara"></div>
@@ -120,6 +120,7 @@
     </div>
   </main>  <script src="../js/api.js"></script>
   <script src="../js/urun-gorseli.js"></script>
+  <script src="../js/vendor/zxing-browser-0.2.1.min.js"></script>
   <script src="../js/barkod-tarayici.js"></script>
   <script src="../js/pulse-kabuk.js"></script>
   <script>
@@ -331,23 +332,38 @@
         const urunler = Array.isArray(sonuc.data) ? sonuc.data : [];
         const kartlar = urunler.map(urunSatiri).filter(Boolean);
         liste.append(...kartlar);
+        let barkodKatalogda = null;
+        if (etkinBarkod && !kartlar.length && !biriktir) {
+          try {
+            const kayit = await api.katalogUrunleri({ barcode: etkinBarkod, include_unpriced: 1, page: 1 });
+            if (sira !== yuklemeSirasi) return;
+            barkodKatalogda = Number(kayit.total || 0) > 0;
+          } catch { /* Katalog durumu bilinmiyorsa ürünün yokluğu varsayılmaz. */ }
+        }
+        if (sira !== yuklemeSirasi) return;
         if (!kartlar.length && !biriktir) {
           const bos = document.createElement('p'); bos.className = 'pulse-kart pulse-bos-durum';
           bos.textContent = etkinBarkod
-            ? 'Bu barkod için fiyat gözlemi olan katalog ürünü bulunamadı. Ürünü fiyat girişinde bildirebilirsiniz; bu işlem otomatik katalog ürünü oluşturmaz.'
+            ? barkodKatalogda === true
+              ? 'Bu barkod katalogda kayıtlı, ancak gösterilebilir fiyatı henüz yok. Barkodla fiyat bildirebilirsiniz.'
+              : barkodKatalogda === false
+                ? 'Bu barkod katalogda bulunamadı. Barkodla fiyat bildirebilir veya ürünü kataloğa önerebilirsiniz.'
+                : 'Bu barkod için katalog durumu doğrulanamadı. Fiyat girişinde barkodu yeniden arayabilir veya tekrar deneyebilirsiniz.'
             : 'Bu filtrede fiyat gözlemi olan ürün bulunamadı. Başka bir arama veya bölge deneyebilirsin.';
           liste.append(bos);
           if (etkinBarkod) {
             const serbestGiris = document.createElement('a');
             serbestGiris.className = 'btn btn-outline-primary mt-2';
             serbestGiris.href = 'price-entry.html?' + new URLSearchParams({ barcode: etkinBarkod });
-            serbestGiris.textContent = 'Ürün adıyla fiyat gir';
+            serbestGiris.textContent = 'Barkodla fiyat bildir';
             bos.append(document.createElement('br'), serbestGiris);
-            const urunOner = document.createElement('a');
-            urunOner.className = 'btn btn-outline-primary mt-2 ms-2';
-            urunOner.href = 'urun-oner.html?' + new URLSearchParams({ barcode: etkinBarkod });
-            urunOner.textContent = 'Ürünü kataloğa öner';
-            bos.append(urunOner);
+            if (barkodKatalogda === false) {
+              const urunOner = document.createElement('a');
+              urunOner.className = 'btn btn-outline-primary mt-2 ms-2';
+              urunOner.href = 'urun-oner.html?' + new URLSearchParams({ barcode: etkinBarkod });
+              urunOner.textContent = 'Ürünü kataloğa öner';
+              bos.append(urunOner);
+            }
           }
         }
         durum.textContent = biriktir && !kartlar.length ? 'Başka fiyat gözlemi bulunamadı.'
@@ -356,7 +372,11 @@
         if (etkinBarkod) {
           document.getElementById('barkodDurum').textContent = kartlar.length
             ? `${etkinBarkod} barkoduyla ${sonuc.total} fiyat gözlemi olan katalog ürünü bulundu. Doğru ürün ve paket bilgisini seçin.`
-            : `${etkinBarkod} barkoduyla fiyat gözlemi olan katalog ürünü bulunamadı. Fiyat girişinde ürünü arayabilirsiniz.`;
+            : barkodKatalogda === true
+              ? `${etkinBarkod} katalogda kayıtlı; gösterilebilir fiyatı yok. Barkodla fiyat bildirebilirsiniz.`
+              : barkodKatalogda === false
+                ? `${etkinBarkod} barkoduyla katalog ürünü bulunamadı. Ürünü önerebilirsiniz.`
+                : `${etkinBarkod} için katalog durumu doğrulanamadı. Barkodu yeniden arayabilirsiniz.`;
         }
         document.getElementById('sayfa').textContent = `Sayfa ${sayfa}`;
         document.getElementById('onceki').disabled = sayfa <= 1;
@@ -426,6 +446,7 @@
       document.getElementById('barkod').value = temizKod;
       document.getElementById('arama').value = '';
       document.getElementById('kategori').value = '';
+      document.getElementById('bolge').value = '';
       kategoriCipleriniGuncelle();
       etkinBarkod = temizKod;
       sayfa = 1;
